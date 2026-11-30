@@ -496,13 +496,18 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
 
 <section id="examen">
     <h2>Examen del tema 6</h2>
-    <p class="aviso">36 preguntas · 35 minutos · nota sobre 10. Se aprueba con 5. Puedes cambiar respuestas antes de entregar.</p>
+    <p class="aviso">Banco de 60 preguntas · cada examen saca 36 al azar y baraja las respuestas · 35 minutos · nota sobre 10. Se aprueba con 5.</p>
 
     <div class="examen">
       <div class="barra">
         <strong>Examen · Edad Moderna</strong>
         <span class="timer" id="timer" aria-label="Tiempo restante">30:00</span>
         <div class="progreso"><i id="progreso"></i></div>
+      </div>
+
+      <div class="acciones" style="margin:0 0 14px">
+        <button class="btn btn-sec" type="button" id="nuevo">🔄 Generar nuevo examen</button>
+        <span class="mini" style="align-self:center">Banco de 60 preguntas · cada examen es distinto</span>
       </div>
 
       <form id="form-examen">
@@ -535,7 +540,7 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
 (function () {
   "use strict";
 
-var PREGUNTAS = [
+var BANCO = [
   { b: "Exploraciones", q: "¿Por qué se lanzaron los grandes viajes de exploración?", o: ["Para buscar una nueva ruta a Asia", "Para descubrir América", "Para conquistar África", "Para aprender a navegar"], c: 0, e: "Buscaban una ruta marítima a Asia para comerciar sin depender de los turcos." },
   { b: "Exploraciones", q: "¿Qué instrumento sirve para indicar el norte?", o: ["El astrolabio", "La brújula", "La carabela", "El mapa"], c: 1, e: "La brújula señala el norte y orienta a los navegantes." },
   { b: "Exploraciones", q: "¿Qué embarcación se usó en los viajes atlánticos?", o: ["La galera", "El galeón", "La carabela", "La barca"], c: 2, e: "La carabela era rápida y podía llevar más carga." },
@@ -576,10 +581,41 @@ var PREGUNTAS = [
   { b: "Legado", q: "¿Qué buscaba el Renacimiento?", o: ["El dramatismo", "La belleza, proporción y equilibrio", "La oscuridad", "El realismo social"], c: 1, e: "Se inspiraba en la Antigüedad y el humanismo." },
   { b: "Legado", q: "¿Qué caracteriza al Barroco?", o: ["La sencillez", "El equilibrio", "La ausencia de decoración", "El dramatismo y la abundante decoración"], c: 3, e: "Buscaba emocionar." },
   { b: "Legado", q: "¿Quién escribió «El Quijote»?", o: ["Cervantes", "Lope de Vega", "Calderón", "Quevedo"], c: 0, e: "Es la obra cumbre del Siglo de Oro." },
-  { b: "Legado", q: "¿Quién pintó «Las Meninas»?", o: ["Murillo", "Velázquez", "Zurbarán", "El Greco"], c: 1, e: "Velázquez la pintó en 1656." }
+  { b: "Legado", q: "¿Quién pintó «Las Meninas»?", o: ["Murillo", "Velázquez", "Zurbarán", "El Greco"], c: 1, e: "Velázquez la pintó en 1656." },
+  { b: "Exploraciones", q: "¿Qué reyes financiaron el viaje de Colón?", o: ["Los Reyes Católicos", "Carlos I y Felipe II", "Felipe V y Carlos III", "Los Austrias menores"], c: 0, e: "Isabel y Fernando apoyaron el proyecto de Colón." },
+  { b: "Exploraciones", q: "¿Quién demostró que las tierras descubiertas eran un continente nuevo?", o: ["Colón", "Américo Vespucio", "Elcano", "Cortés"], c: 1, e: "Por eso el continente se llama América." },
+  { b: "Exploraciones", q: "¿Qué instrumento medía la altura de los astros?", o: ["La brújula", "La carabela", "El astrolabio", "La carta náutica"], c: 2, e: "El astrolabio ayudaba a orientarse por las estrellas." },
+  { b: "Exploraciones", q: "¿Qué se buscaba principalmente en Asia?", o: ["Oro y plata", "Especias y productos de lujo", "Caballos", "Terrenos de cultivo"], c: 1, e: "Las especias eran muy caras y difíciles de conseguir." },
+
+  { b: "Cambios", q: "¿Qué grupo social se enriqueció con el comercio y la banca?", o: ["La nobleza", "El clero", "La burguesía", "Los campesinos"], c: 2, e: "La burguesía tenía dinero, pero no privilegios." },
+  { b: "Cambios", q: "¿Quién descubrió la circulación pulmonar de la sangre?", o: ["Copérnico", "Miguel Servet", "Galileo", "Newton"], c: 1, e: "Fue un avance importante de la ciencia moderna." },
+  { b: "Cambios", q: "¿Qué permitió la imprenta?", o: ["Difundir las ideas más rápido", "Construir barcos", "Navegar de noche", "Cultivar nuevas plantas"], c: 0, e: "Los libros se hicieron más baratos y llegaron a más gente." },
+  { b: "Cambios", q: "¿Qué estamentos no pagaban impuestos?", o: ["La burguesía y los artesanos", "La nobleza y el clero", "Los campesinos", "Los comerciantes"], c: 1, e: "Eran los estamentos privilegiados." },
+
+  { b: "Imperio", q: "¿Qué rey mandó construir El Escorial?", o: ["Carlos I", "Felipe II", "Felipe IV", "Carlos III"], c: 1, e: "Felipe II lo mandó construir en el siglo XVI." },
+  { b: "Imperio", q: "¿Qué revueltas hubo durante el reinado de Carlos I?", o: ["Comunidades y Germanías", "Comuneros y Mesta", "Germanías y taifas", "Comunidades y Cortes"], c: 0, e: "Protestaban por los consejeros extranjeros y los impuestos." },
+  { b: "Imperio", q: "¿Qué ocurrió en 1588?", o: ["La batalla de Lepanto", "La derrota de la Armada Invencible", "La paz de Utrecht", "El fin de la Reconquista"], c: 1, e: "La Armada fracasó frente a Inglaterra." },
+  { b: "Imperio", q: "¿Qué rey murió sin hijos en 1700?", o: ["Felipe IV", "Carlos II", "Felipe II", "Carlos III"], c: 1, e: "Su muerte abrió la guerra de Sucesión." },
+
+  { b: "América", q: "¿Qué ventaja militar tenían los españoles?", o: ["Armas de fuego y caballos", "Mayor número de soldados", "Conocían mejor el terreno", "Tenían alianzas con todos los pueblos"], c: 0, e: "Sus armas y caballos sorprendieron a los pueblos indígenas." },
+  { b: "América", q: "¿Qué era un virrey?", o: ["El representante del rey en un territorio", "Un comerciante de Sevilla", "Un soldado raso", "Un sacerdote"], c: 0, e: "Gobernaba el virreinato en nombre del rey." },
+  { b: "América", q: "¿Qué llevaron los españoles a América?", o: ["La patata", "Caballos y trigo", "El maíz", "El cacao"], c: 1, e: "También llevaron enfermedades y nuevas técnicas." },
+  { b: "América", q: "¿Dónde estaba la Casa de Contratación?", o: ["En Madrid", "En Sevilla", "En Lisboa", "En Cádiz"], c: 1, e: "Controlaba el comercio con América." },
+
+  { b: "Siglo XVIII", q: "¿Qué dinastía gobernó en España tras 1700?", o: ["Los Austrias", "Los Borbones", "Los Trastámara", "Los Habsburgo"], c: 1, e: "Felipe V fue el primer rey Borbón." },
+  { b: "Siglo XVIII", q: "¿Qué rey impulsó reformas ilustradas?", o: ["Felipe V", "Fernando VI", "Carlos III", "Carlos II"], c: 2, e: "Gobernó entre 1759 y 1788." },
+  { b: "Siglo XVIII", q: "¿Qué era la Enciclopedia?", o: ["Un libro de leyes", "Una obra que difundía las ideas ilustradas", "Un tratado militar", "Un mapa de América"], c: 1, e: "Reunía y difundía los conocimientos de la época." },
+  { b: "Siglo XVIII", q: "¿Qué guerra comenzó en 1700?", o: ["La guerra de Sucesión", "La guerra de la Independencia", "La guerra de los Treinta Años", "La guerra de Granada"], c: 0, e: "Enfrentó a los partidarios de Felipe V y de Carlos de Habsburgo." },
+
+  { b: "Legado", q: "¿Qué instrumento mejoró Galileo?", o: ["El microscopio", "El telescopio", "La brújula", "El astrolabio"], c: 1, e: "Con él observó la Luna y las lunas de Júpiter." },
+  { b: "Legado", q: "¿Quién observó seres microscópicos?", o: ["Newton", "Leeuwenhoek", "Copérnico", "Servet"], c: 1, e: "Perfeccionó el microscopio." },
+  { b: "Legado", q: "¿Qué artista es renacentista?", o: ["Bernini", "Caravaggio", "Miguel Ángel", "Velázquez"], c: 2, e: "Miguel Ángel esculpió el David y pintó la Capilla Sixtina." },
+  { b: "Legado", q: "¿Qué artista es barroco?", o: ["Rafael", "Leonardo da Vinci", "Miguel Ángel", "Bernini"], c: 3, e: "Bernini es un escultor y arquitecto barroco." }
+
 ];
 
-var TOTAL = PREGUNTAS.length;
+var PREGUNTAS = [];
+var TOTAL = 0;
   var DURACION = 35 * 60;
   var inicio = null, timerId = null, entregado = false;
   var cont = document.getElementById("lista-preguntas");
@@ -590,6 +626,40 @@ var TOTAL = PREGUNTAS.length;
 
   function esc(s) {
     return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+
+  function barajar(a) {
+    var c = a.slice();
+    for (var i = c.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = c[i]; c[i] = c[j]; c[j] = t;
+    }
+    return c;
+  }
+
+  function preparar(p) {
+    var ops = p.o.map(function (t, k) { return { t: t, ok: k === p.c }; });
+    barajar(ops);
+    return { b: p.b, q: p.q, o: ops.map(function (x) { return x.t; }), c: ops.findIndex(function (x) { return x.ok; }), e: p.e };
+  }
+
+  function nuevoExamen() {
+    var n = Math.min(36, BANCO.length);
+    PREGUNTAS = barajar(BANCO).slice(0, n).map(preparar);
+    TOTAL = PREGUNTAS.length;
+    entregado = false;
+    inicio = Date.now();
+    clearInterval(timerId);
+    resultado.classList.remove("visible");
+    document.getElementById("entregar").disabled = false;
+    form.reset();
+    document.getElementById("reiniciar").textContent = "Borrar respuestas";
+    pintar();
+    responder();
+    timerEl.textContent = fmt(DURACION);
+    timerEl.classList.remove("urgente");
+    timerId = setInterval(tic, 1000);
   }
 
   function pintar() {
@@ -682,19 +752,18 @@ var TOTAL = PREGUNTAS.length;
     resultado.classList.add("visible");
     resultado.scrollIntoView({ behavior: "smooth", block: "start" });
     document.getElementById("entregar").disabled = true;
+    document.getElementById("reiniciar").textContent = "🔄 Otro examen";
   }
 
   form.addEventListener("change", responder);
   form.addEventListener("submit", function (ev) { ev.preventDefault(); corregir(false); });
+  document.getElementById("nuevo").addEventListener("click", nuevoExamen);
   document.getElementById("reiniciar").addEventListener("click", function () {
-    if (entregado) { location.reload(); return; }
+    if (entregado) { nuevoExamen(); return; }
     form.reset(); responder();
   });
 
-  pintar();
-  inicio = Date.now();
-  timerId = setInterval(tic, 1000);
-  tic();
+  nuevoExamen();
 })();
 
 </script>
