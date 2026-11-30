@@ -273,6 +273,13 @@
     html += '<div class="hero-ilustracion" aria-hidden="true"><span>🗺️</span><span>🏔️</span><span>🌊</span><span>🏛️</span><span>⚔️</span><span>🎨</span></div>';
     html += "</section>";
 
+    html += '<section class="banner-examen">';
+    html += '<div class="be-ico" aria-hidden="true">🏛️</div>';
+    html += '<div class="be-texto"><span class="etiqueta">Sección especial</span>';
+    html += '<h2>La Edad Moderna · prepara el examen</h2>';
+    html += '<p class="mini">Guía, cronología, personajes, preguntas típicas y examen de 30 preguntas con nota.</p></div>';
+    html += '<a class="btn btn-primario" href="./edad-moderna/">Entrar</a></section>';
+
     html += '<section aria-labelledby="titulo-unidades">';
     html += '<div class="seccion-cab">';
     html += '<h2 id="titulo-unidades">Las '+UNIDADES.length+' unidades</h2>';
@@ -370,6 +377,12 @@
 
     html += figuraHTML(u);
     html += galeriaHTML(u);
+    if (u.id === "s8" || u.id === "s9") {
+      html += '<div class="aviso-examen"><span class="ae-ico" aria-hidden="true">🏛️</span>';
+      html += '<div><b>¿Tienes examen de la Edad Moderna?</b><span>Hay una sección especial con guía, cronología y un examen de 30 preguntas.</span></div>';
+      html += '<a class="btn btn-secundario" href="./edad-moderna/">Preparar examen</a></div>';
+    }
+
 
     html += '<section class="bloque" aria-labelledby="h-claves">';
     html += '<h2 id="h-claves">Ideas clave</h2>';

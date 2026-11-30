@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Edad Moderna · Guía y examen · Ciencias Sociales 5º</title>
+<meta name="description" content="Sección especial de la Edad Moderna en España: resumen, cronología, personajes, conceptos y examen de 30 preguntas.">
+<meta name="theme-color" content="#8a6a3b">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<style>
+:root{
+  --fondo:#fbf7f0;--sup:#fff;--texto:#1e2a32;--suave:#5b6b75;--borde:#e6dccd;
+  --pri:#8a6a3b;--pri-osc:#6d5229;--pri-suave:#f3ead9;--teal:#147d6f;
+  --ok:#1f8a4c;--ok-fondo:#e4f6ea;--ko:#c0392b;--ko-fondo:#fdeaea;
+  --sombra:0 2px 4px rgba(30,42,50,.05),0 12px 28px rgba(30,42,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1000px 420px at 90% -10%, rgba(138,106,59,.10), transparent 60%),
+    var(--fondo);
+  color:var(--texto);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+a{color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:26px 18px 70px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.volver{font-weight:650;text-decoration:none;color:var(--suave)}
+.volver:hover{color:var(--pri)}
+.hero{
+  background:linear-gradient(135deg,#fff,var(--pri-suave));
+  border:1px solid var(--borde);border-radius:24px;padding:clamp(22px,4vw,38px);
+  box-shadow:var(--sombra);margin-bottom:22px;
+}
+.etiqueta{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--pri);background:#fff;border:1px solid var(--borde);padding:5px 11px;border-radius:999px;margin-bottom:10px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 .25em}
+.hero p{color:var(--suave);max-width:65ch;margin:0}
+.fechas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.fechas span{background:#fff;border:1px solid var(--borde);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:650}
+nav.indice{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+nav.indice a{text-decoration:none;background:var(--sup);border:1px solid var(--borde);color:var(--texto);
+  padding:8px 13px;border-radius:999px;font-size:.83rem;font-weight:650}
+nav.indice a:hover{border-color:var(--pri);color:var(--pri)}
+section{margin-bottom:42px}
+h2{font-size:clamp(1.25rem,2.5vw,1.55rem);margin:0 0 14px;scroll-margin-top:20px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 .8em}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px 18px}
+.card p{margin:0;color:var(--suave);font-size:.9rem}
+.card ul{margin:6px 0 0;padding-left:1.1em;color:var(--suave);font-size:.9rem}
+.card li{margin-bottom:4px}
+.card .mini{font-size:.78rem}
+
+/* cronología */
+.timeline{position:relative;margin-left:8px;padding-left:26px;border-left:3px solid var(--pri-suave)}
+.tl-item{position:relative;padding:0 0 18px 0}
+.tl-item::before{content:"";position:absolute;left:-35px;top:4px;width:14px;height:14px;border-radius:50%;
+  background:var(--pri);border:3px solid var(--fondo)}
+.tl-item b{display:inline-block;color:var(--pri);font-size:.92rem;margin-right:6px}
+.tl-item span{color:var(--suave);font-size:.9rem}
+
+.personajes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.persona{background:var(--sup);border:1px solid var(--borde);border-radius:14px;padding:12px 14px}
+.persona b{display:block;font-size:.92rem}
+.persona small{color:var(--suave);font-size:.78rem}
+
+details{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:650;font-size:.94rem}
+details[open] summary{margin-bottom:8px}
+details p{color:var(--suave);font-size:.9rem;margin:0}
+.aviso{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px 16px;font-size:.88rem;margin-bottom:14px}
+
+/* examen */
+.examen{background:var(--sup);border:1px solid var(--borde);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:var(--sombra)}
+.barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(8px);
+  padding:10px 0;border-bottom:1px solid var(--borde);margin-bottom:18px}
+.barra strong{font-size:.95rem}
+.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;background:var(--pri-suave);
+  border:1px solid var(--borde);padding:6px 13px;border-radius:999px}
+.timer.urgente{background:var(--ko);color:#fff;border-color:var(--ko)}
+.progreso{flex:1 1 100%;height:8px;background:#f3ece1;border-radius:999px;overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.pregunta{border-bottom:1px solid var(--borde);padding:16px 0}
+.pregunta:last-of-type{border-bottom:0}
+.pregunta .num{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--pri);text-transform:uppercase}
+.pregunta h3{font-size:1rem;margin:4px 0 10px}
+.opciones{display:grid;gap:7px}
+.opciones label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--borde);border-radius:10px;
+  padding:9px 12px;cursor:pointer;font-size:.9rem;background:var(--fondo)}
+.opciones label:hover{border-color:var(--pri)}
+.opciones input{margin-top:4px;accent-color:var(--pri)}
+.opciones label.correcta{border-color:var(--ok);background:var(--ok-fondo)}
+.opciones label.incorrecta{border-color:var(--ko);background:var(--ko-fondo)}
+.explica{display:none;margin:10px 0 0;font-size:.85rem;color:var(--suave);background:var(--fondo);border-radius:10px;padding:9px 12px}
+.pregunta.corregida .explica{display:block}
+.acciones{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-osc)}
+.btn-sec{background:var(--sup);border:1px solid var(--borde);color:var(--texto)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.resultado{display:none;margin-top:20px;border:1px solid var(--borde);border-radius:16px;padding:18px;background:var(--fondo)}
+.resultado.visible{display:block}
+.cifras{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cifra{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:8px 16px;min-width:100px}
+.cifra b{display:block;font-size:1.3rem}
+.cifra small{color:var(--suave);font-size:.72rem}
+.bloques{display:grid;gap:6px;margin-top:12px}
+.bloque{display:flex;gap:10px;align-items:center;font-size:.87rem;background:var(--sup);
+  border:1px solid var(--borde);border-left:4px solid var(--borde);border-radius:9px;padding:7px 11px}
+.bloque.bien{border-left-color:var(--ok)}
+.bloque.regular{border-left-color:#f2b01e}
+.bloque.mal{border-left-color:var(--ko)}
+.bloque span{flex:1}
+.bloque b{font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);font-size:.82rem}
+@media (max-width:560px){
+  main{padding:18px 12px 60px}
+  .barra .timer{order:-1;margin-left:0}
+  .barra strong{font-size:.88rem}
+}
+@media print{
+  nav.indice,.acciones,.barra,.top{display:none}
+  body{background:#fff}
+  .examen{display:none}
+  .card,details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="volver" href="../">← Ciencias Sociales</a>
+    <span class="etiqueta" style="margin:0">Sección especial · examen</span>
+  </div>
+
+  <header class="hero">
+    <h1>La Edad Moderna en España</h1>
+    <p>Guía rápida para preparar el examen: qué pasó, quién gobernó, cómo era la sociedad y qué preguntas suelen caer. Al final tienes un examen de 30 preguntas con nota.</p>
+    <div class="fechas">
+      <span>1469 · boda de los Reyes Católicos</span>
+      <span>1492 · Granada y América</span>
+      <span>1516 · Carlos I</span>
+      <span>1700 · Felipe V</span>
+      <span>1789 · Revolución Francesa</span>
+    </div>
+  </header>
+
+  <nav class="indice" aria-label="Secciones">
+    <a href="#esencial">Lo esencial</a>
+    <a href="#cronologia">Cronología</a>
+    <a href="#personajes">Personajes</a>
+    <a href="#conceptos">Conceptos</a>
+    <a href="#preguntas">Preguntas típicas</a>
+    <a href="#plan">Plan de repaso</a>
+    <a href="#examen">Examen</a>
+  </nav>
+
+  <section id="esencial">
+    <h2>Lo esencial en 6 bloques</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>1. Los Reyes Católicos (1479-1516)</h3>
+        <ul>
+          <li>Isabel de Castilla y Fernando de Aragón se casan en <b>1469</b> y unen sus reinos en <b>1479</b>.</li>
+          <li>Crean un Estado más fuerte: ejército permanente, Santa Hermandad, Inquisición y consejos.</li>
+          <li>En <b>1492</b> conquistan Granada, financian el viaje de Colón y expulsan a los judíos no convertidos.</li>
+          <li>En <b>1512</b> se incorpora Navarra.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>2. Los Austrias mayores (1516-1598)</h3>
+        <ul>
+          <li><b>Carlos I</b> hereda un imperio enorme en Europa y América.</li>
+          <li><b>1519-1522</b>: Magallanes y Elcano dan la primera vuelta al mundo.</li>
+          <li>Conquista de México (Cortés) y del Perú (Pizarro).</li>
+          <li><b>Felipe II</b>: imperio muy extenso, capital en Madrid (1561), El Escorial, victoria de Lepanto (1571) y derrota de la Armada Invencible (1588).</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>3. El siglo XVII: los Austrias menores</h3>
+        <ul>
+          <li>Gobiernan Felipe III, Felipe IV y Carlos II, con <b>validos</b> que mandan en su nombre.</li>
+          <li>Crisis económica, epidemias y guerras. En <b>1640</b> se separa Portugal.</li>
+          <li><b>1648</b>: Paz de Westfalia.</li>
+          <li>Es el <b>Siglo de Oro</b>: Cervantes, Lope de Vega, Calderón, Velázquez, Murillo.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>4. Los Borbones (1700-1788)</h3>
+        <ul>
+          <li><b>1700</b>: muere Carlos II sin hijos. Guerra de Sucesión.</li>
+          <li><b>Felipe V</b>, primer rey Borbón. Paz de Utrecht (1713).</li>
+          <li><b>Decretos de Nueva Planta</b>: centralizan el Estado y suprimen fueros de la Corona de Aragón.</li>
+          <li><b>Carlos III</b> impulsa reformas ilustradas: academias, obras públicas, ciencia.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>5. Sociedad y economía</h3>
+        <ul>
+          <li>Sociedad <b>estamental</b>: nobleza, clero y estado llano. Se pertenecía a un grupo por nacimiento.</li>
+          <li>La nobleza tenía privilegios; el estado llano pagaba impuestos.</li>
+          <li>Llega plata de América. La <b>Casa de Contratación</b> (Sevilla) controla el comercio colonial.</li>
+          <li>En el siglo XVII hay crisis; en el XVIII, recuperación y crecimiento de la población.</li>
+        </ul>
+      </article>
+
+      <article class="card">
+        <h3>6. Cultura y final de la época</h3>
+        <ul>
+          <li><b>Renacimiento</b> (siglo XVI) y <b>Barroco</b> (siglo XVII).</li>
+          <li><b>Ilustración</b> (siglo XVIII): confianza en la razón, la ciencia y la educación.</li>
+          <li>La Edad Moderna termina con la <b>Revolución Francesa (1789)</b>.</li>
+          <li>En España, el siglo XIX empieza con la Guerra de la Independencia (1808).</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="cronologia">
+    <h2>Cronología que hay que saber</h2>
+    <div class="timeline">
+      <div class="tl-item"><b>1469</b><span>Boda de Isabel de Castilla y Fernando de Aragón.</span></div>
+      <div class="tl-item"><b>1479</b><span>Unión de Castilla y Aragón: nace la monarquía de los Reyes Católicos.</span></div>
+      <div class="tl-item"><b>1492</b><span>Conquista de Granada, llegada de Colón a América y expulsión de los judíos.</span></div>
+      <div class="tl-item"><b>1512</b><span>Incorporación de Navarra.</span></div>
+      <div class="tl-item"><b>1516</b><span>Carlos I, primer rey de la Casa de Austria en España.</span></div>
+      <div class="tl-item"><b>1519-1522</b><span>Magallanes y Elcano completan la primera vuelta al mundo.</span></div>
+      <div class="tl-item"><b>1556</b><span>Felipe II sube al trono.</span></div>
+      <div class="tl-item"><b>1571</b><span>Batalla de Lepanto.</span></div>
+      <div class="tl-item"><b>1588</b><span>Derrota de la Armada Invencible.</span></div>
+      <div class="tl-item"><b>1609</b><span>Expulsión de los moriscos.</span></div>
+      <div class="tl-item"><b>1640</b><span>Separación de Portugal.</span></div>
+      <div class="tl-item"><b>1648</b><span>Paz de Westfalia.</span></div>
+      <div class="tl-item"><b>1700</b><span>Muere Carlos II sin descendencia: fin de los Austrias.</span></div>
+      <div class="tl-item"><b>1713</b><span>Paz de Utrecht: Felipe V reconocido como rey.</span></div>
+      <div class="tl-item"><b>1789</b><span>Revolución Francesa: fin de la Edad Moderna.</span></div>
+    </div>
+  </section>
+
+  <section id="personajes">
+    <h2>Personajes clave</h2>
+    <div class="personajes">
+      <div class="persona"><b>Isabel y Fernando</b><small>Reyes Católicos. Unen Castilla y Aragón y crean un Estado más fuerte.</small></div>
+      <div class="persona"><b>Carlos I</b><small>Primer Austria. Hereda un imperio europeo y americano.</small></div>
+      <div class="persona"><b>Felipe II</b><small>Imperio muy extenso. El Escorial, Lepanto y la Armada Invencible.</small></div>
+      <div class="persona"><b>Felipe IV</b><small>Austria menor. Gobierno de Olivares y crisis de 1640.</small></div>
+      <div class="persona"><b>Carlos II</b><small>Último Austria. Muere sin hijos en 1700.</small></div>
+      <div class="persona"><b>Felipe V</b><small>Primer Borbón. Centraliza el Estado con la Nueva Planta.</small></div>
+      <div class="persona"><b>Carlos III</b><small>Rey ilustrado. Reformas, academias y obras públicas.</small></div>
+      <div class="persona"><b>Colón · Elcano</b><small>Viaje a América (1492) y primera vuelta al mundo (1519-1522).</small></div>
+      <div class="persona"><b>Cervantes · Velázquez</b><small>El Quijote y Las Meninas: cumbre del Siglo de Oro.</small></div>
+    </div>
+  </section>
+
+  <section id="conceptos">
+    <h2>Conceptos que suelen preguntar</h2>
+    <details><summary>Monarquía autoritaria</summary><p>Sistema en el que el rey concentra más poder: ejército permanente, funcionarios y control de la Iglesia. La impusieron los Reyes Católicos.</p></details>
+    <details><summary>Valido</summary><p>Persona de confianza a la que el rey dejaba gobernar en su nombre. Fue típico del siglo XVII (por ejemplo, el duque de Lerma con Felipe III).</p></details>
+    <details><summary>Mayorazgo</summary><p>Norma por la que los bienes de una familia pasaban al hijo mayor, para no dividir el patrimonio nobiliario.</p></details>
+    <details><summary>Sociedad estamental</summary><p>Sociedad dividida en nobleza, clero y estado llano. Se pertenecía a un estamento por nacimiento y era muy difícil cambiar.</p></details>
+    <details><summary>Decretos de Nueva Planta</summary><p>Leyes de Felipe V que suprimieron los fueros de la Corona de Aragón y unificaron la organización del Estado.</p></details>
+    <details><summary>Ilustración</summary><p>Movimiento del siglo XVIII que confiaba en la razón, la ciencia y la educación para mejorar la sociedad.</p></details>
+    <details><summary>Casa de Contratación</summary><p>Institución creada en 1503 en Sevilla para controlar el comercio y la navegación con América.</p></details>
+    <details><summary>Siglo de Oro</summary><p>Época de gran esplendor cultural en España (siglos XVI-XVII): Cervantes, Lope, Calderón, Velázquez.</p></details>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas típicas de examen</h2>
+    <p class="aviso">Intenta responderlas en voz alta o por escrito antes de abrir la respuesta.</p>
+    <details><summary>¿Por qué 1492 es un año clave?</summary><p>Porque ocurrieron tres hechos importantes: la conquista de Granada, la llegada de Colón a América y la expulsión de los judíos que no se convirtieron.</p></details>
+    <details><summary>¿Qué diferencia hay entre los Austrias mayores y los menores?</summary><p>Los mayores (Carlos I y Felipe II) gobernaron personalmente un imperio muy poderoso. Los menores (Felipe III, Felipe IV y Carlos II) dejaron el gobierno en manos de validos y fue una época de crisis.</p></details>
+    <details><summary>¿Qué fue la primera vuelta al mundo y quiénes la hicieron?</summary><p>Fue la expedición que salió en 1519 al mando de Magallanes y volvió en 1522 con Elcano. Demostró que la Tierra es esférica y que se podía llegar a Asia navegando hacia el oeste.</p></details>
+    <details><summary>¿Por qué se produjo la guerra de Sucesión?</summary><p>Porque Carlos II murió sin hijos en 1700 y dos candidatos querían el trono: Felipe de Borbón y el archiduque Carlos de Austria. Ganó Felipe V.</p></details>
+    <details><summary>¿Qué cambios introdujeron los Borbones?</summary><p>Centralizaron el Estado, suprimieron los fueros de la Corona de Aragón con la Nueva Planta y aplicaron reformas ilustradas, sobre todo con Carlos III.</p></details>
+    <details><summary>¿Cómo era la sociedad de la Edad Moderna?</summary><p>Estamental: nobleza y clero tenían privilegios; el estado llano pagaba impuestos y trabajaba. Se pertenecía a un grupo por nacimiento.</p></details>
+    <details><summary>¿Qué fue el Siglo de Oro?</summary><p>El gran momento cultural de los siglos XVI y XVII, con Cervantes, Lope de Vega, Calderón, Quevedo, Velázquez y Murillo.</p></details>
+    <details><summary>¿Cuándo termina la Edad Moderna?</summary><p>Con la Revolución Francesa en 1789. En España, el siglo XIX se abre con la Guerra de la Independencia en 1808.</p></details>
+  </section>
+
+  <section id="plan">
+    <h2>Plan de repaso en 3 días</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Día 1</h3><p>Lee «Lo esencial» y la cronología. Cuenta la historia en voz alta usando solo las fechas.</p></div>
+      <div class="card"><h3>Día 2</h3><p>Memoriza personajes y conceptos. Haz las preguntas típicas sin mirar las respuestas.</p></div>
+      <div class="card"><h3>Día 3</h3><p>Haz el examen completo. Repasa solo los fallos y vuelve a intentarlo.</p></div>
+    </div>
+  </section>
+
+  <section id="examen">
+    <h2>Examen de la Edad Moderna</h2>
+    <p class="aviso">30 preguntas · 30 minutos · nota sobre 10. Se aprueba con 5. Puedes cambiar respuestas antes de entregar.</p>
+
+    <div class="examen">
+      <div class="barra">
+        <strong>Examen · Edad Moderna</strong>
+        <span class="timer" id="timer" aria-label="Tiempo restante">30:00</span>
+        <div class="progreso"><i id="progreso"></i></div>
+      </div>
+
+      <form id="form-examen">
+        <div id="lista-preguntas"></div>
+        <div class="acciones">
+          <button class="btn btn-pri" type="submit" id="entregar">Entregar examen</button>
+          <button class="btn btn-sec" type="button" id="reiniciar">Borrar respuestas</button>
+        </div>
+      </form>
+
+      <div class="resultado" id="resultado" aria-live="polite">
+        <h3 id="titulo-resultado">Resultado</h3>
+        <div class="cifras">
+          <div class="cifra"><b id="nota">0</b><small>nota sobre 10</small></div>
+          <div class="cifra"><b id="aciertos">0/30</b><small>aciertos</small></div>
+          <div class="cifra"><b id="tiempo">0:00</b><small>tiempo usado</small></div>
+        </div>
+        <p id="mensaje"></p>
+        <div class="bloques" id="bloques"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Sección especial de repaso · <a href="../">Ciencias Sociales 5º</a> · Material no oficial, sin relación con ninguna editorial.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+  var PREGUNTAS = [
+    { b: "Reyes Católicos", q: "¿En qué año conquistaron Granada los Reyes Católicos y llegó Colón a América?", o: ["1492", "1479", "1516", "1700"], c: 0, e: "En 1492 ocurrieron la conquista de Granada y la llegada de Colón a América." },
+    { b: "Reyes Católicos", q: "¿Quiénes eran los Reyes Católicos?", o: ["Isabel de Castilla y Fernando de Aragón", "Carlos I y Felipe II", "Felipe V y Carlos III", "Juana y Felipe el Hermoso"], c: 0, e: "Se casaron en 1469 y unieron Castilla y Aragón en 1479." },
+    { b: "Reyes Católicos", q: "¿En qué año se unieron Castilla y Aragón?", o: ["1469", "1479", "1492", "1512"], c: 1, e: "La unión dinástica se produjo en 1479." },
+    { b: "Reyes Católicos", q: "¿Qué hicieron los Reyes Católicos con los judíos que no se convirtieron?", o: ["Los expulsaron", "Les dieron tierras", "Los nombraron consejeros", "Nada"], c: 0, e: "En 1492 ordenaron su expulsión." },
+    { b: "Reyes Católicos", q: "¿Qué reino se incorporó a la monarquía en 1512?", o: ["Navarra", "Portugal", "Granada", "Aragón"], c: 0, e: "Navarra se incorporó en 1512." },
+    { b: "Reyes Católicos", q: "¿Qué institución crearon los Reyes Católicos para perseguir delitos en los caminos?", o: ["La Santa Hermandad", "La Casa de Contratación", "El Consejo de Indias", "La Academia"], c: 0, e: "La Santa Hermandad era una especie de policía rural." },
+
+    { b: "Austrias", q: "¿Quién fue el primer rey de la Casa de Austria en España?", o: ["Carlos I", "Felipe II", "Felipe V", "Carlos II"], c: 0, e: "Carlos I reinó desde 1516." },
+    { b: "Austrias", q: "¿Qué expedición dio la primera vuelta al mundo?", o: ["Magallanes y Elcano", "Colón", "Cortés", "Pizarro"], c: 0, e: "Salió en 1519 y volvió en 1522." },
+    { b: "Austrias", q: "¿Quién conquistó el imperio azteca de México?", o: ["Hernán Cortés", "Francisco Pizarro", "Elcano", "Colón"], c: 0, e: "Cortés conquistó México; Pizarro, el Perú." },
+    { b: "Austrias", q: "¿Qué rey mandó construir el monasterio de El Escorial?", o: ["Felipe II", "Carlos I", "Felipe IV", "Carlos III"], c: 0, e: "Felipe II lo mandó construir en el siglo XVI." },
+    { b: "Austrias", q: "¿Qué batalla naval ganó Felipe II en 1571?", o: ["Lepanto", "Trafalgar", "Guadalete", "Las Navas de Tolosa"], c: 0, e: "Fue una victoria sobre los turcos." },
+    { b: "Austrias", q: "¿Qué pasó con la Armada Invencible en 1588?", o: ["Fue derrotada", "Ganó la batalla", "No salió del puerto", "Llegó a América"], c: 0, e: "Fue derrotada frente a Inglaterra." },
+    { b: "Austrias", q: "¿Qué institución controlaba el comercio con América?", o: ["La Casa de Contratación", "La Santa Hermandad", "La Inquisición", "El Consejo de Castilla"], c: 0, e: "Se creó en Sevilla en 1503." },
+
+    { b: "Siglo XVII", q: "¿Qué era un valido?", o: ["Una persona que gobernaba en nombre del rey", "Un consejero elegido por el pueblo", "Un general del ejército", "Un impuesto"], c: 0, e: "Los Austrias menores dejaron el poder en sus validos." },
+    { b: "Siglo XVII", q: "¿En qué año se separó Portugal de España?", o: ["1640", "1580", "1700", "1713"], c: 0, e: "Portugal recuperó su independencia en 1640." },
+    { b: "Siglo XVII", q: "¿Qué paz se firmó en 1648?", o: ["La Paz de Westfalia", "La Paz de Utrecht", "La Paz de Augsburgo", "La Paz de París"], c: 0, e: "Puso fin a la Guerra de los Treinta Años." },
+    { b: "Siglo XVII", q: "¿Qué estilo artístico dominó el siglo XVII?", o: ["El Barroco", "El Renacimiento", "El Neoclasicismo", "El Románico"], c: 0, e: "Velázquez y Murillo son autores barrocos." },
+    { b: "Siglo XVII", q: "¿Quién escribió «El Quijote»?", o: ["Miguel de Cervantes", "Lope de Vega", "Calderón de la Barca", "Quevedo"], c: 0, e: "Se publicó en 1605 y 1615." },
+    { b: "Siglo XVII", q: "¿Quién pintó «Las Meninas»?", o: ["Velázquez", "Goya", "El Greco", "Murillo"], c: 0, e: "Velázquez la pintó en 1656." },
+
+    { b: "Borbones", q: "¿Qué rey murió sin descendencia en 1700?", o: ["Carlos II", "Felipe IV", "Carlos III", "Felipe II"], c: 0, e: "Su muerte provocó la guerra de Sucesión." },
+    { b: "Borbones", q: "¿Qué dinastía llegó al trono en 1700?", o: ["Los Borbones", "Los Austrias", "Los Trastámara", "Los Reyes Católicos"], c: 0, e: "Felipe V fue el primer Borbón." },
+    { b: "Borbones", q: "¿Quién fue el primer rey Borbón de España?", o: ["Felipe V", "Carlos III", "Fernando VI", "Carlos II"], c: 0, e: "Reinó desde 1700." },
+    { b: "Borbones", q: "¿Qué tratado se firmó en 1713?", o: ["Utrecht", "Westfalia", "Tordesillas", "Viena"], c: 0, e: "Reconoció a Felipe V como rey de España." },
+    { b: "Borbones", q: "¿Qué suprimieron los Decretos de Nueva Planta?", o: ["Los fueros de la Corona de Aragón", "La Inquisición", "El ejército", "El comercio con América"], c: 0, e: "Centralizaron el Estado." },
+    { b: "Borbones", q: "¿Qué rey impulsó las reformas ilustradas en la segunda mitad del siglo XVIII?", o: ["Carlos III", "Felipe II", "Carlos II", "Felipe V"], c: 0, e: "Gobernó entre 1759 y 1788." },
+
+    { b: "Sociedad y cultura", q: "¿Qué movimiento del siglo XVIII confiaba en la razón y la ciencia?", o: ["La Ilustración", "El Barroco", "El Renacimiento", "El Humanismo"], c: 0, e: "Influyó en la educación y las reformas." },
+    { b: "Sociedad y cultura", q: "¿Cuáles eran los tres estamentos de la sociedad moderna?", o: ["Nobleza, clero y estado llano", "Ricos, clase media y pobres", "Reyes, nobles y esclavos", "Clero, burgueses y campesinos"], c: 0, e: "Se pertenecía a un estamento por nacimiento." },
+    { b: "Sociedad y cultura", q: "¿Qué era el mayorazgo?", o: ["Heredar los bienes el hijo mayor", "Un impuesto sobre la tierra", "Un cargo del ayuntamiento", "Una ley de comercio"], c: 0, e: "Evitaba dividir el patrimonio familiar." },
+    { b: "Sociedad y cultura", q: "¿En qué año empezó la Revolución Francesa?", o: ["1789", "1808", "1700", "1648"], c: 0, e: "Marca el final de la Edad Moderna." },
+    { b: "Sociedad y cultura", q: "¿Qué metal llegaba en grandes cantidades de América?", o: ["La plata", "El hierro", "El estaño", "El aluminio"], c: 0, e: "La plata americana fue clave en la economía." }
+  ];
+
+  var TOTAL = PREGUNTAS.length;
+  var DURACION = 30 * 60;
+  var inicio = null, timerId = null, entregado = false;
+  var cont = document.getElementById("lista-preguntas");
+  var form = document.getElementById("form-examen");
+  var resultado = document.getElementById("resultado");
+  var timerEl = document.getElementById("timer");
+  var progreso = document.getElementById("progreso");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function pintar() {
+    var html = "";
+    PREGUNTAS.forEach(function (p, i) {
+      html += '<div class="pregunta" id="p' + i + '" data-bloque="' + esc(p.b) + '">';
+      html += '<div class="num">Pregunta ' + (i + 1) + " · " + esc(p.b) + "</div>";
+      html += "<h3>" + esc(p.q) + "</h3>";
+      html += '<div class="opciones">';
+      p.o.forEach(function (o, k) {
+        html += '<label><input type="radio" name="p' + i + '" value="' + k + '" data-i="' + i + '"><span>' + esc(o) + "</span></label>";
+      });
+      html += "</div>";
+      html += '<p class="explica">' + esc(p.e) + "</p>";
+      html += "</div>";
+    });
+    cont.innerHTML = html;
+  }
+
+  function responder() {
+    var n = 0;
+    PREGUNTAS.forEach(function (_, i) {
+      if (form.querySelector('input[name="p' + i + '"]:checked')) n++;
+    });
+    progreso.style.width = Math.round((n / TOTAL) * 100) + "%";
+  }
+
+  function fmt(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function tic() {
+    if (!inicio || entregado) return;
+    var restante = Math.max(0, DURACION - Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(restante);
+    timerEl.classList.toggle("urgente", restante <= 300);
+    if (restante <= 0) corregir(true);
+  }
+
+  function corregir(auto) {
+    if (entregado) return;
+    if (!auto) {
+      var sin = 0;
+      PREGUNTAS.forEach(function (_, i) { if (!form.querySelector('input[name="p' + i + '"]:checked')) sin++; });
+      if (sin > 0 && !confirm("Quedan " + sin + " preguntas sin responder. ¿Entregar igualmente?")) return;
+    }
+    entregado = true;
+    clearInterval(timerId);
+    var usado = Math.min(DURACION, Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(Math.max(0, DURACION - usado));
+
+    var aciertos = 0;
+    var porBloque = {};
+    PREGUNTAS.forEach(function (p, i) {
+      var marcada = form.querySelector('input[name="p' + i + '"]:checked');
+      var elegida = marcada ? Number(marcada.value) : -1;
+      var ok = elegida === p.c;
+      if (ok) aciertos++;
+      if (!porBloque[p.b]) porBloque[p.b] = { ok: 0, total: 0 };
+      porBloque[p.b].total++;
+      if (ok) porBloque[p.b].ok++;
+
+      var caja = document.getElementById("p" + i);
+      caja.classList.add("corregida");
+      var labels = caja.querySelectorAll(".opciones label");
+      labels.forEach(function (lab, k) {
+        if (k === p.c) lab.classList.add("correcta");
+        else if (k === elegida) lab.classList.add("incorrecta");
+      });
+      caja.querySelectorAll("input").forEach(function (inp) { inp.disabled = true; });
+    });
+
+    var nota = Math.round((aciertos / TOTAL) * 100) / 10;
+    document.getElementById("nota").textContent = nota.toFixed(1).replace(".", ",");
+    document.getElementById("aciertos").textContent = aciertos + "/" + TOTAL;
+    document.getElementById("tiempo").textContent = fmt(usado);
+    document.getElementById("titulo-resultado").textContent = nota >= 5 ? "¡Aprobado!" : "Hay que repasar";
+    document.getElementById("mensaje").textContent = nota >= 5
+      ? "Buen trabajo. Repasa solo las preguntas marcadas en rojo para asegurar el examen."
+      : "No pasa nada: lee las explicaciones de las preguntas falladas y vuelve a intentarlo.";
+
+    var html = "";
+    Object.keys(porBloque).forEach(function (b) {
+      var d = porBloque[b];
+      var clase = d.ok === d.total ? "bien" : d.ok > 0 ? "regular" : "mal";
+      html += '<div class="bloque ' + clase + '"><span>' + esc(b) + "</span><b>" + d.ok + "/" + d.total + "</b></div>";
+    });
+    document.getElementById("bloques").innerHTML = html;
+    resultado.classList.add("visible");
+    resultado.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("entregar").disabled = true;
+  }
+
+  form.addEventListener("change", responder);
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); corregir(false); });
+  document.getElementById("reiniciar").addEventListener("click", function () {
+    if (entregado) { location.reload(); return; }
+    form.reset(); responder();
+  });
+
+  pintar();
+  inicio = Date.now();
+  timerId = setInterval(tic, 1000);
+  tic();
+})();
+</script>
+</body>
+</html>
