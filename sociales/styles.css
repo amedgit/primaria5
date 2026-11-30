@@ -821,3 +821,5 @@ main {
 .aviso-examen div { flex: 1 1 260px; display: flex; flex-direction: column; }
 .aviso-examen b { font-size: .95rem; }
 .aviso-examen span:not(.ae-ico) { font-size: .84rem; color: var(--texto-suave); }
+
+.be-acciones { display: flex; gap: 8px; flex-wrap: wrap; }

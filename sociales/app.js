@@ -278,7 +278,8 @@
     html += '<div class="be-texto"><span class="etiqueta">Sección especial</span>';
     html += '<h2>La Edad Moderna · prepara el examen</h2>';
     html += '<p class="mini">Guía, cronología, personajes, preguntas típicas y examen de 30 preguntas con nota.</p></div>';
-    html += '<a class="btn btn-primario" href="./edad-moderna/">Entrar</a></section>';
+    html += '<div class="be-acciones"><a class="btn btn-primario" href="./edad-moderna/">Guía general</a>';
+    html += '<a class="btn btn-secundario" href="./tema-6/">Tema 6 del libro</a></div></section>';
 
     html += '<section aria-labelledby="titulo-unidades">';
     html += '<div class="seccion-cab">';
@@ -380,7 +381,8 @@
     if (u.id === "s8" || u.id === "s9") {
       html += '<div class="aviso-examen"><span class="ae-ico" aria-hidden="true">🏛️</span>';
       html += '<div><b>¿Tienes examen de la Edad Moderna?</b><span>Hay una sección especial con guía, cronología y un examen de 30 preguntas.</span></div>';
-      html += '<a class="btn btn-secundario" href="./edad-moderna/">Preparar examen</a></div>';
+      html += '<a class="btn btn-secundario" href="./edad-moderna/">Guía general</a>';
+      html += '<a class="btn btn-secundario" href="./tema-6/">Tema 6 del libro</a></div>';
     }
 
 

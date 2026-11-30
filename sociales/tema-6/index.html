@@ -1,0 +1,702 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Edad Moderna · Tema 6 · Ciencias Sociales 5º</title>
+<meta name="description" content="Resumen y examen del tema 6 de Ciencias Sociales 5º: grandes exploraciones, Imperio español, conquista de América, siglo XVIII y legado.">
+<meta name="theme-color" content="#8a6a3b">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<style>
+:root{
+  --fondo:#fbf7f0;--sup:#fff;--texto:#1e2a32;--suave:#5b6b75;--borde:#e6dccd;
+  --pri:#8a6a3b;--pri-osc:#6d5229;--pri-suave:#f3ead9;--teal:#147d6f;
+  --ok:#1f8a4c;--ok-fondo:#e4f6ea;--ko:#c0392b;--ko-fondo:#fdeaea;
+  --sombra:0 2px 4px rgba(30,42,50,.05),0 12px 28px rgba(30,42,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1000px 420px at 90% -10%, rgba(138,106,59,.10), transparent 60%),
+    var(--fondo);
+  color:var(--texto);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+a{color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:26px 18px 70px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.volver{font-weight:650;text-decoration:none;color:var(--suave)}
+.volver:hover{color:var(--pri)}
+.hero{
+  background:linear-gradient(135deg,#fff,var(--pri-suave));
+  border:1px solid var(--borde);border-radius:24px;padding:clamp(22px,4vw,38px);
+  box-shadow:var(--sombra);margin-bottom:22px;
+}
+.etiqueta{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--pri);background:#fff;border:1px solid var(--borde);padding:5px 11px;border-radius:999px;margin-bottom:10px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 .25em}
+.hero p{color:var(--suave);max-width:65ch;margin:0}
+.fechas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.fechas span{background:#fff;border:1px solid var(--borde);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:650}
+nav.indice{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+nav.indice a{text-decoration:none;background:var(--sup);border:1px solid var(--borde);color:var(--texto);
+  padding:8px 13px;border-radius:999px;font-size:.83rem;font-weight:650}
+nav.indice a:hover{border-color:var(--pri);color:var(--pri)}
+section{margin-bottom:42px}
+h2{font-size:clamp(1.25rem,2.5vw,1.55rem);margin:0 0 14px;scroll-margin-top:20px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 .8em}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px 18px}
+.card p{margin:0;color:var(--suave);font-size:.9rem}
+.card ul{margin:6px 0 0;padding-left:1.1em;color:var(--suave);font-size:.9rem}
+.card li{margin-bottom:4px}
+.card .mini{font-size:.78rem}
+
+/* cronología */
+.timeline{position:relative;margin-left:8px;padding-left:26px;border-left:3px solid var(--pri-suave)}
+.tl-item{position:relative;padding:0 0 18px 0}
+.tl-item::before{content:"";position:absolute;left:-35px;top:4px;width:14px;height:14px;border-radius:50%;
+  background:var(--pri);border:3px solid var(--fondo)}
+.tl-item b{display:inline-block;color:var(--pri);font-size:.92rem;margin-right:6px}
+.tl-item span{color:var(--suave);font-size:.9rem}
+
+.personajes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.persona{background:var(--sup);border:1px solid var(--borde);border-radius:14px;padding:12px 14px}
+.persona b{display:block;font-size:.92rem}
+.persona small{color:var(--suave);font-size:.78rem}
+
+details{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:650;font-size:.94rem}
+details[open] summary{margin-bottom:8px}
+details p{color:var(--suave);font-size:.9rem;margin:0}
+.aviso{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px 16px;font-size:.88rem;margin-bottom:14px}
+
+/* examen */
+.examen{background:var(--sup);border:1px solid var(--borde);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:var(--sombra)}
+.barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(8px);
+  padding:10px 0;border-bottom:1px solid var(--borde);margin-bottom:18px}
+.barra strong{font-size:.95rem}
+.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;background:var(--pri-suave);
+  border:1px solid var(--borde);padding:6px 13px;border-radius:999px}
+.timer.urgente{background:var(--ko);color:#fff;border-color:var(--ko)}
+.progreso{flex:1 1 100%;height:8px;background:#f3ece1;border-radius:999px;overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.pregunta{border-bottom:1px solid var(--borde);padding:16px 0}
+.pregunta:last-of-type{border-bottom:0}
+.pregunta .num{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--pri);text-transform:uppercase}
+.pregunta h3{font-size:1rem;margin:4px 0 10px}
+.opciones{display:grid;gap:7px}
+.opciones label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--borde);border-radius:10px;
+  padding:9px 12px;cursor:pointer;font-size:.9rem;background:var(--fondo)}
+.opciones label:hover{border-color:var(--pri)}
+.opciones input{margin-top:4px;accent-color:var(--pri)}
+.opciones label.correcta{border-color:var(--ok);background:var(--ok-fondo)}
+.opciones label.incorrecta{border-color:var(--ko);background:var(--ko-fondo)}
+.explica{display:none;margin:10px 0 0;font-size:.85rem;color:var(--suave);background:var(--fondo);border-radius:10px;padding:9px 12px}
+.pregunta.corregida .explica{display:block}
+.acciones{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-osc)}
+.btn-sec{background:var(--sup);border:1px solid var(--borde);color:var(--texto)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.resultado{display:none;margin-top:20px;border:1px solid var(--borde);border-radius:16px;padding:18px;background:var(--fondo)}
+.resultado.visible{display:block}
+.cifras{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cifra{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:8px 16px;min-width:100px}
+.cifra b{display:block;font-size:1.3rem}
+.cifra small{color:var(--suave);font-size:.72rem}
+.bloques{display:grid;gap:6px;margin-top:12px}
+.bloque{display:flex;gap:10px;align-items:center;font-size:.87rem;background:var(--sup);
+  border:1px solid var(--borde);border-left:4px solid var(--borde);border-radius:9px;padding:7px 11px}
+.bloque.bien{border-left-color:var(--ok)}
+.bloque.regular{border-left-color:#f2b01e}
+.bloque.mal{border-left-color:var(--ko)}
+.bloque span{flex:1}
+.bloque b{font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);font-size:.82rem}
+@media (max-width:560px){
+  main{padding:18px 12px 60px}
+  .barra .timer{order:-1;margin-left:0}
+  .barra strong{font-size:.88rem}
+}
+@media print{
+  nav.indice,.acciones,.barra,.top{display:none}
+  body{background:#fff}
+  .examen{display:none}
+  .card,details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="volver" href="../">← Ciencias Sociales</a>
+    <span class="etiqueta" style="margin:0">Tema 6 · tu libro</span>
+  </div>
+
+  <header class="hero">
+    <h1>Viajamos a la Edad Moderna</h1>
+    <p>Resumen y examen hechos a partir de las páginas 110-121 de tu libro. Incluye las grandes exploraciones, los cambios de la época, el Imperio español, la conquista de América, el siglo XVIII y el legado cultural.</p>
+    <div class="fechas">
+      <span>1492 · América</span>
+      <span>1516 · Carlos I</span>
+      <span>1556 · Felipe II</span>
+      <span>1700 · Felipe V</span>
+      <span>1789 · fin de la Edad Moderna</span>
+    </div>
+  </header>
+
+  <nav class="indice" aria-label="Secciones">
+    <a href="#exploraciones">Exploraciones</a>
+    <a href="#cambios">Una época de cambios</a>
+    <a href="#imperio">El Imperio español</a>
+    <a href="#america">Conquista de América</a>
+    <a href="#siglo18">El siglo XVIII</a>
+    <a href="#legado">El legado</a>
+    <a href="#cronologia">Cronología</a>
+    <a href="#preguntas">Preguntas típicas</a>
+    <a href="#examen">Examen</a>
+  </nav>
+
+  <section id="exploraciones">
+    <h2>1. Un tiempo de grandes exploraciones</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>¿Por qué se exploró el mundo?</h3>
+        <ul>
+          <li>Se buscaba una <b>nueva ruta a Asia</b> para comerciar sin depender de los turcos.</li>
+          <li>Se conocía África y Asia, pero no América, Oceanía ni la Antártida.</li>
+          <li>Avances en navegación: <b>brújula</b>, <b>astrolabio</b>, cartas náuticas y la <b>carabela</b>.</li>
+          <li>Los viajes eran largos y peligrosos; se financiaban con el apoyo de los reyes.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>El viaje de Colón</h3>
+        <ul>
+          <li>Cristóbal Colón pensaba que la Tierra era esférica y que podía llegar a Asia navegando hacia el oeste.</li>
+          <li>Los Reyes Católicos financiaron la expedición, que salió de <b>Palos de la Frontera</b> el 3 de agosto de 1492.</li>
+          <li>El 12 de octubre llegaron a una isla del Caribe: <b>San Salvador</b>.</li>
+          <li>Colón murió creyendo que había llegado a Asia. <b>Américo Vespucio</b> demostró que era un continente nuevo: por eso se llama América.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>¿Quiénes vivían en América?</h3>
+        <ul>
+          <li><b>Aztecas</b>: imperio con capital en <b>Tenochtitlan</b> (México).</li>
+          <li><b>Incas</b>: imperio andino con capital en <b>Cuzco</b> (Perú).</li>
+          <li><b>Mayas</b>: ciudades-Estado en el actual México, Guatemala y Honduras; destacaron en matemáticas y astronomía.</li>
+          <li>También había muchos pueblos pequeños y tribus.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Consecuencias del encuentro</h3>
+        <ul>
+          <li>De América llegaron a Europa <b>patata, tomate, maíz, cacao</b> y grandes cantidades de <b>oro y plata</b>.</li>
+          <li>De Europa se llevaron <b>caballos, vacas, ovejas, trigo</b> y nuevas técnicas.</li>
+          <li>Se extendieron el <b>castellano</b> y la <b>religión católica</b>.</li>
+          <li>Muchos indígenas murieron por enfermedades, guerras y malos tratos.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="cambios">
+    <h2>2. Una época de cambios</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>Una nueva forma de gobernar</h3>
+        <ul>
+          <li>Los reyes impusieron la <b>monarquía autoritaria</b>: más poder para el rey.</li>
+          <li>Crearon <b>ejércitos permanentes</b> y aumentaron los impuestos.</li>
+          <li>Limitaron el poder de la nobleza y de la Iglesia.</li>
+          <li>Usaron la <b>diplomacia</b> para defender sus intereses.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Sociedad y burguesía</h3>
+        <ul>
+          <li>La sociedad seguía dividida en <b>estamentos</b>: nobleza, clero y estado llano.</li>
+          <li><b>Nobleza y clero</b> eran privilegiados: no pagaban impuestos y tenían leyes propias.</li>
+          <li>El <b>estado llano</b> (campesinos, artesanos, comerciantes) pagaba impuestos.</li>
+          <li>La <b>burguesía</b> (comerciantes y banqueros) se enriqueció, pero seguía sin privilegios.</li>
+          <li>Las mujeres dependían de sus padres o maridos y tenían pocas oportunidades de estudiar.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Humanismo y ciencia</h3>
+        <ul>
+          <li>El <b>humanismo</b> situó al ser humano en el centro y confió en la razón y la experiencia.</li>
+          <li><b>Copérnico</b> defendió que la Tierra gira alrededor del Sol (heliocentrismo).</li>
+          <li><b>Miguel Servet</b> descubrió la circulación pulmonar de la sangre.</li>
+          <li>La ciencia empezó a basarse en la observación y la experimentación.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>La imprenta</h3>
+        <ul>
+          <li><b>Johannes Gutenberg</b> perfeccionó la imprenta en el siglo XV.</li>
+          <li>Permitió producir libros más rápido y más baratos.</li>
+          <li>Las ideas circularon por toda Europa y llegaron a más personas.</li>
+          <li>Fue clave para difundir el humanismo y la ciencia.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="imperio">
+    <h2>3. El Imperio español</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>Los Reyes Católicos</h3>
+        <ul>
+          <li>Isabel de Castilla y Fernando de Aragón se casaron en <b>1469</b> y unieron sus coronas.</li>
+          <li>Crearon un <b>ejército permanente</b> y nombraron <b>corregidores</b> en los municipios.</li>
+          <li>En <b>1492</b> conquistaron Granada y financiaron el viaje de Colón.</li>
+          <li>En <b>1512</b> incorporaron Navarra.</li>
+          <li>Impulsaron la religión católica y expulsaron a judíos y musulmanes no convertidos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Carlos I</h3>
+        <ul>
+          <li>En <b>1516</b> heredó las coronas de Castilla y Aragón y amplios territorios europeos.</li>
+          <li>Fue elegido emperador de Alemania con el nombre de Carlos V.</li>
+          <li>No conocía bien el castellano y se rodeó de consejeros extranjeros.</li>
+          <li>Eso provocó protestas: <b>Comunidades</b> en Castilla y <b>Germanías</b> en Valencia.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Felipe II</h3>
+        <ul>
+          <li>Reinó desde <b>1556</b> y amplió los territorios del imperio.</li>
+          <li>Fijó la capital en <b>Madrid</b> y mandó construir <b>El Escorial</b>.</li>
+          <li>Defendió el catolicismo frente a los protestantes.</li>
+          <li>Venzió a los turcos en <b>Lepanto (1571)</b>; en <b>1588</b> fracasó la <b>Armada Invencible</b>.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>El fin del imperio</h3>
+        <ul>
+          <li>En el siglo XVII gobernaron <b>Felipe III, Felipe IV y Carlos II</b>: los Austrias menores.</li>
+          <li>Dejaron el poder en manos de <b>validos</b>.</li>
+          <li>Fue una época de crisis: guerras, epidemias, menos población y menos plata de América.</li>
+          <li>En <b>1640</b> se separó Portugal.</li>
+          <li><b>Carlos II</b> murió sin descendencia en 1700 y provocó la guerra de Sucesión.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="america">
+    <h2>4. La conquista de América</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>Cómo fue la conquista</h3>
+        <ul>
+          <li>Los españoles ocuparon las islas del Caribe y después el continente.</li>
+          <li>Eran menos, pero tenían <b>armas de fuego, armaduras, caballos y espadas</b>.</li>
+          <li><b>Hernán Cortés</b> conquistó el imperio azteca (México).</li>
+          <li><b>Francisco Pizarro</b> conquistó el imperio inca (Perú).</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Organización del territorio</h3>
+        <ul>
+          <li>Se impusieron las <b>leyes de Castilla</b>, el castellano y la religión católica.</li>
+          <li>Se creó el <b>Consejo de Indias</b> para elaborar las leyes y gobernar.</li>
+          <li>El territorio se organizó en dos <b>virreinatos</b>: Nueva España y Perú.</li>
+          <li>Al frente de cada uno estaba un <b>virrey</b>.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>La sociedad colonial</h3>
+        <ul>
+          <li><b>Población española</b>: ocupaba los cargos de gobierno y tenía grandes propiedades.</li>
+          <li><b>Población mestiza</b>: hijos de españoles e indígenas.</li>
+          <li><b>Población indígena</b>: sufría abusos a pesar de las leyes que la protegían.</li>
+          <li><b>Población negra</b>: fue llevada de África como esclava para los trabajos más duros.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Economía colonial</h3>
+        <ul>
+          <li>Interesaban las <b>minas de oro y plata</b>, donde trabajaban indígenas y esclavos.</li>
+          <li>Se crearon <b>haciendas agrícolas</b> con mano de obra indígena.</li>
+          <li>La <b>Casa de Contratación</b>, en Sevilla, controlaba el comercio con América.</li>
+          <li>Llegaron a Europa plata, patata, tomate, maíz; y a América, caballos, trigo y azúcar.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="siglo18">
+    <h2>5. El siglo XVIII: una nueva época</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>Los Borbones llegan al trono</h3>
+        <ul>
+          <li>Carlos II murió sin hijos en <b>1700</b>.</li>
+          <li>Su testamento dejó el trono a <b>Felipe V de Borbón</b>, nieto del rey de Francia.</li>
+          <li>Otros países apoyaron a Carlos de Habsburgo: estalló la <b>guerra de Sucesión</b>.</li>
+          <li>Terminó en <b>1713</b> con el triunfo de Felipe V y la llegada de los Borbones.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>El gobierno de los Borbones</h3>
+        <ul>
+          <li>Implantaron una <b>monarquía absoluta</b>: el rey concentra todos los poderes.</li>
+          <li><b>Reformas políticas</b>: Decretos de <b>Nueva Planta</b>, que suprimieron los fueros de la Corona de Aragón y centralizaron el Estado.</li>
+          <li>Respetaron los fueros de Navarra y País Vasco.</li>
+          <li><b>Reformas económicas</b>: manufacturas reales, comercio con América, carreteras y canales.</li>
+          <li><b>Reformas culturales</b>: academias, museos y observatorios.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>La Ilustración</h3>
+        <ul>
+          <li>Movimiento del siglo XVIII que confiaba en la <b>razón</b>, la ciencia y la educación.</li>
+          <li>Defendía la igualdad de las personas y los derechos.</li>
+          <li>Criticaba el absolutismo y la división en estamentos.</li>
+          <li>Sus ideas se difundieron en la <b>Enciclopedia</b>.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>El despotismo ilustrado</h3>
+        <ul>
+          <li>Los reyes aplicaron algunas ideas ilustradas sin renunciar a su poder absoluto.</li>
+          <li>Se resume en: «Todo para el pueblo, pero sin el pueblo».</li>
+          <li><b>Carlos III</b> fue el máximo representante en España.</li>
+          <li>Mejoró la educación, la sanidad y las obras públicas, pero no cambió el sistema político.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="legado">
+    <h2>6. El legado de la Edad Moderna</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>La revolución científica</h3>
+        <ul>
+          <li>La ciencia pasó a basarse en la <b>experimentación</b> y la razón.</li>
+          <li><b>Galileo Galilei</b> confirmó el heliocentrismo y perfeccionó el telescopio.</li>
+          <li><b>Isaac Newton</b> explicó la ley de la gravedad y que la luz blanca es una mezcla de colores.</li>
+          <li><b>Anton van Leeuwenhoek</b> perfeccionó el microscopio y observó seres microscópicos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Renacimiento</h3>
+        <ul>
+          <li>Surgió en Italia en el siglo XV y se extendió por Europa.</li>
+          <li>Se inspira en la Antigüedad griega y romana y en el <b>humanismo</b>.</li>
+          <li>Busca la <b>belleza, la proporción y el equilibrio</b>.</li>
+          <li>Artistas: Miguel Ángel, Rafael, Leonardo da Vinci, Sofonisba Anguissola.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Barroco</h3>
+        <ul>
+          <li>Se desarrolló en el siglo XVII.</li>
+          <li>No buscaba la belleza ideal, sino <b>emocionar</b> y mostrar la realidad.</li>
+          <li>Edificios con abundante decoración; pintura y escultura con <b>dramatismo</b>.</li>
+          <li>Artistas: Caravaggio, Bernini, Velázquez, Zurbarán, Murillo.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>El Siglo de Oro español</h3>
+        <ul>
+          <li>Gran esplendor artístico y literario en los siglos XVI y XVII.</li>
+          <li>Literatura: <b>Cervantes</b> (El Quijote), Lope de Vega, Calderón, Quevedo.</li>
+          <li>Pintura: <b>Velázquez</b> (Las Meninas), Zurbarán, Murillo.</li>
+          <li>Arquitectura: catedral de Santiago de Compostela, El Escorial.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="cronologia">
+    <h2>Cronología del tema</h2>
+    <div class="timeline">
+      <div class="tl-item"><b>1469</b><span>Boda de Isabel de Castilla y Fernando de Aragón.</span></div>
+      <div class="tl-item"><b>1492</b><span>Conquista de Granada y llegada de Colón a América.</span></div>
+      <div class="tl-item"><b>1512</b><span>Incorporación de Navarra.</span></div>
+      <div class="tl-item"><b>1516</b><span>Carlos I, primer rey de la Casa de Austria.</span></div>
+      <div class="tl-item"><b>1519-1522</b><span>Primera vuelta al mundo (Magallanes y Elcano).</span></div>
+      <div class="tl-item"><b>1520-1521</b><span>Comunidades y Germanías.</span></div>
+      <div class="tl-item"><b>1556</b><span>Felipe II sube al trono.</span></div>
+      <div class="tl-item"><b>1571</b><span>Batalla de Lepanto.</span></div>
+      <div class="tl-item"><b>1588</b><span>Derrota de la Armada Invencible.</span></div>
+      <div class="tl-item"><b>1609</b><span>Expulsión de los moriscos.</span></div>
+      <div class="tl-item"><b>1640</b><span>Separación de Portugal.</span></div>
+      <div class="tl-item"><b>1648</b><span>Paz de Westfalia.</span></div>
+      <div class="tl-item"><b>1700</b><span>Muere Carlos II: Felipe V, primer Borbón.</span></div>
+      <div class="tl-item"><b>1713</b><span>Paz de Utrecht.</span></div>
+      <div class="tl-item"><b>1789</b><span>Revolución Francesa: fin de la Edad Moderna.</span></div>
+    </div>
+  </section>
+
+  <section id="personajes">
+    <h2>Personajes clave</h2>
+    <div class="personajes">
+      <div class="persona"><b>Colón</b><small>Llegó a América en 1492 creyendo que llegaba a Asia.</small></div>
+      <div class="persona"><b>Cortés y Pizarro</b><small>Conquistaron los imperios azteca e inca.</small></div>
+      <div class="persona"><b>Reyes Católicos</b><small>Unieron Castilla y Aragón e impulsaron los viajes.</small></div>
+      <div class="persona"><b>Carlos I</b><small>Primer Austria; heredó un imperio europeo y americano.</small></div>
+      <div class="persona"><b>Felipe II</b><small>El Escorial, Lepanto y la Armada Invencible.</small></div>
+      <div class="persona"><b>Felipe V</b><small>Primer Borbón; centralizó el Estado.</small></div>
+      <div class="persona"><b>Carlos III</b><small>Rey ilustrado; reformas y obras públicas.</small></div>
+      <div class="persona"><b>Gutenberg</b><small>Perfeccionó la imprenta y difundió las ideas.</small></div>
+      <div class="persona"><b>Copérnico y Galileo</b><small>Defendieron que la Tierra gira alrededor del Sol.</small></div>
+      <div class="persona"><b>Cervantes y Velázquez</b><small>El Quijote y Las Meninas: el Siglo de Oro.</small></div>
+    </div>
+  </section>
+
+  <section id="conceptos">
+    <h2>Conceptos que hay que saber</h2>
+    <details><summary>Monarquía autoritaria</summary><p>El rey concentra más poder: ejército permanente, impuestos, diplomacia y control de la nobleza. La impusieron los Reyes Católicos.</p></details>
+    <details><summary>Burguesía</summary><p>Grupo social formado por comerciantes, banqueros y artesanos enriquecidos. No tenía privilegios como la nobleza.</p></details>
+    <details><summary>Humanismo</summary><p>Movimiento intelectual que sitúa al ser humano en el centro y confía en la razón y la experiencia.</p></details>
+    <details><summary>Virreinato</summary><p>Territorio americano gobernado por un virrey en nombre del rey. Había dos: Nueva España y Perú.</p></details>
+    <details><summary>Casa de Contratación</summary><p>Institución de Sevilla que controlaba el comercio y la navegación con América.</p></details>
+    <details><summary>Ilustración</summary><p>Movimiento del siglo XVIII que confiaba en la razón, la ciencia y la educación para mejorar la sociedad.</p></details>
+    <details><summary>Despotismo ilustrado</summary><p>Los reyes aplican reformas ilustradas sin renunciar al poder absoluto: «Todo para el pueblo, pero sin el pueblo».</p></details>
+    <details><summary>Decretos de Nueva Planta</summary><p>Leyes de Felipe V que suprimieron los fueros de la Corona de Aragón y centralizaron el Estado.</p></details>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas típicas de examen</h2>
+    <p class="aviso">Intenta responderlas antes de abrir la solución.</p>
+    <details><summary>¿Por qué se hicieron las grandes exploraciones?</summary><p>Para buscar una nueva ruta marítima a Asia y comerciar sin depender de los turcos. Ayudaron la brújula, el astrolabio, las cartas náuticas y la carabela.</p></details>
+    <details><summary>¿Qué consecuencias tuvo la llegada a América?</summary><p>Llegaron a Europa patata, tomate, maíz, cacao, oro y plata; a América llegaron caballos, trigo y nuevas técnicas. Se extendieron el castellano y el catolicismo, y muchos indígenas murieron.</p></details>
+    <details><summary>¿Qué era la monarquía autoritaria?</summary><p>Un sistema en el que el rey concentraba más poder: ejército permanente, impuestos para pagar funcionarios, diplomacia y control de la nobleza.</p></details>
+    <details><summary>¿Cómo se organizó América tras la conquista?</summary><p>Con las leyes de Castilla, el castellano y la religión católica. Se creó el Consejo de Indias y dos virreinatos: Nueva España y Perú, cada uno con un virrey.</p></details>
+    <details><summary>¿Cómo era la sociedad colonial?</summary><p>Muy jerárquica: españoles en los cargos y grandes propiedades; mestizos; indígenas sometidos a abusos; y población negra esclava traída de África.</p></details>
+    <details><summary>¿Por qué llegaron los Borbones al trono?</summary><p>Porque Carlos II murió sin hijos en 1700 y dejó el trono a Felipe V. La guerra de Sucesión terminó en 1713 con el triunfo de Felipe V.</p></details>
+    <details><summary>¿Qué fue la Ilustración?</summary><p>Un movimiento del siglo XVIII que confiaba en la razón, la ciencia y la educación, defendía la igualdad y criticaba el absolutismo.</p></details>
+    <details><summary>¿Qué diferencia hay entre Renacimiento y Barroco?</summary><p>El Renacimiento busca belleza, proporción y equilibrio inspirados en la Antigüedad. El Barroco busca emocionar, con dramatismo y abundante decoración.</p></details>
+    <details><summary>¿Qué fue el Siglo de Oro?</summary><p>El gran momento cultural español de los siglos XVI y XVII, con Cervantes, Lope de Vega, Calderón, Velázquez, Zurbarán y Murillo.</p></details>
+    <details><summary>¿Qué papel tuvo la imprenta?</summary><p>Gutenberg la perfeccionó; permitió hacer libros más rápido y baratos y difundir las ideas del humanismo y la ciencia por Europa.</p></details>
+  </section>
+
+  <section id="plan">
+    <h2>Plan de repaso en 3 días</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Día 1</h3><p>Exploraciones y cambios: aprende las causas, los instrumentos y el humanismo.</p></div>
+      <div class="card"><h3>Día 2</h3><p>Imperio y América: reyes, fechas y organización colonial. Repasa la cronología.</p></div>
+      <div class="card"><h3>Día 3</h3><p>Siglo XVIII y legado. Haz el examen y repasa solo los fallos.</p></div>
+    </div>
+  </section>
+
+<section id="examen">
+    <h2>Examen del tema 6</h2>
+    <p class="aviso">36 preguntas · 35 minutos · nota sobre 10. Se aprueba con 5. Puedes cambiar respuestas antes de entregar.</p>
+
+    <div class="examen">
+      <div class="barra">
+        <strong>Examen · Edad Moderna</strong>
+        <span class="timer" id="timer" aria-label="Tiempo restante">30:00</span>
+        <div class="progreso"><i id="progreso"></i></div>
+      </div>
+
+      <form id="form-examen">
+        <div id="lista-preguntas"></div>
+        <div class="acciones">
+          <button class="btn btn-pri" type="submit" id="entregar">Entregar examen</button>
+          <button class="btn btn-sec" type="button" id="reiniciar">Borrar respuestas</button>
+        </div>
+      </form>
+
+      <div class="resultado" id="resultado" aria-live="polite">
+        <h3 id="titulo-resultado">Resultado</h3>
+        <div class="cifras">
+          <div class="cifra"><b id="nota">0</b><small>nota sobre 10</small></div>
+          <div class="cifra"><b id="aciertos">0/30</b><small>aciertos</small></div>
+          <div class="cifra"><b id="tiempo">0:00</b><small>tiempo usado</small></div>
+        </div>
+        <p id="mensaje"></p>
+        <div class="bloques" id="bloques"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Resumen y examen basados en las páginas 110-121 de tu libro · <a href="../">Ciencias Sociales 5º</a> · Material no oficial.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+var PREGUNTAS = [
+  { b: "Exploraciones", q: "¿Por qué se lanzaron los grandes viajes de exploración?", o: ["Para buscar una nueva ruta a Asia", "Para descubrir América", "Para conquistar África", "Para aprender a navegar"], c: 0, e: "Buscaban una ruta marítima a Asia para comerciar sin depender de los turcos." },
+  { b: "Exploraciones", q: "¿Qué instrumento sirve para indicar el norte?", o: ["El astrolabio", "La brújula", "La carabela", "El mapa"], c: 1, e: "La brújula señala el norte y orienta a los navegantes." },
+  { b: "Exploraciones", q: "¿Qué embarcación se usó en los viajes atlánticos?", o: ["La galera", "El galeón", "La carabela", "La barca"], c: 2, e: "La carabela era rápida y podía llevar más carga." },
+  { b: "Exploraciones", q: "¿A qué isla llegó Colón el 12 de octubre de 1492?", o: ["Cuba", "San Salvador", "La Española", "Puerto Rico"], c: 1, e: "Llegó a una isla del Caribe llamada San Salvador." },
+  { b: "Exploraciones", q: "¿Qué civilización tenía su capital en Tenochtitlan?", o: ["Los incas", "Los mayas", "Los aztecas", "Los olmecas"], c: 2, e: "Tenochtitlan era la capital del imperio azteca." },
+  { b: "Exploraciones", q: "¿Qué producto llegó de América a Europa?", o: ["El trigo", "El caballo", "La vid", "La patata"], c: 3, e: "También llegaron tomate, maíz y cacao." },
+
+  { b: "Cambios", q: "¿Qué es la monarquía autoritaria?", o: ["El rey comparte el poder con el pueblo", "El rey concentra más poder", "Gobierna la nobleza", "Gobierna la Iglesia"], c: 1, e: "El rey refuerza su poder con ejército, impuestos y diplomacia." },
+  { b: "Cambios", q: "¿Quiénes formaban la burguesía?", o: ["Campesinos y siervos", "Nobles y clero", "Comerciantes y banqueros", "Soldados"], c: 2, e: "Se enriquecieron con el comercio y la banca, pero no tenían privilegios." },
+  { b: "Cambios", q: "¿Qué estamento tenía privilegios?", o: ["Nobleza y clero", "Estado llano", "Burguesía", "Artesanos"], c: 0, e: "No pagaban impuestos y tenían leyes propias." },
+  { b: "Cambios", q: "¿Qué defendía el humanismo?", o: ["El poder del rey", "La importancia de la guerra", "La vida en el campo", "El ser humano, la razón y la experiencia"], c: 3, e: "Situaba al ser humano en el centro del pensamiento." },
+  { b: "Cambios", q: "¿Qué defendió Copérnico?", o: ["Que la Tierra es plana", "Que la Tierra gira alrededor del Sol", "Que el Sol gira alrededor de la Tierra", "Que la Luna tiene vida"], c: 1, e: "Es la teoría heliocéntrica." },
+  { b: "Cambios", q: "¿Quién perfeccionó la imprenta?", o: ["Copérnico", "Servet", "Gutenberg", "Galileo"], c: 2, e: "Gutenberg permitió difundir las ideas por Europa." },
+
+  { b: "Imperio", q: "¿Qué coronas unieron los Reyes Católicos?", o: ["Castilla y Aragón", "Castilla y Portugal", "Aragón y Navarra", "Castilla y Granada"], c: 0, e: "Con su matrimonio y la unión de 1479." },
+  { b: "Imperio", q: "¿Qué conquistaron en 1492?", o: ["Navarra", "Granada", "Portugal", "América"], c: 1, e: "También financiaron el viaje de Colón." },
+  { b: "Imperio", q: "¿En qué año llegó Carlos I al trono?", o: ["1492", "1512", "1516", "1556"], c: 2, e: "En 1516, primer rey de la Casa de Austria." },
+  { b: "Imperio", q: "¿Qué capital fijó Felipe II?", o: ["Toledo", "Sevilla", "Valladolid", "Madrid"], c: 3, e: "Madrid se convirtió en capital en 1561." },
+  { b: "Imperio", q: "¿En qué batalla venció Felipe II a los turcos?", o: ["Lepanto", "Trafalgar", "Guadalete", "Las Navas"], c: 0, e: "Fue en 1571." },
+  { b: "Imperio", q: "¿Quiénes gobernaron en el siglo XVII?", o: ["Los Reyes Católicos", "Carlos I y Felipe II", "Felipe III, Felipe IV y Carlos II", "Felipe V y Carlos III"], c: 2, e: "Fueron los Austrias menores, con validos." },
+
+  { b: "América", q: "¿Quién conquistó el imperio azteca?", o: ["Pizarro", "Cortés", "Colón", "Elcano"], c: 1, e: "Hernán Cortés conquistó México." },
+  { b: "América", q: "¿Quién conquistó el imperio inca?", o: ["Cortés", "Colón", "Magallanes", "Pizarro"], c: 3, e: "Francisco Pizarro conquistó Perú." },
+  { b: "América", q: "¿Cuáles eran los dos virreinatos?", o: ["Nueva España y Perú", "México y Brasil", "Caribe y Andes", "Norte y Sur"], c: 0, e: "Al frente de cada uno había un virrey." },
+  { b: "América", q: "¿Para qué se creó el Consejo de Indias?", o: ["Para comerciar", "Para dirigir el ejército", "Para elaborar leyes y gobernar América", "Para recaudar impuestos en Europa"], c: 2, e: "Elaboraba las leyes de los territorios americanos." },
+  { b: "América", q: "¿Cómo era la sociedad colonial?", o: ["Igualitaria", "Jerárquica: españoles, mestizos, indígenas y esclavos", "Solo indígenas", "Solo españoles"], c: 1, e: "Los españoles ocupaban los cargos y las grandes propiedades." },
+  { b: "América", q: "¿Qué institución controlaba el comercio con América?", o: ["El Consejo de Castilla", "La Inquisición", "La Santa Hermandad", "La Casa de Contratación"], c: 3, e: "Estaba en Sevilla." },
+
+  { b: "Siglo XVIII", q: "¿Quién fue el primer rey Borbón?", o: ["Carlos II", "Carlos III", "Felipe V", "Fernando VI"], c: 2, e: "Llegó al trono en 1700." },
+  { b: "Siglo XVIII", q: "¿Qué tratado puso fin a la guerra de Sucesión?", o: ["Westfalia", "Utrecht", "Tordesillas", "Viena"], c: 1, e: "En 1713 se reconoció a Felipe V." },
+  { b: "Siglo XVIII", q: "¿Qué hicieron los Decretos de Nueva Planta?", o: ["Suprimieron los fueros de la Corona de Aragón", "Crearon los virreinatos", "Expulsaron a los moriscos", "Abrir el comercio con América"], c: 0, e: "Centralizaron el Estado." },
+  { b: "Siglo XVIII", q: "¿En qué confiaba la Ilustración?", o: ["En la tradición", "En la nobleza", "En la guerra", "En la razón y la ciencia"], c: 3, e: "También en la educación y la igualdad." },
+  { b: "Siglo XVIII", q: "¿Qué significa despotismo ilustrado?", o: ["El pueblo gobierna", "Los nobles deciden", "Reformas sin cambiar el poder absoluto del rey", "Una república"], c: 2, e: "«Todo para el pueblo, pero sin el pueblo»." },
+  { b: "Siglo XVIII", q: "¿Qué rey representa el despotismo ilustrado en España?", o: ["Felipe II", "Carlos III", "Carlos II", "Felipe V"], c: 1, e: "Impulsó reformas económicas y culturales." },
+
+  { b: "Legado", q: "¿Qué confirmó Galileo?", o: ["El heliocentrismo", "La teoría geocéntrica", "La ley de la gravedad", "La circulación de la sangre"], c: 0, e: "La Tierra gira alrededor del Sol." },
+  { b: "Legado", q: "¿Quién explicó la ley de la gravedad?", o: ["Galileo", "Copérnico", "Newton", "Leeuwenhoek"], c: 2, e: "Isaac Newton explicó la gravedad y la luz." },
+  { b: "Legado", q: "¿Qué buscaba el Renacimiento?", o: ["El dramatismo", "La belleza, proporción y equilibrio", "La oscuridad", "El realismo social"], c: 1, e: "Se inspiraba en la Antigüedad y el humanismo." },
+  { b: "Legado", q: "¿Qué caracteriza al Barroco?", o: ["La sencillez", "El equilibrio", "La ausencia de decoración", "El dramatismo y la abundante decoración"], c: 3, e: "Buscaba emocionar." },
+  { b: "Legado", q: "¿Quién escribió «El Quijote»?", o: ["Cervantes", "Lope de Vega", "Calderón", "Quevedo"], c: 0, e: "Es la obra cumbre del Siglo de Oro." },
+  { b: "Legado", q: "¿Quién pintó «Las Meninas»?", o: ["Murillo", "Velázquez", "Zurbarán", "El Greco"], c: 1, e: "Velázquez la pintó en 1656." }
+];
+
+var TOTAL = PREGUNTAS.length;
+  var DURACION = 35 * 60;
+  var inicio = null, timerId = null, entregado = false;
+  var cont = document.getElementById("lista-preguntas");
+  var form = document.getElementById("form-examen");
+  var resultado = document.getElementById("resultado");
+  var timerEl = document.getElementById("timer");
+  var progreso = document.getElementById("progreso");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function pintar() {
+    var html = "";
+    PREGUNTAS.forEach(function (p, i) {
+      html += '<div class="pregunta" id="p' + i + '" data-bloque="' + esc(p.b) + '">';
+      html += '<div class="num">Pregunta ' + (i + 1) + " · " + esc(p.b) + "</div>";
+      html += "<h3>" + esc(p.q) + "</h3>";
+      html += '<div class="opciones">';
+      p.o.forEach(function (o, k) {
+        html += '<label><input type="radio" name="p' + i + '" value="' + k + '" data-i="' + i + '"><span>' + esc(o) + "</span></label>";
+      });
+      html += "</div>";
+      html += '<p class="explica">' + esc(p.e) + "</p>";
+      html += "</div>";
+    });
+    cont.innerHTML = html;
+  }
+
+  function responder() {
+    var n = 0;
+    PREGUNTAS.forEach(function (_, i) {
+      if (form.querySelector('input[name="p' + i + '"]:checked')) n++;
+    });
+    progreso.style.width = Math.round((n / TOTAL) * 100) + "%";
+  }
+
+  function fmt(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function tic() {
+    if (!inicio || entregado) return;
+    var restante = Math.max(0, DURACION - Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(restante);
+    timerEl.classList.toggle("urgente", restante <= 300);
+    if (restante <= 0) corregir(true);
+  }
+
+  function corregir(auto) {
+    if (entregado) return;
+    if (!auto) {
+      var sin = 0;
+      PREGUNTAS.forEach(function (_, i) { if (!form.querySelector('input[name="p' + i + '"]:checked')) sin++; });
+      if (sin > 0 && !confirm("Quedan " + sin + " preguntas sin responder. ¿Entregar igualmente?")) return;
+    }
+    entregado = true;
+    clearInterval(timerId);
+    var usado = Math.min(DURACION, Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(Math.max(0, DURACION - usado));
+
+    var aciertos = 0;
+    var porBloque = {};
+    PREGUNTAS.forEach(function (p, i) {
+      var marcada = form.querySelector('input[name="p' + i + '"]:checked');
+      var elegida = marcada ? Number(marcada.value) : -1;
+      var ok = elegida === p.c;
+      if (ok) aciertos++;
+      if (!porBloque[p.b]) porBloque[p.b] = { ok: 0, total: 0 };
+      porBloque[p.b].total++;
+      if (ok) porBloque[p.b].ok++;
+
+      var caja = document.getElementById("p" + i);
+      caja.classList.add("corregida");
+      var labels = caja.querySelectorAll(".opciones label");
+      labels.forEach(function (lab, k) {
+        if (k === p.c) lab.classList.add("correcta");
+        else if (k === elegida) lab.classList.add("incorrecta");
+      });
+      caja.querySelectorAll("input").forEach(function (inp) { inp.disabled = true; });
+    });
+
+    var nota = Math.round((aciertos / TOTAL) * 100) / 10;
+    document.getElementById("nota").textContent = nota.toFixed(1).replace(".", ",");
+    document.getElementById("aciertos").textContent = aciertos + "/" + TOTAL;
+    document.getElementById("tiempo").textContent = fmt(usado);
+    document.getElementById("titulo-resultado").textContent = nota >= 5 ? "¡Aprobado!" : "Hay que repasar";
+    document.getElementById("mensaje").textContent = nota >= 5
+      ? "Buen trabajo. Repasa solo las preguntas marcadas en rojo para asegurar el examen."
+      : "No pasa nada: lee las explicaciones de las preguntas falladas y vuelve a intentarlo.";
+
+    var html = "";
+    Object.keys(porBloque).forEach(function (b) {
+      var d = porBloque[b];
+      var clase = d.ok === d.total ? "bien" : d.ok > 0 ? "regular" : "mal";
+      html += '<div class="bloque ' + clase + '"><span>' + esc(b) + "</span><b>" + d.ok + "/" + d.total + "</b></div>";
+    });
+    document.getElementById("bloques").innerHTML = html;
+    resultado.classList.add("visible");
+    resultado.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("entregar").disabled = true;
+  }
+
+  form.addEventListener("change", responder);
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); corregir(false); });
+  document.getElementById("reiniciar").addEventListener("click", function () {
+    if (entregado) { location.reload(); return; }
+    form.reset(); responder();
+  });
+
+  pintar();
+  inicio = Date.now();
+  timerId = setInterval(tic, 1000);
+  tic();
+})();
+
+</script>
+</body>
+</html>
