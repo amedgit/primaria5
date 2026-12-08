@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sentidos y sistema nervioso · Ciencias Naturales 5º</title>
+<meta name="description" content="Resumen y examen de la función de relación, el sistema nervioso y los sentidos, basados en la Unidad 2 de 5º.">
+<meta name="theme-color" content="#2f9e8f">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<style>
+:root{
+  --fondo:#fbf7f0;--sup:#fff;--texto:#1e2a32;--suave:#5b6b75;--borde:#e6dccd;
+  --pri:#8a6a3b;--pri-osc:#6d5229;--pri-suave:#f3ead9;--teal:#147d6f;
+  --ok:#1f8a4c;--ok-fondo:#e4f6ea;--ko:#c0392b;--ko-fondo:#fdeaea;
+  --sombra:0 2px 4px rgba(30,42,50,.05),0 12px 28px rgba(30,42,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1000px 420px at 90% -10%, rgba(138,106,59,.10), transparent 60%),
+    var(--fondo);
+  color:var(--texto);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+a{color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:26px 18px 70px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.volver{font-weight:650;text-decoration:none;color:var(--suave)}
+.volver:hover{color:var(--pri)}
+.hero{
+  background:linear-gradient(135deg,#fff,var(--pri-suave));
+  border:1px solid var(--borde);border-radius:24px;padding:clamp(22px,4vw,38px);
+  box-shadow:var(--sombra);margin-bottom:22px;
+}
+.etiqueta{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--pri);background:#fff;border:1px solid var(--borde);padding:5px 11px;border-radius:999px;margin-bottom:10px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 .25em}
+.hero p{color:var(--suave);max-width:65ch;margin:0}
+.fechas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.fechas span{background:#fff;border:1px solid var(--borde);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:650}
+nav.indice{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+nav.indice a{text-decoration:none;background:var(--sup);border:1px solid var(--borde);color:var(--texto);
+  padding:8px 13px;border-radius:999px;font-size:.83rem;font-weight:650}
+nav.indice a:hover{border-color:var(--pri);color:var(--pri)}
+section{margin-bottom:42px}
+h2{font-size:clamp(1.25rem,2.5vw,1.55rem);margin:0 0 14px;scroll-margin-top:20px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 .8em}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px 18px}
+.card p{margin:0;color:var(--suave);font-size:.9rem}
+.card ul{margin:6px 0 0;padding-left:1.1em;color:var(--suave);font-size:.9rem}
+.card li{margin-bottom:4px}
+.card .mini{font-size:.78rem}
+
+/* cronología */
+.timeline{position:relative;margin-left:8px;padding-left:26px;border-left:3px solid var(--pri-suave)}
+.tl-item{position:relative;padding:0 0 18px 0}
+.tl-item::before{content:"";position:absolute;left:-35px;top:4px;width:14px;height:14px;border-radius:50%;
+  background:var(--pri);border:3px solid var(--fondo)}
+.tl-item b{display:inline-block;color:var(--pri);font-size:.92rem;margin-right:6px}
+.tl-item span{color:var(--suave);font-size:.9rem}
+
+.personajes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.persona{background:var(--sup);border:1px solid var(--borde);border-radius:14px;padding:12px 14px}
+.persona b{display:block;font-size:.92rem}
+.persona small{color:var(--suave);font-size:.78rem}
+
+details{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:650;font-size:.94rem}
+details[open] summary{margin-bottom:8px}
+details p{color:var(--suave);font-size:.9rem;margin:0}
+.aviso{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px 16px;font-size:.88rem;margin-bottom:14px}
+
+/* examen */
+.examen{background:var(--sup);border:1px solid var(--borde);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:var(--sombra)}
+.barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(8px);
+  padding:10px 0;border-bottom:1px solid var(--borde);margin-bottom:18px}
+.barra strong{font-size:.95rem}
+.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;background:var(--pri-suave);
+  border:1px solid var(--borde);padding:6px 13px;border-radius:999px}
+.timer.urgente{background:var(--ko);color:#fff;border-color:var(--ko)}
+.progreso{flex:1 1 100%;height:8px;background:#f3ece1;border-radius:999px;overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.pregunta{border-bottom:1px solid var(--borde);padding:16px 0}
+.pregunta:last-of-type{border-bottom:0}
+.pregunta .num{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--pri);text-transform:uppercase}
+.pregunta h3{font-size:1rem;margin:4px 0 10px}
+.opciones{display:grid;gap:7px}
+.opciones label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--borde);border-radius:10px;
+  padding:9px 12px;cursor:pointer;font-size:.9rem;background:var(--fondo)}
+.opciones label:hover{border-color:var(--pri)}
+.opciones input{margin-top:4px;accent-color:var(--pri)}
+.opciones label.correcta{border-color:var(--ok);background:var(--ok-fondo)}
+.opciones label.incorrecta{border-color:var(--ko);background:var(--ko-fondo)}
+.explica{display:none;margin:10px 0 0;font-size:.85rem;color:var(--suave);background:var(--fondo);border-radius:10px;padding:9px 12px}
+.pregunta.corregida .explica{display:block}
+.acciones{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-osc)}
+.btn-sec{background:var(--sup);border:1px solid var(--borde);color:var(--texto)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.resultado{display:none;margin-top:20px;border:1px solid var(--borde);border-radius:16px;padding:18px;background:var(--fondo)}
+.resultado.visible{display:block}
+.cifras{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cifra{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:8px 16px;min-width:100px}
+.cifra b{display:block;font-size:1.3rem}
+.cifra small{color:var(--suave);font-size:.72rem}
+.bloques{display:grid;gap:6px;margin-top:12px}
+.bloque{display:flex;gap:10px;align-items:center;font-size:.87rem;background:var(--sup);
+  border:1px solid var(--borde);border-left:4px solid var(--borde);border-radius:9px;padding:7px 11px}
+.bloque.bien{border-left-color:var(--ok)}
+.bloque.regular{border-left-color:#f2b01e}
+.bloque.mal{border-left-color:var(--ko)}
+.bloque span{flex:1}
+.bloque b{font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);font-size:.82rem}
+@media (max-width:560px){
+  main{padding:18px 12px 60px}
+  .barra .timer{order:-1;margin-left:0}
+  .barra strong{font-size:.88rem}
+}
+@media print{
+  nav.indice,.acciones,.barra,.top{display:none}
+  body{background:#fff}
+  .examen{display:none}
+  .card,details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="volver" href="../../">← Ciencias Naturales</a>
+    <span class="etiqueta" style="margin:0">Unidad 2 · tu libro</span>
+  </div>
+
+  <header class="hero">
+    <h1>Sentidos y sistema nervioso</h1>
+    <p>Resumen y examen hechos con las páginas 26-35 de tu libro: la función de relación, las neuronas, el sistema nervioso, los cinco sentidos y cómo cuidarlos.</p>
+    <div class="fechas">
+      <span>Estímulo → respuesta</span>
+      <span>Neuronas</span>
+      <span>Vista y oído</span>
+      <span>Tacto, olfato y gusto</span>
+      <span>Salud</span>
+    </div>
+  </header>
+
+  <nav class="indice" aria-label="Secciones">
+    <a href="#relacion">Función de relación</a>
+    <a href="#nervioso">Sistema nervioso</a>
+    <a href="#vista">Vista y oído</a>
+    <a href="#otros">Tacto, olfato y gusto</a>
+    <a href="#salud">Salud</a>
+    <a href="#preguntas">Preguntas típicas</a>
+    <a href="#examen">Examen</a>
+  </nav>
+
+  <section id="relacion">
+    <h2>1. La función de relación</h2>
+    <p>La función de relación permite <b>captar estímulos</b> del exterior o del interior del cuerpo y <b>responder</b> a ellos. En ella intervienen los órganos de los sentidos, el sistema nervioso y el aparato locomotor.</p>
+
+    <div class="grid g3">
+      <div class="card"><h3>1. Estímulo</h3><p>Un cambio que percibimos: luz, sonido, olor, frío, sed…</p></div>
+      <div class="card"><h3>2. Receptores</h3><p>Están en los órganos de los sentidos y captan el estímulo.</p></div>
+      <div class="card"><h3>3. Nervios sensitivos</h3><p>Llevan la información al sistema nervioso central.</p></div>
+      <div class="card"><h3>4. Sistema nervioso</h3><p>Interpreta la información y decide la respuesta.</p></div>
+      <div class="card"><h3>5. Nervios motores</h3><p>Llevan la orden a los músculos.</p></div>
+      <div class="card"><h3>6. Respuesta</h3><p>El aparato locomotor realiza un movimiento o una acción.</p></div>
+    </div>
+
+    <div class="grid g2" style="margin-top:12px">
+      <article class="card">
+        <h3>Estímulos externos e internos</h3>
+        <ul>
+          <li><b>Externos</b>: vienen de fuera (luz, ruido, olor, frío).</li>
+          <li><b>Internos</b>: vienen de dentro del cuerpo (sed, hambre, cansancio).</li>
+          <li>Ejemplo: al sudar perdemos agua; el sistema nervioso detecta la sed y bebemos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Los tres sistemas que colaboran</h3>
+        <ul>
+          <li><b>Órganos de los sentidos</b>: captan los estímulos.</li>
+          <li><b>Sistema nervioso</b>: interpreta y ordena la respuesta.</li>
+          <li><b>Aparato locomotor</b>: huesos y músculos ejecutan el movimiento.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="nervioso">
+    <h2>2. El sistema nervioso</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>La neurona</h3>
+        <p>Es la célula principal del tejido nervioso. Se comunican mediante impulsos nerviosos.</p>
+        <ul>
+          <li><b>Cuerpo</b>: contiene el núcleo y los orgánulos.</li>
+          <li><b>Dendritas</b>: reciben la información.</li>
+          <li><b>Axón</b>: envía la información a otras neuronas.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Sistema nervioso central (SNC)</h3>
+        <ul>
+          <li>Formado por el <b>encéfalo</b> y la <b>médula espinal</b>.</li>
+          <li><b>Cerebro</b>: recibe y procesa la información; controla actos conscientes, pensamientos y memoria.</li>
+          <li><b>Cerebelo</b>: controla el equilibrio y coordina movimientos.</li>
+          <li><b>Tronco encefálico</b>: regula órganos internos.</li>
+          <li><b>Médula espinal</b>: conecta el encéfalo con los nervios y ordena respuestas involuntarias.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Sistema nervioso periférico (SNP)</h3>
+        <ul>
+          <li>Está formado por los <b>nervios</b>, que son axones de neuronas.</li>
+          <li><b>Nervios sensitivos</b>: llevan información al SNC.</li>
+          <li><b>Nervios motores</b>: llevan órdenes del SNC a los músculos.</li>
+          <li><b>Nervios mixtos</b>: conducen información en los dos sentidos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Actos voluntarios y reflejos</h3>
+        <ul>
+          <li><b>Voluntarios</b>: los decidimos, como escribir o andar.</li>
+          <li><b>Reflejos</b>: respuestas rápidas e involuntarias, como retirar la mano del fuego.</li>
+          <li>La médula espinal puede ordenar reflejos sin esperar al cerebro.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="vista">
+    <h2>3. La vista y el oído</h2>
+    <div class="grid g2">
+      <article class="card">
+        <img class="foto" src="../../img/u2.jpg" alt="Primer plano de un ojo humano" loading="lazy">
+        <h3>El sentido de la vista</h3>
+        <p>Los ojos captan la luz y envían la información al cerebro.</p>
+        <ul>
+          <li><b>Córnea</b>: cubre la parte anterior y es transparente.</li>
+          <li><b>Iris</b>: le da color al ojo.</li>
+          <li><b>Pupila</b>: orificio que regula la entrada de luz.</li>
+          <li><b>Cristalino</b>: lente que enfoca la imagen.</li>
+          <li><b>Retina</b>: capta la luz y envía la información por el <b>nervio óptico</b>.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <img class="foto" src="../../img/u2b.jpg" alt="Primer plano de una oreja humana" loading="lazy">
+        <h3>El sentido del oído</h3>
+        <p>Los oídos captan los sonidos y también intervienen en el equilibrio.</p>
+        <ul>
+          <li><b>Oreja</b>: recoge los sonidos.</li>
+          <li><b>Conducto auditivo</b>: lleva el sonido al tímpano.</li>
+          <li><b>Tímpano</b>: membrana que vibra.</li>
+          <li><b>Huesecillos</b>: transmiten la vibración al caracol.</li>
+          <li><b>Caracol</b>: envía la información por el <b>nervio auditivo</b>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="otros">
+    <h2>4. El tacto, el olfato y el gusto</h2>
+    <div class="grid g3">
+      <article class="card">
+        <img class="foto" src="../../img/u2c.jpg" alt="Superficie de la lengua con papilas" loading="lazy">
+        <h3>El tacto</h3>
+        <p>El órgano es la <b>piel</b>. Sus receptores captan la forma, la textura, la presión, la temperatura y el dolor.</p>
+      </article>
+      <article class="card">
+        <h3>El olfato</h3>
+        <p>El órgano es la <b>nariz</b>. Los olores entran por los orificios nasales y llegan a los receptores de las fosas nasales, que envían la información por el <b>nervio olfatorio</b>.</p>
+      </article>
+      <article class="card">
+        <h3>El gusto</h3>
+        <p>El órgano es la <b>lengua</b>. Las <b>papilas gustativas</b> captan los sabores y los envían al cerebro.</p>
+      </article>
+    </div>
+
+    <div class="grid g2" style="margin-top:12px">
+      <article class="card">
+        <h3>Los cinco sabores</h3>
+        <ul>
+          <li><b>Dulce</b>: azúcar, frutas.</li>
+          <li><b>Salado</b>: sal, embutidos.</li>
+          <li><b>Ácido</b>: limón, vinagre.</li>
+          <li><b>Amargo</b>: café, pomelo.</li>
+          <li><b>Umami</b>: queso curado, tomate.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Gusto y olfato trabajan juntos</h3>
+        <p>El sabor que percibimos combina el gusto y el olfato. Cuando estamos resfriados, los alimentos nos saben menos porque los olores no llegan bien a la nariz.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="salud">
+    <h2>5. La salud del sistema nervioso y de los sentidos</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>Cuidar el sistema nervioso</h3>
+        <ul>
+          <li>Alimentarse de forma variada y saludable.</li>
+          <li>Dormir entre <b>nueve y once horas</b>.</li>
+          <li>Hacer ejercicio físico.</li>
+          <li>Proteger la cabeza y la espalda: casco en bici, cinturón en el coche.</li>
+          <li>Evitar golpes y accidentes.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Cuidar los ojos</h3>
+        <ul>
+          <li>Revisar la vista con frecuencia.</li>
+          <li>Leer con buena luz y no muy cerca.</li>
+          <li>Reducir el tiempo de pantallas.</li>
+          <li>Proteger los ojos del sol intenso y del agua.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Cuidar los oídos</h3>
+        <ul>
+          <li>Bajar el volumen de auriculares y aparatos.</li>
+          <li>Alejarse de ruidos fuertes y estridentes.</li>
+          <li>No introducir objetos en el oído: pueden romper el tímpano.</li>
+          <li>Usar protección en conciertos o entornos ruidosos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Cuidar la piel</h3>
+        <ul>
+          <li>Usar protección solar.</li>
+          <li>Mantener la piel limpia e hidratada.</li>
+          <li>Evitar quemaduras y golpes.</li>
+          <li>Acudir al médico si aparece un cambio extraño.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas típicas de examen</h2>
+    <p class="aviso">Contéstalas primero y después comprueba la solución.</p>
+    <details><summary>¿Qué es la función de relación?</summary><p>Es la función que permite captar estímulos del medio o del interior del cuerpo y responder a ellos. Intervienen los sentidos, el sistema nervioso y el aparato locomotor.</p></details>
+    <details><summary>¿Cuál es el recorrido de un estímulo?</summary><p>Estímulo → receptores de los sentidos → nervios sensitivos → sistema nervioso central → nervios motores → músculos → respuesta.</p></details>
+    <details><summary>¿Qué partes tiene una neurona?</summary><p>Cuerpo (con el núcleo), dendritas (reciben información) y axón (envía información).</p></details>
+    <details><summary>¿Qué diferencia hay entre el sistema nervioso central y el periférico?</summary><p>El central está formado por el encéfalo y la médula espinal, y dirige el organismo. El periférico son los nervios, que conectan el centro con todo el cuerpo.</p></details>
+    <details><summary>¿Cómo llega la luz desde el exterior hasta el cerebro?</summary><p>Entra por la córnea, pasa por la pupila, atraviesa el cristalino, llega a la retina y viaja por el nervio óptico hasta el cerebro.</p></details>
+    <details><summary>¿Cómo funciona el oído?</summary><p>La oreja recoge el sonido, el conducto lo lleva al tímpano, este vibra, los huesecillos transmiten la vibración al caracol y el nervio auditivo la lleva al cerebro.</p></details>
+    <details><summary>¿Dónde están los receptores del tacto, el olfato y el gusto?</summary><p>El tacto, en la piel; el olfato, en las fosas nasales; el gusto, en las papilas de la lengua.</p></details>
+    <details><summary>¿Cuáles son los cinco sabores?</summary><p>Dulce, salado, ácido, amargo y umami.</p></details>
+    <details><summary>¿Por qué cuando estamos resfriados notamos menos el sabor?</summary><p>Porque el sabor combina el gusto y el olfato, y con el resfriado los olores no llegan bien a los receptores de la nariz.</p></details>
+    <details><summary>¿Cómo podemos cuidar el sistema nervioso y los sentidos?</summary><p>Comiendo bien, durmiendo 9-11 horas, haciendo ejercicio, usando casco y cinturón, cuidando la luz y las pantallas, bajando el volumen y no metiendo objetos en los oídos.</p></details>
+  </section>
+
+  <section id="plan">
+    <h2>Plan de repaso en 3 días</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Día 1</h3><p>Función de relación y sistema nervioso: el recorrido del estímulo y las partes de la neurona.</p></div>
+      <div class="card"><h3>Día 2</h3><p>Vista, oído, tacto, olfato y gusto: órganos, partes y funciones.</p></div>
+      <div class="card"><h3>Día 3</h3><p>Salud y repaso. Haz el examen y corrige solo los fallos.</p></div>
+    </div>
+  </section>
+
+<section id="examen">
+    <h2>Examen de sentidos y sistema nervioso</h2>
+    <p class="aviso">Banco de 60 preguntas · cada examen saca 36 al azar y baraja las respuestas · 35 minutos · nota sobre 10. Se aprueba con 5.</p>
+
+    <div class="examen">
+      <div class="barra">
+        <strong>Examen · Edad Moderna</strong>
+        <span class="timer" id="timer" aria-label="Tiempo restante">30:00</span>
+        <div class="progreso"><i id="progreso"></i></div>
+      </div>
+
+      <div class="acciones" style="margin:0 0 14px">
+        <button class="btn btn-sec" type="button" id="nuevo">🔄 Generar nuevo examen</button>
+        <span class="mini" style="align-self:center">Banco de 60 preguntas · cada examen es distinto</span>
+      </div>
+
+      <form id="form-examen">
+        <div id="lista-preguntas"></div>
+        <div class="acciones">
+          <button class="btn btn-pri" type="submit" id="entregar">Entregar examen</button>
+          <button class="btn btn-sec" type="button" id="reiniciar">Borrar respuestas</button>
+        </div>
+      </form>
+
+      <div class="resultado" id="resultado" aria-live="polite">
+        <h3 id="titulo-resultado">Resultado</h3>
+        <div class="cifras">
+          <div class="cifra"><b id="nota">0</b><small>nota sobre 10</small></div>
+          <div class="cifra"><b id="aciertos">0/30</b><small>aciertos</small></div>
+          <div class="cifra"><b id="tiempo">0:00</b><small>tiempo usado</small></div>
+        </div>
+        <p id="mensaje"></p>
+        <div class="bloques" id="bloques"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Resumen y examen basados en las páginas 26-35 de tu libro · <a href="../../">Ciencias Naturales 5º</a> · Material no oficial.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+var BANCO = [
+  { b: "Relación", q: "¿Qué permite la función de relación?", o: ["Mover los músculos", "Captar estímulos y responder", "Digerir alimentos", "Respirar"], c: 1, e: "Capta estímulos externos e internos y elabora respuestas." },
+  { b: "Relación", q: "¿En qué orden intervienen los órganos en la función de relación?", o: ["Sistema nervioso → sentidos → músculos", "Músculos → sentidos → nervios", "Sentidos → sistema nervioso → aparato locomotor", "Sentidos → músculos → nervios"], c: 2, e: "Los sentidos captan, el sistema nervioso interpreta y el aparato locomotor responde." },
+  { b: "Relación", q: "¿Qué hacen los receptores de los sentidos?", o: ["Captan los estímulos", "Mueven los huesos", "Transportan sangre", "Digieren"], c: 0, e: "Están en los órganos de los sentidos." },
+  { b: "Relación", q: "¿Cuál es un estímulo interno?", o: ["Un ruido", "La luz del sol", "Un olor", "La sed"], c: 3, e: "La sed viene del interior del cuerpo." },
+  { b: "Relación", q: "Abrir el paraguas cuando llueve es…", o: ["Un estímulo", "Una respuesta", "Un receptor", "Un nervio"], c: 1, e: "Es la respuesta al estímulo de la lluvia." },
+  { b: "Relación", q: "¿Qué hace el aparato locomotor en la función de relación?", o: ["Ejecuta la respuesta con huesos y músculos", "Capta los estímulos", "Interpreta la información", "Transporta oxígeno"], c: 0, e: "Recibe las órdenes y produce el movimiento." },
+  { b: "Relación", q: "¿Cuál es un estímulo externo?", o: ["El hambre", "El cansancio", "La luz", "La sed"], c: 2, e: "La luz viene del exterior." },
+  { b: "Relación", q: "¿Cuántos órganos de los sentidos tenemos?", o: ["Tres", "Cinco", "Cuatro", "Seis"], c: 1, e: "Vista, oído, tacto, olfato y gusto." },
+  { b: "Relación", q: "¿Qué hace el sistema nervioso con la información?", o: ["La interpreta y decide la respuesta", "La convierte en sangre", "La almacena en los huesos", "La elimina"], c: 0, e: "Es el centro de control." },
+  { b: "Relación", q: "¿Para qué sirve la función de relación?", o: ["Para digerir", "Para crecer", "Para reproducirse", "Para adaptarnos al medio y sobrevivir"], c: 3, e: "Nos permite reaccionar a lo que pasa a nuestro alrededor." },
+
+  { b: "Sistema nervioso", q: "¿Cuál es la célula principal del tejido nervioso?", o: ["La neurona", "El glóbulo rojo", "La célula muscular", "La plaqueta"], c: 0, e: "Las neuronas transmiten impulsos nerviosos." },
+  { b: "Sistema nervioso", q: "¿Qué parte de la neurona recibe la información?", o: ["El axón", "Las dendritas", "El núcleo", "El cuerpo"], c: 1, e: "Las dendritas reciben; el axón envía." },
+  { b: "Sistema nervioso", q: "¿Qué parte de la neurona envía la información?", o: ["El cuerpo", "Las dendritas", "El axón", "El núcleo"], c: 2, e: "El axón transmite el impulso nervioso." },
+  { b: "Sistema nervioso", q: "¿Qué órganos forman el sistema nervioso central?", o: ["Los nervios y los músculos", "El corazón y los pulmones", "Los sentidos", "El encéfalo y la médula espinal"], c: 3, e: "Están protegidos por el cráneo y la columna." },
+  { b: "Sistema nervioso", q: "¿Qué parte del encéfalo controla la memoria y el pensamiento?", o: ["El cerebelo", "El cerebro", "El tronco encefálico", "La médula"], c: 1, e: "El cerebro procesa la información y controla actos conscientes." },
+  { b: "Sistema nervioso", q: "¿Qué controla el cerebelo?", o: ["El equilibrio y la coordinación", "La memoria", "La sed", "La digestión"], c: 0, e: "Coordina los movimientos." },
+  { b: "Sistema nervioso", q: "¿Qué regula el tronco encefálico?", o: ["El pensamiento", "El lenguaje", "Los órganos internos", "La vista"], c: 2, e: "Controla funciones involuntarias." },
+  { b: "Sistema nervioso", q: "¿Qué hace la médula espinal?", o: ["Produce sangre", "Conecta el encéfalo con los nervios y ordena reflejos", "Capta la luz", "Fabrica hormonas"], c: 1, e: "También puede ordenar respuestas reflejas." },
+  { b: "Sistema nervioso", q: "¿Cómo se llama el sistema formado por los nervios?", o: ["Periférico", "Central", "Locomotor", "Circulatorio"], c: 0, e: "Conecta el centro con todo el cuerpo." },
+  { b: "Sistema nervioso", q: "¿Qué llevan los nervios motores?", o: ["Información de los sentidos", "Órdenes del centro a los músculos", "Sangre", "Oxígeno"], c: 1, e: "Los sensitivos llevan información; los motores, órdenes." },
+  { b: "Sistema nervioso", q: "¿Qué llevan los nervios sensitivos?", o: ["Órdenes a los músculos", "Sangre al corazón", "Información de los sentidos al centro", "Aire a los pulmones"], c: 2, e: "Llevan la información hacia el sistema nervioso central." },
+  { b: "Sistema nervioso", q: "Un acto reflejo es…", o: ["Voluntario y lento", "Consciente", "Rápido e involuntario", "Imposible"], c: 2, e: "Por ejemplo, retirar la mano del fuego." },
+  { b: "Sistema nervioso", q: "¿Qué es un impulso nervioso?", o: ["La señal que transmiten las neuronas", "Un músculo", "Un hueso", "Una hormona"], c: 0, e: "Es la forma de comunicarse de las neuronas." },
+
+  { b: "Vista y oído", q: "¿Cuáles son los órganos del sentido de la vista?", o: ["Los ojos", "Los oídos", "La nariz", "La lengua"], c: 0, e: "Captan la luz y envían la información al cerebro." },
+  { b: "Vista y oído", q: "¿Qué parte del ojo es transparente y cubre la parte anterior?", o: ["El iris", "La retina", "La córnea", "El nervio óptico"], c: 2, e: "La luz entra por la córnea." },
+  { b: "Vista y oído", q: "¿Qué es la pupila?", o: ["El color del ojo", "El orificio que regula la luz", "La lente del ojo", "La capa que capta la luz"], c: 1, e: "Se hace más grande o más pequeña según la luz." },
+  { b: "Vista y oído", q: "¿Qué función tiene el cristalino?", o: ["Dar color", "Proteger el ojo", "Producir lágrimas", "Enfocar la imagen"], c: 3, e: "Es una lente." },
+  { b: "Vista y oído", q: "¿Dónde se capta la luz y se envía por el nervio óptico?", o: ["En el iris", "En la retina", "En la córnea", "En la pupila"], c: 1, e: "La retina transforma la luz en señales nerviosas." },
+  { b: "Vista y oído", q: "¿Qué parte del ojo le da color?", o: ["El iris", "La retina", "El cristalino", "La córnea"], c: 0, e: "El color de los ojos depende del iris." },
+  { b: "Vista y oído", q: "¿Qué protegen los párpados y las cejas?", o: ["La nariz", "La boca", "Los ojos", "Las orejas"], c: 2, e: "Evitan que entren objetos y sudor." },
+  { b: "Vista y oído", q: "¿Qué parte del oído recoge los sonidos?", o: ["El tímpano", "La oreja", "El caracol", "El nervio auditivo"], c: 1, e: "Los dirige hacia el conducto auditivo." },
+  { b: "Vista y oído", q: "¿Qué hace el tímpano?", o: ["Envía la información al cerebro", "Produce cera", "Vibra con el sonido", "Controla el equilibrio"], c: 2, e: "Su vibración pasa a los huesecillos." },
+  { b: "Vista y oído", q: "¿Qué hacen los huesecillos del oído?", o: ["Transmiten la vibración al caracol", "Captan la luz", "Producen sonido", "Filtran el aire"], c: 0, e: "Son tres pequeños huesos." },
+  { b: "Vista y oído", q: "¿Qué parte envía la información al cerebro por el nervio auditivo?", o: ["La oreja", "El conducto", "El caracol", "El tímpano"], c: 2, e: "El caracol transforma la vibración en señales." },
+  { b: "Vista y oído", q: "¿Qué nervio lleva la información del oído al cerebro?", o: ["El nervio óptico", "El nervio auditivo", "El nervio olfatorio", "La médula"], c: 1, e: "El nervio auditivo." },
+  { b: "Vista y oído", q: "¿Qué puede dañar el tímpano?", o: ["Introducir objetos en el oído", "Parpadear", "Leer", "Estornudar"], c: 0, e: "Nunca hay que meter objetos en el oído." },
+
+  { b: "Tacto, olfato y gusto", q: "¿Cuál es el órgano del tacto?", o: ["La piel", "La lengua", "La nariz", "El ojo"], c: 0, e: "En la piel están los receptores del tacto." },
+  { b: "Tacto, olfato y gusto", q: "¿Qué captan los receptores de la piel?", o: ["Solo el color", "Solo la temperatura", "La forma, la textura, la presión y el dolor", "Solo los olores"], c: 2, e: "También la temperatura." },
+  { b: "Tacto, olfato y gusto", q: "¿Cuál es el órgano del olfato?", o: ["La boca", "La nariz", "La piel", "El oído"], c: 1, e: "Los receptores están en las fosas nasales." },
+  { b: "Tacto, olfato y gusto", q: "¿Por dónde entran los olores?", o: ["Por la boca", "Por los ojos", "Por los oídos", "Por los orificios nasales"], c: 3, e: "Llegan a las fosas nasales." },
+  { b: "Tacto, olfato y gusto", q: "¿Cuál es el órgano del gusto?", o: ["La lengua", "La nariz", "La piel", "Los dientes"], c: 0, e: "En la lengua están las papilas gustativas." },
+  { b: "Tacto, olfato y gusto", q: "¿Qué captan las papilas gustativas?", o: ["Los sonidos", "Los sabores", "La luz", "El frío"], c: 1, e: "Envían la información al cerebro." },
+  { b: "Tacto, olfato y gusto", q: "¿Cuántos sabores básicos reconocemos?", o: ["Tres", "Cuatro", "Cinco", "Siete"], c: 2, e: "Dulce, salado, ácido, amargo y umami." },
+  { b: "Tacto, olfato y gusto", q: "¿Qué sabor tiene el queso curado o el tomate?", o: ["Umami", "Dulce", "Ácido", "Amargo"], c: 0, e: "El umami es un sabor sabroso y prolongado." },
+  { b: "Tacto, olfato y gusto", q: "¿Por qué con un resfriado notamos menos el sabor?", o: ["Porque la lengua se encoge", "Porque los olores no llegan bien a la nariz", "Porque los dientes duelen", "Porque baja la temperatura"], c: 1, e: "El sabor combina gusto y olfato." },
+  { b: "Tacto, olfato y gusto", q: "El sabor que percibimos es la combinación de…", o: ["Vista y oído", "Tacto y gusto", "Olfato y oído", "Gusto y olfato"], c: 3, e: "Por eso los olores influyen tanto." },
+  { b: "Tacto, olfato y gusto", q: "¿Qué nervio lleva la información del olfato?", o: ["El nervio olfatorio", "El nervio óptico", "El nervio auditivo", "La médula"], c: 0, e: "Conecta la nariz con el cerebro." },
+  { b: "Tacto, olfato y gusto", q: "¿Qué función tiene la piel además del tacto?", o: ["Producir sonidos", "Ver", "Protegernos y regular la temperatura", "Oler"], c: 2, e: "Es una barrera protectora." },
+
+  { b: "Salud", q: "¿Cuántas horas debe dormir un niño de 10-11 años?", o: ["5-6", "9-11", "12-14", "7-8"], c: 1, e: "El sueño ayuda al sistema nervioso." },
+  { b: "Salud", q: "¿Qué protección necesita la cabeza al montar en bici?", o: ["Casco", "Gafas de sol", "Guantes", "Bufanda"], c: 0, e: "El casco protege el sistema nervioso central." },
+  { b: "Salud", q: "¿Qué hay que usar siempre en el coche?", o: ["Auriculares", "Gorra", "Cinturón de seguridad", "Móvil"], c: 2, e: "Evita golpes graves." },
+  { b: "Salud", q: "¿Qué conviene reducir para cuidar la vista?", o: ["El deporte", "La lectura", "El sueño", "El tiempo de pantallas"], c: 3, e: "También hay que leer con buena luz." },
+  { b: "Salud", q: "¿Cómo hay que leer para no cansar los ojos?", o: ["A oscuras", "Con buena luz y no muy cerca", "Muy cerca y tumbado", "Con el móvil en la cama"], c: 1, e: "La luz y la distancia importan." },
+  { b: "Salud", q: "¿Qué hay que hacer con los ojos al sol?", o: ["Protegerlos", "Miralo fijamente", "Nada", "Abrirlos mucho"], c: 0, e: "El sol intenso puede dañar la retina." },
+  { b: "Salud", q: "¿Cómo se cuidan los oídos?", o: ["Con objetos dentro", "Con música muy alta", "Bajando el volumen y evitando ruidos fuertes", "Con algodón dentro siempre"], c: 2, e: "Los ruidos fuertes dañan las células del oído." },
+  { b: "Salud", q: "¿Qué NO hay que hacer nunca?", o: ["Usar auriculares", "Meter objetos en el oído", "Ir a conciertos", "Nadar"], c: 1, e: "Pueden romper el tímpano." },
+  { b: "Salud", q: "¿Qué beneficia al sistema nervioso?", o: ["El ejercicio físico", "El alcohol", "Dormir poco", "El ruido"], c: 0, e: "También una alimentación variada y dormir bien." },
+  { b: "Salud", q: "¿Cómo debe ser la alimentación?", o: ["Solo dulces", "Solo carne", "Variada y saludable", "Muy copiosa"], c: 2, e: "Aporta los nutrientes que necesita el cuerpo." },
+  { b: "Salud", q: "¿Qué puede provocar una lesión grave en la médula espinal?", o: ["Un resfriado", "Parálisis de algunas zonas del cuerpo", "Dolor de muelas", "Miopía"], c: 1, e: "Por eso hay que proteger la espalda." },
+  { b: "Salud", q: "¿Qué es recomendable para los ojos?", o: ["Revisarlos con frecuencia", "No mirar nunca", "Usar pantallas todo el día", "Leer a oscuras"], c: 0, e: "Las revisiones detectan problemas a tiempo." }
+];
+
+
+var PREGUNTAS = [];
+var TOTAL = 0;
+  var DURACION = 35 * 60;
+  var inicio = null, timerId = null, entregado = false;
+  var cont = document.getElementById("lista-preguntas");
+  var form = document.getElementById("form-examen");
+  var resultado = document.getElementById("resultado");
+  var timerEl = document.getElementById("timer");
+  var progreso = document.getElementById("progreso");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+
+  function barajar(a) {
+    var c = a.slice();
+    for (var i = c.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = c[i]; c[i] = c[j]; c[j] = t;
+    }
+    return c;
+  }
+
+  function preparar(p) {
+    var ops = p.o.map(function (t, k) { return { t: t, ok: k === p.c }; });
+    barajar(ops);
+    return { b: p.b, q: p.q, o: ops.map(function (x) { return x.t; }), c: ops.findIndex(function (x) { return x.ok; }), e: p.e };
+  }
+
+  function nuevoExamen() {
+    var n = Math.min(36, BANCO.length);
+    PREGUNTAS = barajar(BANCO).slice(0, n).map(preparar);
+    TOTAL = PREGUNTAS.length;
+    entregado = false;
+    inicio = Date.now();
+    clearInterval(timerId);
+    resultado.classList.remove("visible");
+    document.getElementById("entregar").disabled = false;
+    form.reset();
+    document.getElementById("reiniciar").textContent = "Borrar respuestas";
+    pintar();
+    responder();
+    timerEl.textContent = fmt(DURACION);
+    timerEl.classList.remove("urgente");
+    timerId = setInterval(tic, 1000);
+  }
+
+  function pintar() {
+    var html = "";
+    PREGUNTAS.forEach(function (p, i) {
+      html += '<div class="pregunta" id="p' + i + '" data-bloque="' + esc(p.b) + '">';
+      html += '<div class="num">Pregunta ' + (i + 1) + " · " + esc(p.b) + "</div>";
+      html += "<h3>" + esc(p.q) + "</h3>";
+      html += '<div class="opciones">';
+      p.o.forEach(function (o, k) {
+        html += '<label><input type="radio" name="p' + i + '" value="' + k + '" data-i="' + i + '"><span>' + esc(o) + "</span></label>";
+      });
+      html += "</div>";
+      html += '<p class="explica">' + esc(p.e) + "</p>";
+      html += "</div>";
+    });
+    cont.innerHTML = html;
+  }
+
+  function responder() {
+    var n = 0;
+    PREGUNTAS.forEach(function (_, i) {
+      if (form.querySelector('input[name="p' + i + '"]:checked')) n++;
+    });
+    progreso.style.width = Math.round((n / TOTAL) * 100) + "%";
+  }
+
+  function fmt(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function tic() {
+    if (!inicio || entregado) return;
+    var restante = Math.max(0, DURACION - Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(restante);
+    timerEl.classList.toggle("urgente", restante <= 300);
+    if (restante <= 0) corregir(true);
+  }
+
+  function corregir(auto) {
+    if (entregado) return;
+    if (!auto) {
+      var sin = 0;
+      PREGUNTAS.forEach(function (_, i) { if (!form.querySelector('input[name="p' + i + '"]:checked')) sin++; });
+      if (sin > 0 && !confirm("Quedan " + sin + " preguntas sin responder. ¿Entregar igualmente?")) return;
+    }
+    entregado = true;
+    clearInterval(timerId);
+    var usado = Math.min(DURACION, Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(Math.max(0, DURACION - usado));
+
+    var aciertos = 0;
+    var porBloque = {};
+    PREGUNTAS.forEach(function (p, i) {
+      var marcada = form.querySelector('input[name="p' + i + '"]:checked');
+      var elegida = marcada ? Number(marcada.value) : -1;
+      var ok = elegida === p.c;
+      if (ok) aciertos++;
+      if (!porBloque[p.b]) porBloque[p.b] = { ok: 0, total: 0 };
+      porBloque[p.b].total++;
+      if (ok) porBloque[p.b].ok++;
+
+      var caja = document.getElementById("p" + i);
+      caja.classList.add("corregida");
+      var labels = caja.querySelectorAll(".opciones label");
+      labels.forEach(function (lab, k) {
+        if (k === p.c) lab.classList.add("correcta");
+        else if (k === elegida) lab.classList.add("incorrecta");
+      });
+      caja.querySelectorAll("input").forEach(function (inp) { inp.disabled = true; });
+    });
+
+    var nota = Math.round((aciertos / TOTAL) * 100) / 10;
+    document.getElementById("nota").textContent = nota.toFixed(1).replace(".", ",");
+    document.getElementById("aciertos").textContent = aciertos + "/" + TOTAL;
+    document.getElementById("tiempo").textContent = fmt(usado);
+    document.getElementById("titulo-resultado").textContent = nota >= 5 ? "¡Aprobado!" : "Hay que repasar";
+    document.getElementById("mensaje").textContent = nota >= 5
+      ? "Buen trabajo. Repasa solo las preguntas marcadas en rojo para asegurar el examen."
+      : "No pasa nada: lee las explicaciones de las preguntas falladas y vuelve a intentarlo.";
+
+    var html = "";
+    Object.keys(porBloque).forEach(function (b) {
+      var d = porBloque[b];
+      var clase = d.ok === d.total ? "bien" : d.ok > 0 ? "regular" : "mal";
+      html += '<div class="bloque ' + clase + '"><span>' + esc(b) + "</span><b>" + d.ok + "/" + d.total + "</b></div>";
+    });
+    document.getElementById("bloques").innerHTML = html;
+    resultado.classList.add("visible");
+    resultado.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("entregar").disabled = true;
+    document.getElementById("reiniciar").textContent = "🔄 Otro examen";
+  }
+
+  form.addEventListener("change", responder);
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); corregir(false); });
+  document.getElementById("nuevo").addEventListener("click", nuevoExamen);
+  document.getElementById("reiniciar").addEventListener("click", function () {
+    if (entregado) { nuevoExamen(); return; }
+    form.reset(); responder();
+  });
+
+  nuevoExamen();
+})();
+
+
+</script>
+</body>
+</html>

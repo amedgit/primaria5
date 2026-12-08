@@ -1,8 +1,8 @@
 /* Service worker · Ciencias 5º */
-const CACHE = "primaria5-v6";
+const CACHE = "primaria5-v7";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./datos.js", "./creditos.js", "./app.js",
-  "./creditos.html", "./manifest.webmanifest",
+  "./creditos.html", "./naturales/sentidos/", "./naturales/sentidos/index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./img/mini/u1.jpg",
   "./img/mini/u2.jpg",
