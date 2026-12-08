@@ -275,6 +275,12 @@
     html += '<div class="hero-ilustracion" aria-hidden="true"><span>📖</span><span>✏️</span><span>🔤</span><span>📝</span><span>📚</span><span>🖋️</span></div>';
     html += "</section>";
 
+    html += '<section class="banner-examen">';
+    html += '<div class="be-ico" aria-hidden="true">📝</div>';
+    html += '<div class="be-texto"><span class="etiqueta">Sección especial · Unidad 4</span>';
+    html += '<h2>Texto informativo, hiatos y sintagma nominal</h2>';
+    html += '<p class="mini">Resumen, esquemas y examen de 36 preguntas con generador.</p></div>';
+    html += '<a class="btn btn-primario" href="./texto-hiatos-sintagma/">Entrar</a></section>';
     html += '<section aria-labelledby="titulo-unidades">';
     html += '<div class="seccion-cab">';
     html += '<h2 id="titulo-unidades">Las 15 lecturas</h2>';

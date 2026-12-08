@@ -1,8 +1,8 @@
 /* Service worker · Lengua Castellana 5º */
-const CACHE = "lengua-v2";
+const CACHE = "lengua-v3";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./datos.js", "./creditos.js", "./app.js",
-  "./creditos.html", "./manifest.webmanifest",
+  "./creditos.html", "./texto-hiatos-sintagma/", "./texto-hiatos-sintagma/index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./img/mini/l1.jpg",
   "./img/mini/l2.jpg",

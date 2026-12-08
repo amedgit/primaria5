@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Texto informativo, hiatos y sintagma nominal · Lengua 5º</title>
+<meta name="description" content="Resumen y examen del texto informativo, hechos y opiniones, acentuación de hiatos y sintagma nominal. Unidad 4 de Lengua de 5º.">
+<meta name="theme-color" content="#8a4b3b">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<style>
+:root{
+  --fondo:#fbf7f0;--sup:#fff;--texto:#1e2a32;--suave:#5b6b75;--borde:#e6dccd;
+  --pri:#8a6a3b;--pri-osc:#6d5229;--pri-suave:#f3ead9;--teal:#147d6f;
+  --ok:#1f8a4c;--ok-fondo:#e4f6ea;--ko:#c0392b;--ko-fondo:#fdeaea;
+  --sombra:0 2px 4px rgba(30,42,50,.05),0 12px 28px rgba(30,42,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1000px 420px at 90% -10%, rgba(138,106,59,.10), transparent 60%),
+    var(--fondo);
+  color:var(--texto);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+a{color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:26px 18px 70px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.volver{font-weight:650;text-decoration:none;color:var(--suave)}
+.volver:hover{color:var(--pri)}
+.hero{
+  background:linear-gradient(135deg,#fff,var(--pri-suave));
+  border:1px solid var(--borde);border-radius:24px;padding:clamp(22px,4vw,38px);
+  box-shadow:var(--sombra);margin-bottom:22px;
+}
+.etiqueta{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--pri);background:#fff;border:1px solid var(--borde);padding:5px 11px;border-radius:999px;margin-bottom:10px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 .25em}
+.hero p{color:var(--suave);max-width:65ch;margin:0}
+.fechas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.fechas span{background:#fff;border:1px solid var(--borde);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:650}
+nav.indice{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+nav.indice a{text-decoration:none;background:var(--sup);border:1px solid var(--borde);color:var(--texto);
+  padding:8px 13px;border-radius:999px;font-size:.83rem;font-weight:650}
+nav.indice a:hover{border-color:var(--pri);color:var(--pri)}
+section{margin-bottom:42px}
+h2{font-size:clamp(1.25rem,2.5vw,1.55rem);margin:0 0 14px;scroll-margin-top:20px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 .8em}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px 18px}
+.card p{margin:0;color:var(--suave);font-size:.9rem}
+.card ul{margin:6px 0 0;padding-left:1.1em;color:var(--suave);font-size:.9rem}
+.card li{margin-bottom:4px}
+.card .mini{font-size:.78rem}
+
+/* cronología */
+.timeline{position:relative;margin-left:8px;padding-left:26px;border-left:3px solid var(--pri-suave)}
+.tl-item{position:relative;padding:0 0 18px 0}
+.tl-item::before{content:"";position:absolute;left:-35px;top:4px;width:14px;height:14px;border-radius:50%;
+  background:var(--pri);border:3px solid var(--fondo)}
+.tl-item b{display:inline-block;color:var(--pri);font-size:.92rem;margin-right:6px}
+.tl-item span{color:var(--suave);font-size:.9rem}
+
+.personajes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.persona{background:var(--sup);border:1px solid var(--borde);border-radius:14px;padding:12px 14px}
+.persona b{display:block;font-size:.92rem}
+.persona small{color:var(--suave);font-size:.78rem}
+
+details{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:650;font-size:.94rem}
+details[open] summary{margin-bottom:8px}
+details p{color:var(--suave);font-size:.9rem;margin:0}
+.aviso{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px 16px;font-size:.88rem;margin-bottom:14px}
+
+/* examen */
+.examen{background:var(--sup);border:1px solid var(--borde);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:var(--sombra)}
+.barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(8px);
+  padding:10px 0;border-bottom:1px solid var(--borde);margin-bottom:18px}
+.barra strong{font-size:.95rem}
+.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;background:var(--pri-suave);
+  border:1px solid var(--borde);padding:6px 13px;border-radius:999px}
+.timer.urgente{background:var(--ko);color:#fff;border-color:var(--ko)}
+.progreso{flex:1 1 100%;height:8px;background:#f3ece1;border-radius:999px;overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.pregunta{border-bottom:1px solid var(--borde);padding:16px 0}
+.pregunta:last-of-type{border-bottom:0}
+.pregunta .num{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--pri);text-transform:uppercase}
+.pregunta h3{font-size:1rem;margin:4px 0 10px}
+.opciones{display:grid;gap:7px}
+.opciones label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--borde);border-radius:10px;
+  padding:9px 12px;cursor:pointer;font-size:.9rem;background:var(--fondo)}
+.opciones label:hover{border-color:var(--pri)}
+.opciones input{margin-top:4px;accent-color:var(--pri)}
+.opciones label.correcta{border-color:var(--ok);background:var(--ok-fondo)}
+.opciones label.incorrecta{border-color:var(--ko);background:var(--ko-fondo)}
+.explica{display:none;margin:10px 0 0;font-size:.85rem;color:var(--suave);background:var(--fondo);border-radius:10px;padding:9px 12px}
+.pregunta.corregida .explica{display:block}
+.acciones{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-osc)}
+.btn-sec{background:var(--sup);border:1px solid var(--borde);color:var(--texto)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.resultado{display:none;margin-top:20px;border:1px solid var(--borde);border-radius:16px;padding:18px;background:var(--fondo)}
+.resultado.visible{display:block}
+.cifras{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cifra{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:8px 16px;min-width:100px}
+.cifra b{display:block;font-size:1.3rem}
+.cifra small{color:var(--suave);font-size:.72rem}
+.bloques{display:grid;gap:6px;margin-top:12px}
+.bloque{display:flex;gap:10px;align-items:center;font-size:.87rem;background:var(--sup);
+  border:1px solid var(--borde);border-left:4px solid var(--borde);border-radius:9px;padding:7px 11px}
+.bloque.bien{border-left-color:var(--ok)}
+.bloque.regular{border-left-color:#f2b01e}
+.bloque.mal{border-left-color:var(--ko)}
+.bloque span{flex:1}
+.bloque b{font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);font-size:.82rem}
+@media (max-width:560px){
+  main{padding:18px 12px 60px}
+  .barra .timer{order:-1;margin-left:0}
+  .barra strong{font-size:.88rem}
+}
+@media print{
+  nav.indice,.acciones,.barra,.top{display:none}
+  body{background:#fff}
+  .examen{display:none}
+  .card,details{break-inside:avoid}
+}
+
+
+.figura-geo { margin: 16px 0 26px; background: #fffdf8; border: 1px solid var(--borde);
+  border-radius: 16px; padding: 14px 14px 10px; }
+.figura-geo svg { display: block; width: 100%; height: auto; cursor: zoom-in; }
+.figura-geo figcaption { margin-top: 6px; font-size: .8rem; color: var(--suave); text-align: center; }
+#zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; }
+#zoom::backdrop { background: rgba(10, 14, 18, .92); }
+.zoom-caja { box-sizing: border-box; position: relative; background: #fff; border-radius: 14px; padding: 12px; width: min(1100px, 94vw); max-height: 92vh; overflow: auto; }
+.zoom-caja svg { width: 100%; height: auto; display: block; }
+#zoom-cerrar { position: absolute; top: -14px; right: -8px; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--borde); background: #fff; color: var(--texto); font-size: 1.1rem; cursor: pointer; z-index: 2; }
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="volver" href="../">← Lengua Castellana</a>
+    <span class="etiqueta" style="margin:0">Unidad 4 · tu libro</span>
+  </div>
+
+  <header class="hero">
+    <h1>Texto informativo, hiatos y sintagma nominal</h1>
+    <p>Resumen y examen hechos con las páginas 58-65 de tu libro: el texto informativo, la diferencia entre hechos y opiniones, la acentuación de hiatos y el sintagma nominal.</p>
+    <div class="fechas">
+      <span>Texto informativo</span>
+      <span>Hechos y opiniones</span>
+      <span>Hiatos</span>
+      <span>Sintagma nominal</span>
+    </div>
+  </header>
+
+  <nav class="indice" aria-label="Secciones">
+    <a href="#informativo">Texto informativo</a>
+    <a href="#hechos">Hechos y opiniones</a>
+    <a href="#hiatos">Hiatos</a>
+    <a href="#sintagma">Sintagma nominal</a>
+    <a href="#preguntas">Preguntas típicas</a>
+    <a href="#examen">Examen</a>
+  </nav>
+
+  <section id="informativo">
+    <h2>1. El texto informativo</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>¿Qué es?</h3>
+        <p>Es un texto que <b>transmite información</b> sobre un tema. Aparece en noticias, libros de texto, enciclopedias, folletos o explicaciones.</p>
+        <ul>
+          <li>Su objetivo es <b>informar</b>, no contar una historia inventada.</li>
+          <li>El lenguaje se adapta al destinatario.</li>
+          <li>La información debe ser clara, ordenada y rigurosa.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Características</h3>
+        <ul>
+          <li>Información <b>ordenada</b>.</li>
+          <li>Lenguaje <b>adecuado</b> a quien va dirigido.</li>
+          <li>Datos <b>precisos</b>: fechas, cifras, nombres.</li>
+          <li>Información <b>objetiva</b> y comprobable.</li>
+          <li>No incluye la opinión personal del autor.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Partes habituales</h3>
+        <ul>
+          <li><b>Título</b>: anuncia el tema.</li>
+          <li><b>Introducción</b>: presenta la información.</li>
+          <li><b>Desarrollo</b>: explica los datos y ejemplos.</li>
+          <li><b>Conclusión</b>: cierra o resume.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Ejemplo original</h3>
+        <p><b>El olfato de los perros</b></p>
+        <p>Los perros tienen un olfato mucho más desarrollado que el de las personas. En su nariz hay millones de receptores que detectan olores muy débiles. Por eso pueden encontrar trufas enterradas, localizar personas perdidas o ayudar a la policía. Además, pueden mover cada fosa nasal por separado. Su olfato es uno de sus sentidos más importantes.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="hechos">
+    <h2>2. Hechos y opiniones</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>Los hechos</h3>
+        <ul>
+          <li>Son información <b>objetiva</b>.</li>
+          <li>Se pueden <b>comprobar</b>.</li>
+          <li>Ejemplo: «El agua hierve a 100 °C a nivel del mar».</li>
+          <li>Ejemplo: «He visto un documental sobre delfines».</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Las opiniones</h3>
+        <ul>
+          <li>Expresan una <b>valoración personal</b>.</li>
+          <li>No se pueden comprobar.</li>
+          <li>Ejemplo: «Los perros son los mejores animales».</li>
+          <li>Ejemplo: «Es muy importante cuidar el planeta».</li>
+        </ul>
+      </article>
+    </div>
+    <p class="aviso">Pistas: «creo que», «me parece», «deberíamos», «lo mejor» suelen introducir opiniones. Los datos, fechas y hechos comprobables son información objetiva.</p>
+  </section>
+
+  <section id="hiatos">
+    <h2>3. Acentuación de hiatos</h2>
+    <p>Un <b>hiato</b> se produce cuando dos vocales seguidas pertenecen a <b>sílabas distintas</b>: ca-í-da, ba-úl, le-ón.</p>
+<figure class="figura-geo">
+<svg viewBox="0 0 1200 560" role="img" aria-label="Reglas de acentuación de hiatos">
+  <rect x="80" y="70" width="500" height="410" rx="18" fill="#fffdf8" stroke="#e6dccd" stroke-width="2"/>
+  <rect x="620" y="70" width="500" height="410" rx="18" fill="#fffdf8" stroke="#e6dccd" stroke-width="2"/>
+  <text x="330" y="125" text-anchor="middle" font-size="27" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Abierta + cerrada tónica</text>
+  <text x="330" y="160" text-anchor="middle" font-size="22" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">la tilde va SIEMPRE en la cerrada</text>
+  <text x="330" y="240" text-anchor="middle" font-size="52" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">ca-<tspan fill="#e07a5f" font-weight="bold">í</tspan>-da</text>
+  <text x="330" y="315" text-anchor="middle" font-size="52" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">ba-<tspan fill="#e07a5f" font-weight="bold">ú</tspan>l</text>
+  <text x="330" y="390" text-anchor="middle" font-size="52" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">re-<tspan fill="#e07a5f" font-weight="bold">ír</tspan></text>
+  <text x="330" y="440" text-anchor="middle" font-size="24" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">También: púa, día, país</text>
+
+  <text x="870" y="125" text-anchor="middle" font-size="27" font-weight="bold" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">Dos vocales abiertas</text>
+  <text x="870" y="160" text-anchor="middle" font-size="22" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">siguen las reglas generales</text>
+  <text x="870" y="240" text-anchor="middle" font-size="52" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">le-<tspan fill="#e07a5f" font-weight="bold">ón</tspan></text>
+  <text x="870" y="315" text-anchor="middle" font-size="52" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">ca-os</text>
+  <text x="870" y="390" text-anchor="middle" font-size="52" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">po-e-ta</text>
+  <text x="870" y="440" text-anchor="middle" font-size="24" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">«león» es aguda en -n; «caos», llana en -s.</text>
+
+  <text x="600" y="530" text-anchor="middle" font-size="25" fill="#147d6f" font-weight="bold" font-family="DejaVu Sans, Verdana, sans-serif">Hiato: dos vocales en sílabas distintas · Diptongo: dos vocales en la misma sílaba</text>
+</svg>
+<figcaption>Regla clave: si la vocal cerrada (i, u) es la tónica, lleva tilde aunque no le toque por las reglas generales.</figcaption>
+</figure>
+
+    <div class="grid g2">
+      <article class="card">
+        <h3>Vocal abierta + vocal cerrada tónica</h3>
+        <p>Si la vocal cerrada (i, u) lleva la fuerza, <b>siempre se escribe tilde</b> sobre ella.</p>
+        <ul>
+          <li>ca-<b>í</b>-da</li>
+          <li>ba-<b>ú</b>l</li>
+          <li>re-<b>ír</b></li>
+          <li>p<strong>ú</strong>-a</li>
+          <li>d<strong>í</strong>-a</li>
+          <li>pa-<strong>ís</strong></li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Dos vocales abiertas</h3>
+        <p>Si las dos vocales son abiertas (a, e, o), el hiato sigue las <b>reglas generales</b> de acentuación.</p>
+        <ul>
+          <li>le-<b>ón</b> (aguda terminada en -n: tilde)</li>
+          <li>ca-os (llana terminada en -s: sin tilde)</li>
+          <li>po-e-ta (llana terminada en vocal: sin tilde)</li>
+          <li>a-é-re-o (esdrújula: tilde)</li>
+        </ul>
+      </article>
+    </div>
+
+    <div class="aviso">No confundas <b>hiato</b> con <b>diptongo</b>: en el diptongo las dos vocales van en la misma sílaba (náu-fra-go, puer-ta). En el hiato se separan (ca-í-da, ba-úl).</div>
+  </section>
+
+  <section id="sintagma">
+    <h2>4. El sintagma nominal</h2>
+    <p>Un <b>sintagma nominal</b> es un conjunto de palabras agrupadas alrededor de un <b>sustantivo</b>, que es su <b>núcleo</b>: esos indefensos animales, mi mejor amigo, el perro de mi prima.</p>
+<figure class="figura-geo">
+<svg viewBox="0 0 1200 540" role="img" aria-label="Estructura del sintagma nominal: determinante, núcleo y complemento">
+  <text x="600" y="55" text-anchor="middle" font-size="32" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">Sintagma nominal</text>
+  <line x1="120" y1="80" x2="1080" y2="80" stroke="#8a6b3b" stroke-width="3"/>
+  <line x1="120" y1="80" x2="120" y2="100" stroke="#8a6b3b" stroke-width="3"/>
+  <line x1="1080" y1="80" x2="1080" y2="100" stroke="#8a6b3b" stroke-width="3"/>
+
+  <rect x="120" y="130" width="280" height="120" rx="14" fill="#f3ead9" stroke="#8a6b3b" stroke-width="4"/>
+  <rect x="460" y="130" width="280" height="120" rx="14" fill="#dce9f7" stroke="#2f6fb5" stroke-width="4"/>
+  <rect x="800" y="130" width="280" height="120" rx="14" fill="#f8e2d9" stroke="#c2703d" stroke-width="4"/>
+  <text x="260" y="180" text-anchor="middle" font-size="26" font-weight="bold" fill="#8a6b3b" font-family="DejaVu Sans, Verdana, sans-serif">DETERMINANTE</text>
+  <text x="260" y="215" text-anchor="middle" font-size="22" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">concreta</text>
+  <text x="600" y="180" text-anchor="middle" font-size="26" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">NÚCLEO</text>
+  <text x="600" y="215" text-anchor="middle" font-size="22" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">sustantivo</text>
+  <text x="940" y="180" text-anchor="middle" font-size="26" font-weight="bold" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">COMPLEMENTO</text>
+  <text x="940" y="215" text-anchor="middle" font-size="22" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">amplía</text>
+
+  <text x="260" y="320" text-anchor="middle" font-size="40" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">la</text>
+  <text x="600" y="320" text-anchor="middle" font-size="40" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">ardilla</text>
+  <text x="940" y="320" text-anchor="middle" font-size="36" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">adorable de campo</text>
+
+  <text x="600" y="430" text-anchor="middle" font-size="34" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">«la ardilla adorable de campo»</text>
+  <text x="600" y="485" text-anchor="middle" font-size="24" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">El núcleo puede ir solo: «Toby».</text>
+</svg>
+<figcaption>Todo el grupo forma un sintagma nominal; el sustantivo es el núcleo.</figcaption>
+</figure>
+
+    <div class="grid g2">
+      <article class="card">
+        <h3>El núcleo</h3>
+        <p>Es la palabra más importante: un <b>sustantivo</b>. Puede aparecer solo: <b>Toby</b>, <b>ardilla</b>.</p>
+      </article>
+      <article class="card">
+        <h3>El determinante</h3>
+        <p>Va delante del sustantivo y lo concreta: <b>la</b> ardilla, <b>esa</b> ardilla, <b>mi</b> ardilla, <b>dos</b> ardillas, <b>alguna</b> ardilla.</p>
+        <p class="mini">Puede ser artículo, demostrativo, posesivo, numeral o indefinido.</p>
+      </article>
+      <article class="card">
+        <h3>El complemento</h3>
+        <p>Amplía o delimita el significado del sustantivo. Puede ser un <b>adjetivo</b> (<b>adorable</b> ardilla) o un <b>sintagma preposicional</b> (ardilla <b>de campo</b>).</p>
+      </article>
+      <article class="card">
+        <h3>Cómo identificarlo</h3>
+        <ul>
+          <li>Busca el sustantivo: será el <b>núcleo</b>.</li>
+          <li>Lo que va delante y lo concreta es el <b>determinante</b>.</li>
+          <li>Lo que lo amplía es el <b>complemento</b>.</li>
+          <li>Un sintagma nominal puede tener varios complementos.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas típicas de examen</h2>
+    <p class="aviso">Contesta primero y después comprueba.</p>
+    <details><summary>¿Qué es un texto informativo?</summary><p>Un texto que transmite información sobre un tema de forma clara, ordenada y objetiva. Aparece en noticias, libros de texto, enciclopedias o folletos.</p></details>
+    <details><summary>¿Qué características debe tener un texto informativo?</summary><p>Información ordenada, lenguaje adecuado al destinatario, datos precisos, información objetiva y comprobable, y ausencia de opiniones personales.</p></details>
+    <details><summary>¿Cuál es la diferencia entre un hecho y una opinión?</summary><p>Un hecho es objetivo y se puede comprobar; una opinión es una valoración personal y no se puede comprobar.</p></details>
+    <details><summary>¿Qué es un hiato?</summary><p>La unión de dos vocales seguidas que pertenecen a sílabas distintas: ca-í-da, ba-úl, le-ón.</p></details>
+    <details><summary>¿Cuándo lleva tilde un hiato de vocal abierta + vocal cerrada?</summary><p>Siempre que la vocal cerrada (i, u) sea la tónica: ca-í-da, ba-úl, re-ír, pú-a.</p></details>
+    <details><summary>¿Qué diferencia hay entre hiato y diptongo?</summary><p>En el hiato las vocales van en sílabas distintas; en el diptongo, en la misma sílaba.</p></details>
+    <details><summary>¿Qué es un sintagma nominal?</summary><p>Un conjunto de palabras agrupadas alrededor de un sustantivo, que funciona como núcleo.</p></details>
+    <details><summary>¿Qué funciones pueden aparecer en un sintagma nominal?</summary><p>Núcleo (sustantivo), determinante (artículo, demostrativo, posesivo, numeral o indefinido) y complemento (adjetivo o sintagma preposicional).</p></details>
+    <details><summary>Identifica el núcleo de «esos animales peludos».</summary><p>El núcleo es <b>animales</b>; «esos» es el determinante y «peludos» el complemento.</p></details>
+    <details><summary>¿Cómo se localiza el núcleo de un sintagma nominal?</summary><p>Buscando el sustantivo al que acompañan el determinante y los complementos.</p></details>
+  </section>
+
+  <section id="plan">
+    <h2>Plan de repaso en 3 días</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Día 1</h3><p>Texto informativo y hechos/opiniones: repasa las características y distingue ejemplos.</p></div>
+      <div class="card"><h3>Día 2</h3><p>Hiatos: separa palabras en sílabas y aplica la regla de la vocal cerrada tónica.</p></div>
+      <div class="card"><h3>Día 3</h3><p>Sintagma nominal: busca núcleo, determinante y complemento. Haz el examen.</p></div>
+    </div>
+  </section>
+
+<section id="examen">
+    <h2>Examen de lengua</h2>
+    <p class="aviso">Banco de 48 preguntas · cada examen saca 36 al azar y baraja las respuestas · 35 minutos · nota sobre 10. Se aprueba con 5.</p>
+
+    <div class="examen">
+      <div class="barra">
+        <strong>Examen · Edad Moderna</strong>
+        <span class="timer" id="timer" aria-label="Tiempo restante">30:00</span>
+        <div class="progreso"><i id="progreso"></i></div>
+      </div>
+
+      <div class="acciones" style="margin:0 0 14px">
+        <button class="btn btn-sec" type="button" id="nuevo">🔄 Generar nuevo examen</button>
+        <span class="mini" style="align-self:center">Banco de 48 preguntas · cada examen es distinto</span>
+      </div>
+
+      <form id="form-examen">
+        <div id="lista-preguntas"></div>
+        <div class="acciones">
+          <button class="btn btn-pri" type="submit" id="entregar">Entregar examen</button>
+          <button class="btn btn-sec" type="button" id="reiniciar">Borrar respuestas</button>
+        </div>
+      </form>
+
+      <div class="resultado" id="resultado" aria-live="polite">
+        <h3 id="titulo-resultado">Resultado</h3>
+        <div class="cifras">
+          <div class="cifra"><b id="nota">0</b><small>nota sobre 10</small></div>
+          <div class="cifra"><b id="aciertos">0/30</b><small>aciertos</small></div>
+          <div class="cifra"><b id="tiempo">0:00</b><small>tiempo usado</small></div>
+        </div>
+        <p id="mensaje"></p>
+        <div class="bloques" id="bloques"></div>
+      </div>
+    </div>
+  </section>
+
+<dialog id="zoom" aria-label="Figura ampliada">
+  <div class="zoom-caja">
+    <button id="zoom-cerrar" type="button" aria-label="Cerrar">✕</button>
+    <div id="zoom-cont"></div>
+  </div>
+</dialog>
+
+  <footer>
+    <p>Resumen y examen basados en las páginas 58-65 de tu libro · <a href="../">Lengua Castellana 5º</a> · Material no oficial.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+var BANCO = [
+  { b: "Texto informativo", q: "¿Cuál es la finalidad de un texto informativo?", o: ["Entretener con una historia inventada", "Transmitir información sobre un tema", "Expresar sentimientos", "Convencer de una opinión"], c: 1, e: "Su objetivo es informar de forma clara y ordenada." },
+  { b: "Texto informativo", q: "¿Qué características debe tener un texto informativo?", o: ["Información ordenada, clara y objetiva", "Muchos diálogos y fantasía", "Rima y ritmo", "Solo opiniones"], c: 0, e: "Debe ser claro, ordenado, preciso y objetivo." },
+  { b: "Texto informativo", q: "¿Qué partes suele tener un texto informativo?", o: ["Título, introducción, desarrollo y conclusión", "Planteamiento, nudo y desenlace", "Verso, estrofa y rima", "Saludo y despedida"], c: 0, e: "El título anuncia; la introducción presenta; el desarrollo explica; la conclusión cierra." },
+  { b: "Texto informativo", q: "El lenguaje de un texto informativo debe…", o: ["Ser siempre difícil", "Adaptarse al destinatario", "Usar muchas metáforas", "Ocultar los datos"], c: 1, e: "No es igual para niños que para especialistas." },
+  { b: "Texto informativo", q: "¿Cuál es un ejemplo de texto informativo?", o: ["Un cuento de hadas", "Una noticia", "Un poema de amor", "Una obra de teatro"], c: 1, e: "La noticia informa de un hecho real." },
+  { b: "Texto informativo", q: "¿Cuál NO es un texto informativo?", o: ["Una enciclopedia", "Un libro de texto", "Un cuento de fantasía", "Un folleto"], c: 2, e: "El cuento de fantasía es narrativo y ficticio." },
+  { b: "Texto informativo", q: "¿Qué tipo de datos son propios de un texto informativo?", o: ["Fechas, cifras y nombres", "Solo adjetivos", "Rimas", "Opiniones personales"], c: 0, e: "Los datos precisos aportan rigor." },
+  { b: "Texto informativo", q: "La opinión personal del autor…", o: ["Debe aparecer siempre", "No debe aparecer", "Es obligatoria en la introducción", "Sustituye a los datos"], c: 1, e: "El texto informativo debe ser objetivo." },
+  { b: "Texto informativo", q: "«La trufa canina» es un texto…", o: ["Informativo", "Teatral", "Poético", "De aventuras"], c: 0, e: "Explica cómo es el olfato de los perros." },
+  { b: "Texto informativo", q: "La información de un texto informativo debe ser…", o: ["Inventada", "Comprobable", "Secreta", "Exagerada"], c: 1, e: "Se basa en hechos y datos." },
+  { b: "Texto informativo", q: "Un texto sobre animales para estudiantes de 10 años es…", o: ["Informativo", "Una fábula", "Un cómic", "Una receta"], c: 0, e: "Explica información adaptada al lector." },
+  { b: "Texto informativo", q: "¿Para qué sirve la introducción?", o: ["Para presentar el tema", "Para terminar", "Para poner la firma", "Para enumerar opiniones"], c: 0, e: "Introduce lo que se va a explicar." },
+
+  { b: "Hechos y opiniones", q: "Un hecho es…", o: ["Una valoración personal", "Algo que se puede comprobar", "Una exageración", "Una opinión"], c: 1, e: "Los hechos son objetivos y verificables." },
+  { b: "Hechos y opiniones", q: "Una opinión es…", o: ["Una valoración personal", "Un dato comprobable", "Una fecha", "Una cifra"], c: 0, e: "Expresa lo que alguien piensa o siente." },
+  { b: "Hechos y opiniones", q: "«El agua hierve a 100 °C a nivel del mar» es…", o: ["Una opinión", "Un hecho", "Una exageración", "Una duda"], c: 1, e: "Se puede comprobar experimentalmente." },
+  { b: "Hechos y opiniones", q: "«Los perros son los mejores animales» es…", o: ["Un hecho", "Una opinión", "Un dato", "Una fecha"], c: 1, e: "Es una valoración personal." },
+  { b: "Hechos y opiniones", q: "«He visto un documental sobre delfines» es…", o: ["Un hecho", "Una opinión", "Una orden", "Una exageración"], c: 0, e: "Se puede comprobar si es cierto." },
+  { b: "Hechos y opiniones", q: "«Es muy importante cuidar el planeta» es…", o: ["Un hecho", "Una opinión", "Una cifra", "Una noticia"], c: 1, e: "Expresa una valoración." },
+  { b: "Hechos y opiniones", q: "¿Qué expresión suele introducir una opinión?", o: ["«Creo que…»", "«El 3 de mayo…»", "«Mide 10 cm»", "«Se llama…»"], c: 0, e: "«Creo que», «me parece», «deberíamos»…" },
+  { b: "Hechos y opiniones", q: "«En el mundo hay especies en peligro» es…", o: ["Una opinión", "Un hecho", "Una broma", "Una rima"], c: 1, e: "Es un dato comprobable." },
+  { b: "Hechos y opiniones", q: "«Deberíamos reciclar más» es…", o: ["Un hecho", "Una opinión", "Un dato", "Una fecha"], c: 1, e: "«Deberíamos» expresa una valoración." },
+  { b: "Hechos y opiniones", q: "En una noticia deben predominar…", o: ["Las opiniones", "Los hechos", "Las rimas", "Los diálogos ficticios"], c: 1, e: "La noticia informa de hechos." },
+  { b: "Hechos y opiniones", q: "¿Cuál es la diferencia principal?", o: ["El hecho se comprueba; la opinión no", "La opinión es más larga", "El hecho siempre es falso", "No hay diferencia"], c: 0, e: "Los hechos son objetivos; las opiniones, personales." },
+  { b: "Hechos y opiniones", q: "En un texto informativo deben predominar…", o: ["Las opiniones", "Los hechos", "Las exageraciones", "Las preguntas"], c: 1, e: "Debe ser objetivo." },
+
+  { b: "Hiatos", q: "Un hiato se produce cuando…", o: ["Dos vocales van en la misma sílaba", "Dos vocales van en sílabas distintas", "Hay una sola vocal", "Hay dos consonantes"], c: 1, e: "Las vocales se separan en sílabas diferentes." },
+  { b: "Hiatos", q: "«ca-í-da» contiene…", o: ["Un diptongo", "Un hiato", "Un triptongo", "Ninguna vocal"], c: 1, e: "La i tónica se separa de la a." },
+  { b: "Hiatos", q: "«náu-fra-go» contiene…", o: ["Un hiato", "Un diptongo", "Dos hiatos", "Nada"], c: 1, e: "«au» va en la misma sílaba: diptongo." },
+  { b: "Hiatos", q: "¿Cómo se escribe «púa»?", o: ["pua", "púa", "puá", "püa"], c: 1, e: "La u es tónica y lleva tilde: pú-a." },
+  { b: "Hiatos", q: "«reír» lleva tilde en la í porque…", o: ["Es una palabra aguda", "Forma hiato con vocal cerrada tónica", "Es esdrújula", "Termina en vocal"], c: 1, e: "La vocal cerrada tónica siempre lleva tilde en el hiato." },
+  { b: "Hiatos", q: "«baúl» lleva tilde en la ú porque…", o: ["Es llana", "Forma hiato de vocal cerrada tónica", "Es aguda", "Acaba en -l"], c: 1, e: "La u tónica lleva tilde." },
+  { b: "Hiatos", q: "«león» lleva tilde porque…", o: ["Es aguda terminada en -n", "Es llana", "Es esdrújula", "Tiene diptongo"], c: 0, e: "Las agudas terminadas en -n llevan tilde." },
+  { b: "Hiatos", q: "«caos» se escribe sin tilde porque…", o: ["Es aguda", "Es llana terminada en -s", "Es esdrújula", "Tiene diptongo"], c: 1, e: "Las llanas terminadas en -s no llevan tilde." },
+  { b: "Hiatos", q: "En un hiato de vocal abierta + vocal cerrada tónica…", o: ["Nunca hay tilde", "La tilde va siempre en la cerrada", "La tilde va en la abierta", "Da igual"], c: 1, e: "La vocal cerrada tónica siempre lleva tilde." },
+  { b: "Hiatos", q: "¿Cómo se escribe «día»?", o: ["dia", "día", "diá", "dïa"], c: 1, e: "La i es tónica: dí-a." },
+  { b: "Hiatos", q: "¿Cómo se escribe «país»?", o: ["pais", "país", "páis", "paìs"], c: 1, e: "La i es tónica: pa-ís." },
+  { b: "Hiatos", q: "«poseer» se escribe sin tilde porque…", o: ["Es aguda terminada en -r", "Es llana terminada en vocal", "Es esdrújula", "Tiene diptongo"], c: 0, e: "Las agudas terminadas en -r no llevan tilde." },
+
+  { b: "Sintagma nominal", q: "Un sintagma nominal es…", o: ["Un grupo de palabras alrededor de un sustantivo", "Una oración completa", "Un tipo de verbo", "Una rima"], c: 0, e: "El sustantivo es el núcleo." },
+  { b: "Sintagma nominal", q: "El núcleo del sintagma nominal es…", o: ["Un adjetivo", "Un sustantivo", "Un verbo", "Un adverbio"], c: 1, e: "Es la palabra más importante." },
+  { b: "Sintagma nominal", q: "El determinante…", o: ["Amplía el significado", "Concreta al sustantivo", "Es el núcleo", "Es un verbo"], c: 1, e: "Puede ser artículo, demostrativo, posesivo…" },
+  { b: "Sintagma nominal", q: "El complemento…", o: ["Concreta el sustantivo", "Es el núcleo", "Amplía o delimita el significado", "Es el verbo"], c: 2, e: "Puede ser un adjetivo o un sintagma preposicional." },
+  { b: "Sintagma nominal", q: "En «la ardilla adorable», el núcleo es…", o: ["la", "ardilla", "adorable", "No hay"], c: 1, e: "«La» es determinante y «adorable» complemento." },
+  { b: "Sintagma nominal", q: "En «esos animales», el determinante es…", o: ["esos", "animales", "No hay", "los"], c: 0, e: "«Esos» concreta al sustantivo." },
+  { b: "Sintagma nominal", q: "En «mi mejor amigo», el núcleo es…", o: ["mi", "mejor", "amigo", "No hay"], c: 2, e: "«Mi» es determinante y «mejor» complemento." },
+  { b: "Sintagma nominal", q: "En «el perro de mi prima», el complemento es…", o: ["el", "perro", "de mi prima", "prima"], c: 2, e: "Es un sintagma preposicional." },
+  { b: "Sintagma nominal", q: "¿Cuál es un sintagma nominal con solo núcleo?", o: ["Toby", "la ardilla", "mi amigo", "el perro de Ana"], c: 0, e: "Un nombre propio puede ser núcleo por sí solo." },
+  { b: "Sintagma nominal", q: "¿Cuáles son determinantes?", o: ["Artículos, demostrativos, posesivos, numerales e indefinidos", "Solo los artículos", "Los verbos", "Los adverbios"], c: 0, e: "Todos concretan al sustantivo." },
+  { b: "Sintagma nominal", q: "El complemento puede ser…", o: ["Un verbo", "Un adjetivo o un sintagma preposicional", "Una conjunción", "Un pronombre personal"], c: 1, e: "Ejemplo: «ardilla adorable» o «ardilla de campo»." },
+  { b: "Sintagma nominal", q: "En «una ardilla de campo», el complemento es…", o: ["una", "ardilla", "de campo", "No hay"], c: 2, e: "«De campo» delimita el significado." }
+];
+
+
+var PREGUNTAS = [];
+var TOTAL = 0;
+  var DURACION = 35 * 60;
+  var inicio = null, timerId = null, entregado = false;
+  var cont = document.getElementById("lista-preguntas");
+  var form = document.getElementById("form-examen");
+  var resultado = document.getElementById("resultado");
+  var timerEl = document.getElementById("timer");
+  var progreso = document.getElementById("progreso");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+
+  function barajar(a) {
+    var c = a.slice();
+    for (var i = c.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = c[i]; c[i] = c[j]; c[j] = t;
+    }
+    return c;
+  }
+
+  function preparar(p) {
+    var ops = p.o.map(function (t, k) { return { t: t, ok: k === p.c }; });
+    barajar(ops);
+    return { b: p.b, q: p.q, o: ops.map(function (x) { return x.t; }), c: ops.findIndex(function (x) { return x.ok; }), e: p.e };
+  }
+
+  function nuevoExamen() {
+    var n = Math.min(36, BANCO.length);
+    PREGUNTAS = barajar(BANCO).slice(0, n).map(preparar);
+    TOTAL = PREGUNTAS.length;
+    entregado = false;
+    inicio = Date.now();
+    clearInterval(timerId);
+    resultado.classList.remove("visible");
+    document.getElementById("entregar").disabled = false;
+    form.reset();
+    document.getElementById("reiniciar").textContent = "Borrar respuestas";
+    pintar();
+    responder();
+    timerEl.textContent = fmt(DURACION);
+    timerEl.classList.remove("urgente");
+    timerId = setInterval(tic, 1000);
+  }
+
+  function pintar() {
+    var html = "";
+    PREGUNTAS.forEach(function (p, i) {
+      html += '<div class="pregunta" id="p' + i + '" data-bloque="' + esc(p.b) + '">';
+      html += '<div class="num">Pregunta ' + (i + 1) + " · " + esc(p.b) + "</div>";
+      html += "<h3>" + esc(p.q) + "</h3>";
+      html += '<div class="opciones">';
+      p.o.forEach(function (o, k) {
+        html += '<label><input type="radio" name="p' + i + '" value="' + k + '" data-i="' + i + '"><span>' + esc(o) + "</span></label>";
+      });
+      html += "</div>";
+      html += '<p class="explica">' + esc(p.e) + "</p>";
+      html += "</div>";
+    });
+    cont.innerHTML = html;
+  }
+
+  function responder() {
+    var n = 0;
+    PREGUNTAS.forEach(function (_, i) {
+      if (form.querySelector('input[name="p' + i + '"]:checked')) n++;
+    });
+    progreso.style.width = Math.round((n / TOTAL) * 100) + "%";
+  }
+
+  function fmt(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function tic() {
+    if (!inicio || entregado) return;
+    var restante = Math.max(0, DURACION - Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(restante);
+    timerEl.classList.toggle("urgente", restante <= 300);
+    if (restante <= 0) corregir(true);
+  }
+
+  function corregir(auto) {
+    if (entregado) return;
+    if (!auto) {
+      var sin = 0;
+      PREGUNTAS.forEach(function (_, i) { if (!form.querySelector('input[name="p' + i + '"]:checked')) sin++; });
+      if (sin > 0 && !confirm("Quedan " + sin + " preguntas sin responder. ¿Entregar igualmente?")) return;
+    }
+    entregado = true;
+    clearInterval(timerId);
+    var usado = Math.min(DURACION, Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(Math.max(0, DURACION - usado));
+
+    var aciertos = 0;
+    var porBloque = {};
+    PREGUNTAS.forEach(function (p, i) {
+      var marcada = form.querySelector('input[name="p' + i + '"]:checked');
+      var elegida = marcada ? Number(marcada.value) : -1;
+      var ok = elegida === p.c;
+      if (ok) aciertos++;
+      if (!porBloque[p.b]) porBloque[p.b] = { ok: 0, total: 0 };
+      porBloque[p.b].total++;
+      if (ok) porBloque[p.b].ok++;
+
+      var caja = document.getElementById("p" + i);
+      caja.classList.add("corregida");
+      var labels = caja.querySelectorAll(".opciones label");
+      labels.forEach(function (lab, k) {
+        if (k === p.c) lab.classList.add("correcta");
+        else if (k === elegida) lab.classList.add("incorrecta");
+      });
+      caja.querySelectorAll("input").forEach(function (inp) { inp.disabled = true; });
+    });
+
+    var nota = Math.round((aciertos / TOTAL) * 100) / 10;
+    document.getElementById("nota").textContent = nota.toFixed(1).replace(".", ",");
+    document.getElementById("aciertos").textContent = aciertos + "/" + TOTAL;
+    document.getElementById("tiempo").textContent = fmt(usado);
+    document.getElementById("titulo-resultado").textContent = nota >= 5 ? "¡Aprobado!" : "Hay que repasar";
+    document.getElementById("mensaje").textContent = nota >= 5
+      ? "Buen trabajo. Repasa solo las preguntas marcadas en rojo para asegurar el examen."
+      : "No pasa nada: lee las explicaciones de las preguntas falladas y vuelve a intentarlo.";
+
+    var html = "";
+    Object.keys(porBloque).forEach(function (b) {
+      var d = porBloque[b];
+      var clase = d.ok === d.total ? "bien" : d.ok > 0 ? "regular" : "mal";
+      html += '<div class="bloque ' + clase + '"><span>' + esc(b) + "</span><b>" + d.ok + "/" + d.total + "</b></div>";
+    });
+    document.getElementById("bloques").innerHTML = html;
+    resultado.classList.add("visible");
+    resultado.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("entregar").disabled = true;
+    document.getElementById("reiniciar").textContent = "🔄 Otro examen";
+  }
+
+  form.addEventListener("change", responder);
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); corregir(false); });
+  document.getElementById("nuevo").addEventListener("click", nuevoExamen);
+  document.getElementById("reiniciar").addEventListener("click", function () {
+    if (entregado) { nuevoExamen(); return; }
+    form.reset(); responder();
+  });
+
+  nuevoExamen();
+})();
+
+
+</script>
+
+<script>
+(function () {
+  var visor = document.getElementById("zoom");
+  var cont = document.getElementById("zoom-cont");
+  document.querySelectorAll(".figura-geo svg").forEach(function (svg) {
+    svg.addEventListener("click", function () {
+      cont.replaceChildren(svg.cloneNode(true));
+      visor.showModal();
+    });
+  });
+  document.getElementById("zoom-cerrar").addEventListener("click", function () { visor.close(); });
+  visor.addEventListener("click", function (ev) { if (ev.target === visor) visor.close(); });
+})();
+</script>
+</body>
+</html>
