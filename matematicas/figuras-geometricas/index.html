@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Las figuras geométricas · Matemáticas 5º</title>
+<meta name="description" content="Resumen y examen de triángulos, cuadriláteros, circunferencia, simetría y traslación. Unidad 4 de Matemáticas de 5º.">
+<meta name="theme-color" content="#2f6fb5">
+<link rel="icon" type="image/png" sizes="32x32" href="../icons/favicon-32.png">
+<style>
+:root{
+  --fondo:#fbf7f0;--sup:#fff;--texto:#1e2a32;--suave:#5b6b75;--borde:#e6dccd;
+  --pri:#8a6a3b;--pri-osc:#6d5229;--pri-suave:#f3ead9;--teal:#147d6f;
+  --ok:#1f8a4c;--ok-fondo:#e4f6ea;--ko:#c0392b;--ko-fondo:#fdeaea;
+  --sombra:0 2px 4px rgba(30,42,50,.05),0 12px 28px rgba(30,42,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1000px 420px at 90% -10%, rgba(138,106,59,.10), transparent 60%),
+    var(--fondo);
+  color:var(--texto);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+a{color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:26px 18px 70px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.volver{font-weight:650;text-decoration:none;color:var(--suave)}
+.volver:hover{color:var(--pri)}
+.hero{
+  background:linear-gradient(135deg,#fff,var(--pri-suave));
+  border:1px solid var(--borde);border-radius:24px;padding:clamp(22px,4vw,38px);
+  box-shadow:var(--sombra);margin-bottom:22px;
+}
+.etiqueta{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--pri);background:#fff;border:1px solid var(--borde);padding:5px 11px;border-radius:999px;margin-bottom:10px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 .25em}
+.hero p{color:var(--suave);max-width:65ch;margin:0}
+.fechas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.fechas span{background:#fff;border:1px solid var(--borde);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:650}
+nav.indice{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+nav.indice a{text-decoration:none;background:var(--sup);border:1px solid var(--borde);color:var(--texto);
+  padding:8px 13px;border-radius:999px;font-size:.83rem;font-weight:650}
+nav.indice a:hover{border-color:var(--pri);color:var(--pri)}
+section{margin-bottom:42px}
+h2{font-size:clamp(1.25rem,2.5vw,1.55rem);margin:0 0 14px;scroll-margin-top:20px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 .8em}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px 18px}
+.card p{margin:0;color:var(--suave);font-size:.9rem}
+.card ul{margin:6px 0 0;padding-left:1.1em;color:var(--suave);font-size:.9rem}
+.card li{margin-bottom:4px}
+.card .mini{font-size:.78rem}
+
+/* cronología */
+.timeline{position:relative;margin-left:8px;padding-left:26px;border-left:3px solid var(--pri-suave)}
+.tl-item{position:relative;padding:0 0 18px 0}
+.tl-item::before{content:"";position:absolute;left:-35px;top:4px;width:14px;height:14px;border-radius:50%;
+  background:var(--pri);border:3px solid var(--fondo)}
+.tl-item b{display:inline-block;color:var(--pri);font-size:.92rem;margin-right:6px}
+.tl-item span{color:var(--suave);font-size:.9rem}
+
+.personajes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.persona{background:var(--sup);border:1px solid var(--borde);border-radius:14px;padding:12px 14px}
+.persona b{display:block;font-size:.92rem}
+.persona small{color:var(--suave);font-size:.78rem}
+
+details{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:650;font-size:.94rem}
+details[open] summary{margin-bottom:8px}
+details p{color:var(--suave);font-size:.9rem;margin:0}
+.aviso{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px 16px;font-size:.88rem;margin-bottom:14px}
+
+/* examen */
+.examen{background:var(--sup);border:1px solid var(--borde);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:var(--sombra)}
+.barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(8px);
+  padding:10px 0;border-bottom:1px solid var(--borde);margin-bottom:18px}
+.barra strong{font-size:.95rem}
+.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;background:var(--pri-suave);
+  border:1px solid var(--borde);padding:6px 13px;border-radius:999px}
+.timer.urgente{background:var(--ko);color:#fff;border-color:var(--ko)}
+.progreso{flex:1 1 100%;height:8px;background:#f3ece1;border-radius:999px;overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.pregunta{border-bottom:1px solid var(--borde);padding:16px 0}
+.pregunta:last-of-type{border-bottom:0}
+.pregunta .num{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--pri);text-transform:uppercase}
+.pregunta h3{font-size:1rem;margin:4px 0 10px}
+.opciones{display:grid;gap:7px}
+.opciones label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--borde);border-radius:10px;
+  padding:9px 12px;cursor:pointer;font-size:.9rem;background:var(--fondo)}
+.opciones label:hover{border-color:var(--pri)}
+.opciones input{margin-top:4px;accent-color:var(--pri)}
+.opciones label.correcta{border-color:var(--ok);background:var(--ok-fondo)}
+.opciones label.incorrecta{border-color:var(--ko);background:var(--ko-fondo)}
+.explica{display:none;margin:10px 0 0;font-size:.85rem;color:var(--suave);background:var(--fondo);border-radius:10px;padding:9px 12px}
+.pregunta.corregida .explica{display:block}
+.acciones{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-osc)}
+.btn-sec{background:var(--sup);border:1px solid var(--borde);color:var(--texto)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.resultado{display:none;margin-top:20px;border:1px solid var(--borde);border-radius:16px;padding:18px;background:var(--fondo)}
+.resultado.visible{display:block}
+.cifras{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cifra{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:8px 16px;min-width:100px}
+.cifra b{display:block;font-size:1.3rem}
+.cifra small{color:var(--suave);font-size:.72rem}
+.bloques{display:grid;gap:6px;margin-top:12px}
+.bloque{display:flex;gap:10px;align-items:center;font-size:.87rem;background:var(--sup);
+  border:1px solid var(--borde);border-left:4px solid var(--borde);border-radius:9px;padding:7px 11px}
+.bloque.bien{border-left-color:var(--ok)}
+.bloque.regular{border-left-color:#f2b01e}
+.bloque.mal{border-left-color:var(--ko)}
+.bloque span{flex:1}
+.bloque b{font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);font-size:.82rem}
+@media (max-width:560px){
+  main{padding:18px 12px 60px}
+  .barra .timer{order:-1;margin-left:0}
+  .barra strong{font-size:.88rem}
+}
+@media print{
+  nav.indice,.acciones,.barra,.top{display:none}
+  body{background:#fff}
+  .examen{display:none}
+  .card,details{break-inside:avoid}
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="volver" href="../">← Matemáticas</a>
+    <span class="etiqueta" style="margin:0">Unidad 4 · tu libro</span>
+  </div>
+
+  <header class="hero">
+    <h1>Las figuras geométricas</h1>
+    <p>Resumen y examen hechos con las páginas 60-67 de tu libro: clasificación de triángulos y cuadriláteros, circunferencia y círculo, simetrías y traslaciones.</p>
+    <div class="fechas">
+      <span>Triángulos</span>
+      <span>Cuadriláteros</span>
+      <span>Circunferencia</span>
+      <span>Simetría</span>
+      <span>Traslación</span>
+    </div>
+  </header>
+
+  <nav class="indice" aria-label="Secciones">
+    <a href="#triangulos">Triángulos</a>
+    <a href="#cuadrilateros">Cuadriláteros</a>
+    <a href="#circunferencia">Circunferencia</a>
+    <a href="#simetria">Simetría y traslación</a>
+    <a href="#preguntas">Preguntas típicas</a>
+    <a href="#examen">Examen</a>
+  </nav>
+
+  <section id="triangulos">
+    <h2>1. Clasificación de triángulos</h2>
+    <p>Un triángulo es un polígono de <b>3 lados, 3 vértices y 3 ángulos</b>. La suma de sus ángulos es siempre <b>180°</b>.</p>
+
+    <div class="grid g2">
+      <article class="card">
+        <h3>Según sus lados</h3>
+        <ul>
+          <li><b>Equilátero</b>: los 3 lados iguales.</li>
+          <li><b>Isósceles</b>: 2 lados iguales y 1 distinto.</li>
+          <li><b>Escaleno</b>: los 3 lados distintos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Según sus ángulos</h3>
+        <ul>
+          <li><b>Rectángulo</b>: tiene un ángulo recto (90°).</li>
+          <li><b>Acutángulo</b>: los 3 ángulos agudos (menos de 90°).</li>
+          <li><b>Obtusángulo</b>: tiene un ángulo obtuso (más de 90°).</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Base y altura</h3>
+        <p>La <b>base</b> es el lado sobre el que se apoya el triángulo. La <b>altura</b> es la distancia perpendicular desde la base hasta el vértice opuesto.</p>
+      </article>
+      <article class="card">
+        <h3>Truco para no confundirlos</h3>
+        <ul>
+          <li>Lados: <b>equi</b> = iguales (3), <b>isó</b> = dos, <b>escaleno</b> = ninguno.</li>
+          <li>Ángulos: <b>recto</b> = 90°, <b>acutángulo</b> = agudos, <b>obtusángulo</b> = obtuso.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="cuadrilateros">
+    <h2>2. Clasificación de cuadriláteros y paralelogramos</h2>
+    <p>Un cuadrilátero tiene <b>4 lados, 4 vértices y 4 ángulos</b>. La suma de sus ángulos es <b>360°</b>.</p>
+
+    <div class="grid g2">
+      <article class="card">
+        <h3>Según sus lados paralelos</h3>
+        <ul>
+          <li><b>Trapezoide</b>: ningún lado paralelo.</li>
+          <li><b>Trapecio</b>: 2 lados paralelos.</li>
+          <li><b>Paralelogramo</b>: lados paralelos dos a dos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Los paralelogramos</h3>
+        <ul>
+          <li><b>Cuadrado</b>: 4 lados iguales y 4 ángulos rectos.</li>
+          <li><b>Rectángulo</b>: lados iguales dos a dos y 4 ángulos rectos.</li>
+          <li><b>Rombo</b>: 4 lados iguales, ángulos iguales dos a dos (no rectos).</li>
+          <li><b>Romboide</b>: lados y ángulos iguales dos a dos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Propiedades útiles</h3>
+        <ul>
+          <li>Todo cuadrado es un paralelogramo, pero no todo paralelogramo es un cuadrado.</li>
+          <li>El cuadrado y el rectángulo tienen 4 ángulos rectos.</li>
+          <li>El rombo y el cuadrado tienen 4 lados iguales.</li>
+          <li>Un trapecio tiene solo 2 lados paralelos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Ejemplos</h3>
+        <ul>
+          <li>Una cometa suele ser un <b>trapezoide</b> o un rombo.</li>
+          <li>Una puerta es un <b>rectángulo</b>.</li>
+          <li>Una señal cuadrada es un <b>cuadrado</b>.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="circunferencia">
+    <h2>3. Circunferencia y círculo</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>Circunferencia y círculo</h3>
+        <ul>
+          <li><b>Circunferencia</b>: línea curva cerrada cuyos puntos están a la misma distancia del centro.</li>
+          <li><b>Círculo</b>: la circunferencia y su interior.</li>
+          <li><b>Centro</b>: punto que está a la misma distancia de todos los puntos.</li>
+          <li><b>Radio</b>: segmento del centro a un punto de la circunferencia.</li>
+          <li><b>Diámetro</b>: segmento que pasa por el centro y une dos puntos. Mide el doble del radio.</li>
+          <li><b>Cuerda</b>: segmento que une dos puntos sin pasar por el centro.</li>
+          <li><b>Arco</b>: parte de la circunferencia entre dos puntos.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Posiciones de una recta y una circunferencia</h3>
+        <ul>
+          <li><b>Exterior</b>: no tienen ningún punto en común.</li>
+          <li><b>Tangente</b>: tienen un solo punto en común.</li>
+          <li><b>Secante</b>: tienen dos puntos en común.</li>
+        </ul>
+        <p class="mini">El diámetro es la cuerda más larga: pasa por el centro.</p>
+      </article>
+      <article class="card">
+        <h3>Radio y diámetro</h3>
+        <ul>
+          <li>Si el radio mide 3 cm, el diámetro mide 6 cm.</li>
+          <li>Si el diámetro mide 10 cm, el radio mide 5 cm.</li>
+          <li>Diámetro = 2 × radio.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Simetría de la circunferencia</h3>
+        <p>Cualquier recta que pase por el centro es un <b>eje de simetría</b>. Por eso la circunferencia tiene <b>infinitos ejes de simetría</b>.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="simetria">
+    <h2>4. Simetrías y traslaciones</h2>
+    <div class="grid g2">
+      <article class="card">
+        <h3>Simetría</h3>
+        <p>Dos figuras son simétricas respecto a una recta si, al doblar por ella, coinciden. Esa recta es el <b>eje de simetría</b>.</p>
+        <ul>
+          <li>Una figura puede tener 0, 1, 2, 3, 4… o infinitos ejes.</li>
+          <li>Al reflejar, la figura cambia de orientación, como en un espejo.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Traslación</h3>
+        <p>Una figura es una traslación de otra cuando se desplaza una cierta distancia sin girar ni cambiar de tamaño.</p>
+        <ul>
+          <li>La figura trasladada es <b>igual</b>: misma forma, mismo tamaño y misma orientación.</li>
+          <li>Se puede desplazar a la derecha, izquierda, arriba o abajo.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Ejes de simetría que hay que saber</h3>
+        <ul>
+          <li><b>Cuadrado</b>: 4 ejes.</li>
+          <li><b>Rectángulo</b>: 2 ejes.</li>
+          <li><b>Rombo</b>: 2 ejes.</li>
+          <li><b>Triángulo equilátero</b>: 3 ejes.</li>
+          <li><b>Triángulo isósceles</b>: 1 eje.</li>
+          <li><b>Triángulo escaleno</b>: 0 ejes.</li>
+          <li><b>Circunferencia y círculo</b>: infinitos ejes.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h3>Simetría o traslación: cómo distinguirlas</h3>
+        <ul>
+          <li>Si la figura aparece como reflejada en un espejo, es <b>simetría</b>.</li>
+          <li>Si está desplazada pero en la misma posición, es <b>traslación</b>.</li>
+          <li>La traslación no cambia la orientación; la simetría sí.</li>
+        </ul>
+      </article>
+    </div>
+  </section>
+
+  <section id="preguntas">
+    <h2>Preguntas típicas de examen</h2>
+    <p class="aviso">Respóndelas antes de abrir la solución.</p>
+    <details><summary>¿Cómo se clasifican los triángulos según sus lados?</summary><p>Equilátero (3 lados iguales), isósceles (2 iguales) y escaleno (3 distintos).</p></details>
+    <details><summary>¿Cómo se clasifican según sus ángulos?</summary><p>Rectángulo (un ángulo recto), acutángulo (3 ángulos agudos) y obtusángulo (un ángulo obtuso).</p></details>
+    <details><summary>¿Cuánto suman los ángulos de un triángulo? ¿Y los de un cuadrilátero?</summary><p>Los de un triángulo suman 180°; los de un cuadrilátero, 360°.</p></details>
+    <details><summary>¿Qué diferencia hay entre trapecio, trapezoide y paralelogramo?</summary><p>El trapecio tiene 2 lados paralelos; el trapezoide, ninguno; el paralelogramo tiene los lados paralelos dos a dos.</p></details>
+    <details><summary>Nombra los cuatro paralelogramos y sus rasgos.</summary><p>Cuadrado (4 lados iguales y 4 ángulos rectos), rectángulo (4 ángulos rectos), rombo (4 lados iguales) y romboide (lados y ángulos iguales dos a dos).</p></details>
+    <details><summary>¿Qué diferencia hay entre circunferencia y círculo?</summary><p>La circunferencia es la línea curva cerrada; el círculo es la circunferencia y su interior.</p></details>
+    <details><summary>¿Qué es el radio? ¿Y el diámetro?</summary><p>El radio une el centro con un punto de la circunferencia; el diámetro pasa por el centro y une dos puntos. El diámetro mide el doble del radio.</p></details>
+    <details><summary>¿Cómo puede ser una recta respecto a una circunferencia?</summary><p>Exterior (ningún punto en común), tangente (un punto) o secante (dos puntos).</p></details>
+    <details><summary>¿Qué es un eje de simetría?</summary><p>La recta por la que, al doblar la figura, las dos partes coinciden.</p></details>
+    <details><summary>¿Qué diferencia hay entre simetría y traslación?</summary><p>La simetría refleja la figura como en un espejo; la traslación la desplaza sin girarla ni cambiar su orientación.</p></details>
+  </section>
+
+  <section id="plan">
+    <h2>Plan de repaso en 3 días</h2>
+    <div class="grid g3">
+      <div class="card"><h3>Día 1</h3><p>Triángulos y cuadriláteros: clasificación, propiedades y ejes de simetría.</p></div>
+      <div class="card"><h3>Día 2</h3><p>Circunferencia y círculo: elementos y posiciones de rectas. Dibuja varios ejemplos.</p></div>
+      <div class="card"><h3>Día 3</h3><p>Simetría y traslación. Haz el examen y repasa solo los fallos.</p></div>
+    </div>
+  </section>
+
+<section id="examen">
+    <h2>Examen de figuras geométricas</h2>
+    <p class="aviso">Banco de 48 preguntas · cada examen saca 36 al azar y baraja las respuestas · 35 minutos · nota sobre 10. Se aprueba con 5.</p>
+
+    <div class="examen">
+      <div class="barra">
+        <strong>Examen · Edad Moderna</strong>
+        <span class="timer" id="timer" aria-label="Tiempo restante">30:00</span>
+        <div class="progreso"><i id="progreso"></i></div>
+      </div>
+
+      <div class="acciones" style="margin:0 0 14px">
+        <button class="btn btn-sec" type="button" id="nuevo">🔄 Generar nuevo examen</button>
+        <span class="mini" style="align-self:center">Banco de 48 preguntas · cada examen es distinto</span>
+      </div>
+
+      <form id="form-examen">
+        <div id="lista-preguntas"></div>
+        <div class="acciones">
+          <button class="btn btn-pri" type="submit" id="entregar">Entregar examen</button>
+          <button class="btn btn-sec" type="button" id="reiniciar">Borrar respuestas</button>
+        </div>
+      </form>
+
+      <div class="resultado" id="resultado" aria-live="polite">
+        <h3 id="titulo-resultado">Resultado</h3>
+        <div class="cifras">
+          <div class="cifra"><b id="nota">0</b><small>nota sobre 10</small></div>
+          <div class="cifra"><b id="aciertos">0/30</b><small>aciertos</small></div>
+          <div class="cifra"><b id="tiempo">0:00</b><small>tiempo usado</small></div>
+        </div>
+        <p id="mensaje"></p>
+        <div class="bloques" id="bloques"></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Resumen y examen basados en las páginas 60-67 de tu libro · <a href="../">Matemáticas 5º</a> · Material no oficial.</p>
+  </footer>
+</main>
+
+<script>
+(function () {
+  "use strict";
+
+var BANCO = [
+  { b: "Triángulos", q: "Un triángulo con los 3 lados iguales es…", o: ["Equilátero", "Isósceles", "Escaleno", "Rectángulo"], c: 0, e: "Equilátero significa lados iguales." },
+  { b: "Triángulos", q: "Un triángulo con 2 lados iguales y 1 distinto es…", o: ["Equilátero", "Isósceles", "Escaleno", "Obtusángulo"], c: 1, e: "Isósceles tiene dos lados iguales." },
+  { b: "Triángulos", q: "Un triángulo con los 3 lados distintos es…", o: ["Equilátero", "Isósceles", "Escaleno", "Acutángulo"], c: 2, e: "Escaleno = todos los lados distintos." },
+  { b: "Triángulos", q: "Un triángulo con un ángulo recto es…", o: ["Acutángulo", "Rectángulo", "Obtusángulo", "Equilátero"], c: 1, e: "Tiene un ángulo de 90°." },
+  { b: "Triángulos", q: "Un triángulo con los 3 ángulos agudos es…", o: ["Acutángulo", "Rectángulo", "Obtusángulo", "Escaleno"], c: 0, e: "Todos sus ángulos miden menos de 90°." },
+  { b: "Triángulos", q: "Un triángulo con un ángulo obtuso es…", o: ["Acutángulo", "Rectángulo", "Obtusángulo", "Equilátero"], c: 2, e: "Tiene un ángulo mayor de 90°." },
+  { b: "Triángulos", q: "¿Cuánto suman los ángulos de un triángulo?", o: ["90°", "180°", "360°", "270°"], c: 1, e: "Siempre suman 180°." },
+  { b: "Triángulos", q: "Un triángulo de lados 5 cm, 5 cm y 5 cm es…", o: ["Equilátero", "Isósceles", "Escaleno", "Rectángulo"], c: 0, e: "Los tres lados son iguales." },
+  { b: "Triángulos", q: "Un triángulo de lados 4 cm, 4 cm y 6 cm es…", o: ["Equilátero", "Escaleno", "Isósceles", "Rectángulo"], c: 2, e: "Dos lados iguales y uno distinto." },
+  { b: "Triángulos", q: "Un triángulo de lados 3 cm, 4 cm y 5 cm es…", o: ["Equilátero", "Escaleno", "Isósceles", "Obtusángulo"], c: 1, e: "Los tres lados son distintos." },
+  { b: "Triángulos", q: "¿Puede un triángulo tener dos ángulos rectos?", o: ["Sí, siempre", "Solo si es isósceles", "Solo si es equilátero", "No, porque ya sumarían 180° y faltaría el tercero"], c: 3, e: "Los tres ángulos deben sumar 180°." },
+  { b: "Triángulos", q: "La altura de un triángulo es…", o: ["La perpendicular desde la base al vértice opuesto", "El lado más largo", "La suma de los lados", "El ángulo mayor"], c: 0, e: "Mide la distancia perpendicular a la base." },
+
+  { b: "Cuadriláteros", q: "Un polígono de 4 lados es un…", o: ["Triángulo", "Cuadrilátero", "Pentágono", "Hexágono"], c: 1, e: "Tiene 4 lados, 4 vértices y 4 ángulos." },
+  { b: "Cuadriláteros", q: "Un cuadrilátero sin lados paralelos es un…", o: ["Trapezoide", "Trapecio", "Paralelogramo", "Rombo"], c: 0, e: "No tiene ningún par de lados paralelos." },
+  { b: "Cuadriláteros", q: "Un cuadrilátero con solo 2 lados paralelos es un…", o: ["Trapezoide", "Paralelogramo", "Trapecio", "Cuadrado"], c: 2, e: "El trapecio tiene un par de lados paralelos." },
+  { b: "Cuadriláteros", q: "Un cuadrilátero con los lados paralelos dos a dos es un…", o: ["Trapecio", "Paralelogramo", "Trapezoide", "Triángulo"], c: 1, e: "Cuadrado, rectángulo, rombo y romboide son paralelogramos." },
+  { b: "Cuadriláteros", q: "¿Qué paralelogramo tiene 4 lados iguales y 4 ángulos rectos?", o: ["Cuadrado", "Rectángulo", "Rombo", "Romboide"], c: 0, e: "Es el cuadrado." },
+  { b: "Cuadriláteros", q: "¿Qué paralelogramo tiene 4 ángulos rectos pero lados iguales dos a dos?", o: ["Cuadrado", "Rombo", "Rectángulo", "Romboide"], c: 2, e: "Es el rectángulo." },
+  { b: "Cuadriláteros", q: "¿Qué paralelogramo tiene 4 lados iguales y ángulos no rectos?", o: ["Cuadrado", "Rombo", "Rectángulo", "Romboide"], c: 1, e: "Es el rombo." },
+  { b: "Cuadriláteros", q: "¿Qué paralelogramo tiene lados y ángulos iguales dos a dos?", o: ["Cuadrado", "Rombo", "Rectángulo", "Romboide"], c: 3, e: "Es el romboide." },
+  { b: "Cuadriláteros", q: "¿Cuánto suman los ángulos de un cuadrilátero?", o: ["180°", "360°", "90°", "270°"], c: 1, e: "Siempre suman 360°." },
+  { b: "Cuadriláteros", q: "Un cuadrado es un paralelogramo.", o: ["Verdadero", "Falso", "Solo si es grande", "Solo si es pequeño"], c: 0, e: "Tiene los lados paralelos dos a dos." },
+  { b: "Cuadriláteros", q: "El rombo tiene…", o: ["2 lados iguales", "3 lados iguales", "4 lados iguales", "Ningún lado igual"], c: 2, e: "Sus cuatro lados miden lo mismo." },
+  { b: "Cuadriláteros", q: "El trapecio tiene…", o: ["0 lados paralelos", "2 lados paralelos", "3 lados paralelos", "4 lados paralelos"], c: 1, e: "Solo un par de lados paralelos." },
+
+  { b: "Circunferencia", q: "La línea curva cerrada cuyos puntos están a la misma distancia del centro es…", o: ["La circunferencia", "El círculo", "El radio", "El diámetro"], c: 0, e: "La circunferencia es la línea; el círculo incluye el interior." },
+  { b: "Circunferencia", q: "El círculo es…", o: ["Solo la línea curva", "La circunferencia y su interior", "El centro", "Un diámetro"], c: 1, e: "Incluye la superficie interior." },
+  { b: "Circunferencia", q: "El centro de una circunferencia es…", o: ["Un punto cualquiera", "El punto más alto", "El punto que está a la misma distancia de todos los puntos", "El extremo del radio"], c: 2, e: "Equidista de toda la circunferencia." },
+  { b: "Circunferencia", q: "El radio es…", o: ["El segmento del centro a un punto de la circunferencia", "El segmento que une dos puntos", "La línea completa", "El doble del diámetro"], c: 0, e: "Une el centro con un punto." },
+  { b: "Circunferencia", q: "El diámetro mide…", o: ["Lo mismo que el radio", "El doble del radio", "La mitad del radio", "El triple del radio"], c: 1, e: "Diámetro = 2 × radio." },
+  { b: "Circunferencia", q: "Una cuerda es…", o: ["La línea completa", "El centro", "La mitad de la circunferencia", "Un segmento que une dos puntos"], c: 3, e: "Si pasa por el centro, es un diámetro." },
+  { b: "Circunferencia", q: "Un arco es…", o: ["Una recta", "El centro", "Una parte de la circunferencia", "Un radio"], c: 2, e: "Es la parte entre dos puntos." },
+  { b: "Circunferencia", q: "Una recta que no tiene ningún punto en común con la circunferencia es…", o: ["Exterior", "Tangente", "Secante", "Radio"], c: 0, e: "Está fuera de la circunferencia." },
+  { b: "Circunferencia", q: "Una recta tangente tiene…", o: ["0 puntos en común", "1 punto en común", "2 puntos en común", "Infinitos puntos"], c: 1, e: "Toca la circunferencia en un solo punto." },
+  { b: "Circunferencia", q: "Una recta secante tiene…", o: ["0 puntos en común", "1 punto", "2 puntos en común", "Ningún punto"], c: 2, e: "Corta la circunferencia en dos puntos." },
+  { b: "Circunferencia", q: "Si el radio mide 3 cm, el diámetro mide…", o: ["6 cm", "3 cm", "9 cm", "1,5 cm"], c: 0, e: "El diámetro es el doble del radio." },
+  { b: "Circunferencia", q: "Si el diámetro mide 10 cm, el radio mide…", o: ["10 cm", "5 cm", "20 cm", "2,5 cm"], c: 1, e: "El radio es la mitad del diámetro." },
+
+  { b: "Simetría y traslación", q: "La recta por la que, al doblar una figura, las dos partes coinciden es…", o: ["Una diagonal", "El eje de simetría", "Una cuerda", "Un radio"], c: 1, e: "Es el eje de simetría." },
+  { b: "Simetría y traslación", q: "¿Cuántos ejes de simetría tiene un cuadrado?", o: ["4", "2", "1", "0"], c: 0, e: "Dos por los lados y dos por las diagonales." },
+  { b: "Simetría y traslación", q: "¿Cuántos ejes de simetría tiene un rectángulo?", o: ["4", "1", "2", "0"], c: 2, e: "Uno vertical y otro horizontal." },
+  { b: "Simetría y traslación", q: "¿Cuántos ejes de simetría tiene una circunferencia?", o: ["0", "2", "4", "Infinitos"], c: 3, e: "Cualquier recta que pase por el centro." },
+  { b: "Simetría y traslación", q: "¿Cuántos ejes de simetría tiene un triángulo equilátero?", o: ["1", "3", "2", "0"], c: 1, e: "Uno por cada vértice y su lado opuesto." },
+  { b: "Simetría y traslación", q: "¿Cuántos ejes de simetría tiene un triángulo isósceles?", o: ["1", "2", "3", "0"], c: 0, e: "Solo el que pasa por el vértice entre los lados iguales." },
+  { b: "Simetría y traslación", q: "¿Cuántos ejes de simetría tiene un triángulo escaleno?", o: ["1", "2", "0", "3"], c: 2, e: "No tiene ningún eje de simetría." },
+  { b: "Simetría y traslación", q: "Una traslación es…", o: ["Un giro", "Un desplazamiento sin girar ni cambiar la figura", "Un reflejo", "Un cambio de tamaño"], c: 1, e: "Solo cambia la posición." },
+  { b: "Simetría y traslación", q: "En una traslación, la figura conserva…", o: ["La forma, el tamaño y la orientación", "Solo el color", "Solo el tamaño", "Nada"], c: 0, e: "Solo cambia de lugar." },
+  { b: "Simetría y traslación", q: "En una simetría, la figura…", o: ["Mantiene la orientación", "Se hace más grande", "Cambia de orientación, como en un espejo", "Desaparece"], c: 2, e: "Se refleja respecto al eje." },
+  { b: "Simetría y traslación", q: "Una figura trasladada es…", o: ["Más pequeña", "Igual a la original", "Más grande", "Distinta"], c: 1, e: "Misma forma y tamaño, distinta posición." },
+  { b: "Simetría y traslación", q: "La letra A mayúscula suele tener…", o: ["0 ejes", "2 ejes", "1 eje vertical", "Infinitos ejes"], c: 2, e: "Un eje vertical que la divide en dos mitades iguales." }
+];
+
+
+var PREGUNTAS = [];
+var TOTAL = 0;
+  var DURACION = 35 * 60;
+  var inicio = null, timerId = null, entregado = false;
+  var cont = document.getElementById("lista-preguntas");
+  var form = document.getElementById("form-examen");
+  var resultado = document.getElementById("resultado");
+  var timerEl = document.getElementById("timer");
+  var progreso = document.getElementById("progreso");
+
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+
+  function barajar(a) {
+    var c = a.slice();
+    for (var i = c.length - 1; i > 0; i--) {
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = c[i]; c[i] = c[j]; c[j] = t;
+    }
+    return c;
+  }
+
+  function preparar(p) {
+    var ops = p.o.map(function (t, k) { return { t: t, ok: k === p.c }; });
+    barajar(ops);
+    return { b: p.b, q: p.q, o: ops.map(function (x) { return x.t; }), c: ops.findIndex(function (x) { return x.ok; }), e: p.e };
+  }
+
+  function nuevoExamen() {
+    var n = Math.min(36, BANCO.length);
+    PREGUNTAS = barajar(BANCO).slice(0, n).map(preparar);
+    TOTAL = PREGUNTAS.length;
+    entregado = false;
+    inicio = Date.now();
+    clearInterval(timerId);
+    resultado.classList.remove("visible");
+    document.getElementById("entregar").disabled = false;
+    form.reset();
+    document.getElementById("reiniciar").textContent = "Borrar respuestas";
+    pintar();
+    responder();
+    timerEl.textContent = fmt(DURACION);
+    timerEl.classList.remove("urgente");
+    timerId = setInterval(tic, 1000);
+  }
+
+  function pintar() {
+    var html = "";
+    PREGUNTAS.forEach(function (p, i) {
+      html += '<div class="pregunta" id="p' + i + '" data-bloque="' + esc(p.b) + '">';
+      html += '<div class="num">Pregunta ' + (i + 1) + " · " + esc(p.b) + "</div>";
+      html += "<h3>" + esc(p.q) + "</h3>";
+      html += '<div class="opciones">';
+      p.o.forEach(function (o, k) {
+        html += '<label><input type="radio" name="p' + i + '" value="' + k + '" data-i="' + i + '"><span>' + esc(o) + "</span></label>";
+      });
+      html += "</div>";
+      html += '<p class="explica">' + esc(p.e) + "</p>";
+      html += "</div>";
+    });
+    cont.innerHTML = html;
+  }
+
+  function responder() {
+    var n = 0;
+    PREGUNTAS.forEach(function (_, i) {
+      if (form.querySelector('input[name="p' + i + '"]:checked')) n++;
+    });
+    progreso.style.width = Math.round((n / TOTAL) * 100) + "%";
+  }
+
+  function fmt(s) {
+    var m = Math.floor(s / 60), r = s % 60;
+    return m + ":" + (r < 10 ? "0" : "") + r;
+  }
+
+  function tic() {
+    if (!inicio || entregado) return;
+    var restante = Math.max(0, DURACION - Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(restante);
+    timerEl.classList.toggle("urgente", restante <= 300);
+    if (restante <= 0) corregir(true);
+  }
+
+  function corregir(auto) {
+    if (entregado) return;
+    if (!auto) {
+      var sin = 0;
+      PREGUNTAS.forEach(function (_, i) { if (!form.querySelector('input[name="p' + i + '"]:checked')) sin++; });
+      if (sin > 0 && !confirm("Quedan " + sin + " preguntas sin responder. ¿Entregar igualmente?")) return;
+    }
+    entregado = true;
+    clearInterval(timerId);
+    var usado = Math.min(DURACION, Math.floor((Date.now() - inicio) / 1000));
+    timerEl.textContent = fmt(Math.max(0, DURACION - usado));
+
+    var aciertos = 0;
+    var porBloque = {};
+    PREGUNTAS.forEach(function (p, i) {
+      var marcada = form.querySelector('input[name="p' + i + '"]:checked');
+      var elegida = marcada ? Number(marcada.value) : -1;
+      var ok = elegida === p.c;
+      if (ok) aciertos++;
+      if (!porBloque[p.b]) porBloque[p.b] = { ok: 0, total: 0 };
+      porBloque[p.b].total++;
+      if (ok) porBloque[p.b].ok++;
+
+      var caja = document.getElementById("p" + i);
+      caja.classList.add("corregida");
+      var labels = caja.querySelectorAll(".opciones label");
+      labels.forEach(function (lab, k) {
+        if (k === p.c) lab.classList.add("correcta");
+        else if (k === elegida) lab.classList.add("incorrecta");
+      });
+      caja.querySelectorAll("input").forEach(function (inp) { inp.disabled = true; });
+    });
+
+    var nota = Math.round((aciertos / TOTAL) * 100) / 10;
+    document.getElementById("nota").textContent = nota.toFixed(1).replace(".", ",");
+    document.getElementById("aciertos").textContent = aciertos + "/" + TOTAL;
+    document.getElementById("tiempo").textContent = fmt(usado);
+    document.getElementById("titulo-resultado").textContent = nota >= 5 ? "¡Aprobado!" : "Hay que repasar";
+    document.getElementById("mensaje").textContent = nota >= 5
+      ? "Buen trabajo. Repasa solo las preguntas marcadas en rojo para asegurar el examen."
+      : "No pasa nada: lee las explicaciones de las preguntas falladas y vuelve a intentarlo.";
+
+    var html = "";
+    Object.keys(porBloque).forEach(function (b) {
+      var d = porBloque[b];
+      var clase = d.ok === d.total ? "bien" : d.ok > 0 ? "regular" : "mal";
+      html += '<div class="bloque ' + clase + '"><span>' + esc(b) + "</span><b>" + d.ok + "/" + d.total + "</b></div>";
+    });
+    document.getElementById("bloques").innerHTML = html;
+    resultado.classList.add("visible");
+    resultado.scrollIntoView({ behavior: "smooth", block: "start" });
+    document.getElementById("entregar").disabled = true;
+    document.getElementById("reiniciar").textContent = "🔄 Otro examen";
+  }
+
+  form.addEventListener("change", responder);
+  form.addEventListener("submit", function (ev) { ev.preventDefault(); corregir(false); });
+  document.getElementById("nuevo").addEventListener("click", nuevoExamen);
+  document.getElementById("reiniciar").addEventListener("click", function () {
+    if (entregado) { nuevoExamen(); return; }
+    form.reset(); responder();
+  });
+
+  nuevoExamen();
+})();
+
+
+</script>
+</body>
+</html>

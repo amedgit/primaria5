@@ -273,6 +273,12 @@
     html += '<div class="hero-ilustracion" aria-hidden="true"><span>🔢</span><span>➕</span><span>➗</span><span>📐</span><span>🎲</span><span>📏</span></div>';
     html += "</section>";
 
+    html += '<section class="banner-examen">';
+    html += '<div class="be-ico" aria-hidden="true">📐</div>';
+    html += '<div class="be-texto"><span class="etiqueta">Sección especial · Unidad 4</span>';
+    html += '<h2>Las figuras geométricas</h2>';
+    html += '<p class="mini">Triángulos, cuadriláteros, circunferencia, simetría y traslación, con examen de 36 preguntas.</p></div>';
+    html += '<a class="btn btn-primario" href="./figuras-geometricas/">Entrar</a></section>';
     html += '<section aria-labelledby="titulo-unidades">';
     html += '<div class="seccion-cab">';
     html += '<h2 id="titulo-unidades">Las 15 unidades</h2>';
@@ -370,6 +376,12 @@
 
     html += figuraHTML(u);
     html += galeriaHTML(u);
+    if (u.id === "m13" || u.id === "m14") {
+      html += '<div class="aviso-examen"><span class="ae-ico" aria-hidden="true">📐</span>';
+      html += '<div><b>¿Examen de figuras geométricas?</b><span>Hay una sección especial con resumen y examen de 36 preguntas.</span></div>';
+      html += '<a class="btn btn-secundario" href="./figuras-geometricas/">Preparar examen</a></div>';
+    }
+
 
     html += '<section class="bloque" aria-labelledby="h-claves">';
     html += '<h2 id="h-claves">Ideas clave</h2>';

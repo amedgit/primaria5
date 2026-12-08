@@ -1,8 +1,8 @@
 /* Service worker · Matemáticas 5º */
-const CACHE = "mates-v3";
+const CACHE = "mates-v4";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./datos.js", "./creditos.js", "./app.js",
-  "./creditos.html", "./manifest.webmanifest",
+  "./creditos.html", "./figuras-geometricas/", "./figuras-geometricas/index.html", "./manifest.webmanifest",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/apple-touch-icon.png",
   "./img/m1.svg",
   "./img/m2.svg",
