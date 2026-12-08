@@ -132,6 +132,23 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
   .examen{display:none}
   .card,details{break-inside:avoid}
 }
+
+
+/* figuras de la sección de geometría */
+.figura-geo { margin: 16px 0 26px; background: var(--sup); border: 1px solid var(--borde);
+  border-radius: 16px; padding: 14px 14px 10px; }
+.figura-geo svg { display: block; width: 100%; height: auto; }
+.figura-geo figcaption { margin-top: 6px; font-size: .8rem; color: var(--suave); text-align: center; }
+
+
+/* ampliar figuras */
+.figura-geo svg { cursor: zoom-in; }
+#zoom { border: 0; padding: 0; background: transparent; max-width: 96vw; }
+#zoom::backdrop { background: rgba(10, 14, 18, .92); }
+.zoom-caja { box-sizing: border-box; position: relative; background: #fff; border-radius: 14px; padding: 12px; width: min(1100px, 94vw); max-height: 92vh; overflow: auto; }
+.zoom-caja svg { width: 100%; height: auto; display: block; }
+#zoom-cerrar { position: absolute; top: -14px; right: -8px; width: 42px; height: 42px; border-radius: 50%;
+  border: 1px solid var(--borde); background: #fff; color: var(--texto); font-size: 1.1rem; cursor: pointer; z-index: 2; }
 </style>
 </head>
 <body>
@@ -165,6 +182,34 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
   <section id="triangulos">
     <h2>1. Clasificación de triángulos</h2>
     <p>Un triángulo es un polígono de <b>3 lados, 3 vértices y 3 ángulos</b>. La suma de sus ángulos es siempre <b>180°</b>.</p>
+
+<figure class="figura-geo">
+<svg viewBox="0 0 1200 780" role="img" aria-label="Clases de triángulos según sus lados y según sus ángulos">
+  <text x="600" y="55" text-anchor="middle" font-size="30" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">Según sus lados</text>
+  <polygon points="140,300 260,300 200,180" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+  <polygon points="500,300 700,300 600,180" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+  <polygon points="880,300 1080,300 1010,190" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+  <text x="200" y="350" text-anchor="middle" font-size="28" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Equilátero</text>
+  <text x="200" y="382" text-anchor="middle" font-size="23" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">3 lados iguales</text>
+  <text x="600" y="350" text-anchor="middle" font-size="28" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Isósceles</text>
+  <text x="600" y="382" text-anchor="middle" font-size="23" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">2 lados iguales</text>
+  <text x="1000" y="350" text-anchor="middle" font-size="28" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Escaleno</text>
+  <text x="1000" y="382" text-anchor="middle" font-size="23" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">3 lados distintos</text>
+
+  <text x="600" y="470" text-anchor="middle" font-size="30" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">Según sus ángulos</text>
+  <polygon points="140,660 260,660 140,540" fill="#f8e2d9" stroke="#c2703d" stroke-width="5"/>
+  <polyline points="140,644 156,644 156,660" fill="none" stroke="#c2703d" stroke-width="3"/>
+  <polygon points="520,660 680,660 610,540" fill="#f8e2d9" stroke="#c2703d" stroke-width="5"/>
+  <polygon points="900,660 1100,660 980,610" fill="#f8e2d9" stroke="#c2703d" stroke-width="5"/>
+  <text x="200" y="710" text-anchor="middle" font-size="28" font-weight="bold" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">Rectángulo</text>
+  <text x="200" y="742" text-anchor="middle" font-size="23" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">1 ángulo recto</text>
+  <text x="600" y="710" text-anchor="middle" font-size="28" font-weight="bold" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">Acutángulo</text>
+  <text x="600" y="742" text-anchor="middle" font-size="23" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">3 ángulos agudos</text>
+  <text x="1000" y="710" text-anchor="middle" font-size="28" font-weight="bold" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">Obtusángulo</text>
+  <text x="1000" y="742" text-anchor="middle" font-size="23" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">1 ángulo obtuso</text>
+</svg>
+<figcaption>Los triángulos se pueden clasificar por sus lados o por sus ángulos.</figcaption>
+</figure>
 
     <div class="grid g2">
       <article class="card">
@@ -200,6 +245,35 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
   <section id="cuadrilateros">
     <h2>2. Clasificación de cuadriláteros y paralelogramos</h2>
     <p>Un cuadrilátero tiene <b>4 lados, 4 vértices y 4 ángulos</b>. La suma de sus ángulos es <b>360°</b>.</p>
+
+<figure class="figura-geo">
+<svg viewBox="0 0 1200 820" role="img" aria-label="Clasificación de cuadriláteros y paralelogramos">
+  <rect x="100" y="110" width="190" height="190" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+  <rect x="400" y="130" width="240" height="150" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+  <polygon points="790,110 890,225 790,340 690,225" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+
+  <text x="195" y="350" text-anchor="middle" font-size="27" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Cuadrado</text>
+  <text x="195" y="381" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">4 lados iguales · 4 rectos</text>
+  <text x="520" y="350" text-anchor="middle" font-size="27" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Rectángulo</text>
+  <text x="520" y="381" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">4 ángulos rectos</text>
+  <text x="790" y="350" text-anchor="middle" font-size="27" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Rombo</text>
+  <text x="790" y="381" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">4 lados iguales</text>
+
+  <polygon points="110,510 320,510 380,640 170,640" fill="#f8e2d9" stroke="#c2703d" stroke-width="5"/>
+  <polygon points="470,640 690,640 640,510 520,510" fill="#f8e2d9" stroke="#c2703d" stroke-width="5"/>
+  <polygon points="790,640 990,640 1030,510 850,560" fill="#f8e2d9" stroke="#c2703d" stroke-width="5"/>
+
+  <text x="245" y="690" text-anchor="middle" font-size="27" font-weight="bold" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">Romboide</text>
+  <text x="245" y="721" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">lados y ángulos iguales 2 a 2</text>
+  <text x="580" y="690" text-anchor="middle" font-size="27" font-weight="bold" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">Trapecio</text>
+  <text x="580" y="721" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">2 lados paralelos</text>
+  <text x="910" y="690" text-anchor="middle" font-size="27" font-weight="bold" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">Trapezoide</text>
+  <text x="910" y="721" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">ningún lado paralelo</text>
+
+  <text x="600" y="785" text-anchor="middle" font-size="22" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">Cuadrado, rectángulo, rombo y romboide son paralelogramos: lados paralelos dos a dos.</text>
+</svg>
+<figcaption>Los cuatro primeros son paralelogramos; el trapecio tiene solo dos lados paralelos y el trapezoide, ninguno.</figcaption>
+</figure>
 
     <div class="grid g2">
       <article class="card">
@@ -241,6 +315,38 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
 
   <section id="circunferencia">
     <h2>3. Circunferencia y círculo</h2>
+
+<figure class="figura-geo">
+<svg viewBox="0 0 1200 840" role="img" aria-label="Elementos de la circunferencia y posiciones de una recta">
+  <circle cx="330" cy="400" r="210" fill="#eaf2fb" stroke="#2f6fb5" stroke-width="5"/>
+  <circle cx="330" cy="400" r="7" fill="#1e2a32"/>
+  <line x1="120" y1="400" x2="540" y2="400" stroke="#c2703d" stroke-width="5"/>
+  <line x1="330" y1="400" x2="478" y2="252" stroke="#147d6f" stroke-width="5"/>
+  <line x1="180" y1="260" x2="470" y2="560" stroke="#7c4dff" stroke-width="5"/>
+  <path d="M 235 208 A 210 210 0 0 0 145 305" fill="none" stroke="#d99a1e" stroke-width="9"/>
+
+  <text x="330" y="435" font-size="22" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">centro</text>
+  <text x="415" y="315" font-size="22" fill="#147d6f" font-family="DejaVu Sans, Verdana, sans-serif">radio</text>
+  <text x="240" y="378" font-size="22" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">diámetro</text>
+  <text x="330" y="520" font-size="22" fill="#7c4dff" font-family="DejaVu Sans, Verdana, sans-serif">cuerda</text>
+  <text x="120" y="190" font-size="22" fill="#b07d2a" font-family="DejaVu Sans, Verdana, sans-serif">arco</text>
+
+  <circle cx="900" cy="170" r="70" fill="#fffdf8" stroke="#2f6fb5" stroke-width="4"/>
+  <line x1="770" y1="80" x2="1030" y2="80" stroke="#c0392b" stroke-width="4"/>
+  <text x="900" y="285" text-anchor="middle" font-size="24" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">Exterior</text>
+  <text x="900" y="315" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">0 puntos en común</text>
+
+  <circle cx="900" cy="450" r="70" fill="#fffdf8" stroke="#2f6fb5" stroke-width="4"/>
+  <line x1="770" y1="380" x2="1030" y2="380" stroke="#1f8a4c" stroke-width="4"/>
+  <text x="900" y="565" text-anchor="middle" font-size="24" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">Tangente</text>
+  <text x="900" y="595" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">1 punto en común</text>
+
+  <circle cx="900" cy="720" r="70" fill="#fffdf8" stroke="#2f6fb5" stroke-width="4"/>
+  <line x1="770" y1="720" x2="1030" y2="720" stroke="#d99a1e" stroke-width="4"/>
+  <text x="900" y="825" text-anchor="middle" font-size="24" font-weight="bold" fill="#1e2a32" font-family="DejaVu Sans, Verdana, sans-serif">Secante · 2 puntos</text>
+</svg>
+<figcaption>Elementos de la circunferencia (izquierda) y posiciones de una recta respecto a ella (derecha).</figcaption>
+</figure>
     <div class="grid g2">
       <article class="card">
         <h3>Circunferencia y círculo</h3>
@@ -280,6 +386,46 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
 
   <section id="simetria">
     <h2>4. Simetrías y traslaciones</h2>
+
+<figure class="figura-geo">
+<svg viewBox="0 0 1200 860" role="img" aria-label="Ejes de simetría y ejemplo de traslación">
+  <rect x="120" y="90" width="200" height="200" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+  <line x1="220" y1="70" x2="220" y2="310" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <line x1="100" y1="190" x2="340" y2="190" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <line x1="120" y1="90" x2="320" y2="290" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <line x1="320" y1="90" x2="120" y2="290" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="220" y="350" text-anchor="middle" font-size="24" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Cuadrado · 4 ejes</text>
+
+  <rect x="500" y="120" width="240" height="140" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+  <line x1="620" y1="100" x2="620" y2="280" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <line x1="480" y1="190" x2="760" y2="190" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="620" y="350" text-anchor="middle" font-size="24" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Rectángulo · 2 ejes</text>
+
+  <circle cx="980" cy="190" r="95" fill="#dce9f7" stroke="#2f6fb5" stroke-width="5"/>
+  <line x1="980" y1="80" x2="980" y2="300" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <line x1="870" y1="190" x2="1090" y2="190" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <line x1="910" y1="120" x2="1050" y2="260" stroke="#c0392b" stroke-width="3" stroke-dasharray="9 7"/>
+  <text x="980" y="350" text-anchor="middle" font-size="24" font-weight="bold" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">Círculo · infinitos ejes</text>
+
+  <line x1="600" y1="430" x2="600" y2="610" stroke="#c0392b" stroke-width="3" stroke-dasharray="10 8"/>
+  <polygon points="470,540 560,480 560,600" fill="#f8e2d9" stroke="#c2703d" stroke-width="4"/>
+  <polygon points="730,540 640,480 640,600" fill="#dce9f7" stroke="#2f6fb5" stroke-width="4"/>
+  <text x="600" y="635" text-anchor="middle" font-size="21" fill="#5b6b75" font-family="DejaVu Sans, Verdana, sans-serif">eje de simetría</text>
+  <text x="515" y="665" text-anchor="middle" font-size="21" fill="#c2703d" font-family="DejaVu Sans, Verdana, sans-serif">figura</text>
+  <text x="685" y="665" text-anchor="middle" font-size="21" fill="#2f6fb5" font-family="DejaVu Sans, Verdana, sans-serif">simétrica</text>
+
+  <g stroke="#e6dccd" stroke-width="1.5">
+    <line x1="120" y1="700" x2="120" y2="828"/><line x1="192" y1="700" x2="192" y2="828"/><line x1="264" y1="700" x2="264" y2="828"/><line x1="336" y1="700" x2="336" y2="828"/><line x1="408" y1="700" x2="408" y2="828"/><line x1="480" y1="700" x2="480" y2="828"/><line x1="552" y1="700" x2="552" y2="828"/><line x1="624" y1="700" x2="624" y2="828"/><line x1="696" y1="700" x2="696" y2="828"/><line x1="768" y1="700" x2="768" y2="828"/><line x1="840" y1="700" x2="840" y2="828"/><line x1="912" y1="700" x2="912" y2="828"/><line x1="984" y1="700" x2="984" y2="828"/>
+    <line x1="120" y1="700" x2="984" y2="700"/><line x1="120" y1="742" x2="984" y2="742"/><line x1="120" y1="784" x2="984" y2="784"/><line x1="120" y1="826" x2="984" y2="826"/>
+  </g>
+  <polygon points="170,800 230,760 230,815" fill="#c2703d" opacity=".9"/>
+  <polygon points="470,800 530,760 530,815" fill="#2f6fb5" opacity=".9"/>
+  <line x1="255" y1="785" x2="445" y2="785" stroke="#147d6f" stroke-width="5" marker-end="url(#flecha)"/>
+  <defs><marker id="flecha" markerWidth="12" markerHeight="12" refX="8" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#147d6f"/></marker></defs>
+  <text x="540" y="790" font-size="22" fill="#147d6f" font-family="DejaVu Sans, Verdana, sans-serif">traslación: misma forma y orientación</text>
+</svg>
+<figcaption>Arriba, ejes de simetría. Abajo, una simetría respecto a un eje y una traslación en una cuadrícula.</figcaption>
+</figure>
     <div class="grid g2">
       <article class="card">
         <h3>Simetría</h3>
@@ -384,6 +530,13 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
   <footer>
     <p>Resumen y examen basados en las páginas 60-67 de tu libro · <a href="../">Matemáticas 5º</a> · Material no oficial.</p>
   </footer>
+
+<dialog id="zoom" aria-label="Figura ampliada">
+  <div class="zoom-caja">
+    <button id="zoom-cerrar" type="button" aria-label="Cerrar">✕</button>
+    <div id="zoom-cont"></div>
+  </div>
+</dialog>
 </main>
 
 <script>
@@ -598,6 +751,21 @@ var TOTAL = 0;
 })();
 
 
+</script>
+
+<script>
+(function () {
+  var visor = document.getElementById("zoom");
+  var cont = document.getElementById("zoom-cont");
+  document.querySelectorAll(".figura-geo svg").forEach(function (svg) {
+    svg.addEventListener("click", function () {
+      cont.replaceChildren(svg.cloneNode(true));
+      visor.showModal();
+    });
+  });
+  document.getElementById("zoom-cerrar").addEventListener("click", function () { visor.close(); });
+  visor.addEventListener("click", function (ev) { if (ev.target === visor) visor.close(); });
+})();
 </script>
 </body>
 </html>
