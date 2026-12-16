@@ -1,5 +1,5 @@
 /* Service worker · Ciencias Sociales 5º */
-const CACHE = "sociales-v10";
+const CACHE = "sociales-v11";
 const SHELL = [
   "./", "./index.html", "./styles.css", "./datos.js", "./creditos.js", "./app.js",
   "./creditos.html", "./edad-moderna/", "./edad-moderna/index.html", "./edad-moderna/explicar/", "./edad-moderna/explicar/index.html", "./tema-6/", "./tema-6/index.html", "./manifest.webmanifest",

@@ -193,6 +193,18 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
 .estudio-card ul { margin: 0; padding-left: 1.2em; color: var(--suave); font-size: .88rem; }
 .estudio-card li { margin-bottom: 3px; }
 #zona-examen { display: none; }
+
+.estudio-card { display: flex; gap: 18px; align-items: flex-start; }
+.estudio-foto { width: 150px; height: 188px; object-fit: cover; flex: 0 0 auto; border-radius: 12px;
+  border: 1px solid var(--borde); box-shadow: 0 4px 12px rgba(0,0,0,.14); background: #efe6d6; }
+.estudio-texto { flex: 1 1 auto; min-width: 0; }
+.foto-rey { width: 74px; height: 92px; object-fit: cover; border-radius: 10px; border: 1px solid var(--borde);
+  flex: 0 0 auto; box-shadow: 0 3px 10px rgba(0,0,0,.12); }
+@media (max-width: 560px) {
+  .estudio-card { flex-direction: column; }
+  .estudio-foto { width: 128px; height: 160px; }
+  .foto-rey { width: 60px; height: 75px; }
+}
 </style>
 </head>
 <body>
@@ -224,6 +236,7 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
     <h2>Respuestas modelo para estudiar</h2>
     <p class="aviso">Lee primero estas respuestas. Cuando las tengas claras, pulsa «Hacer examen» y explica la época con tus palabras.</p>
     <div id="lista-estudio"></div>
+    <p class="mini" style="margin-top:8px">Retratos históricos de Wikimedia Commons (dominio público).</p>
     <div class="acciones" style="margin-top:16px">
       <button class="btn btn-pri" type="button" id="btn-ir-examen">📝 Ir al examen</button>
     </div>
@@ -243,6 +256,7 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
     <h2>2. Escribe tu explicación</h2>
     <div class="examen">
       <div class="examen-cab">
+        <img id="foto-rey" class="foto-rey" alt="" hidden>
         <div>
           <h3 id="titulo-rey">Elige un rey arriba</h3>
           <p class="mini" id="periodo-rey"></p>
@@ -419,6 +433,10 @@ const REYES = [
     var r = REYES[i];
     $("titulo-rey").textContent = r.nombre + " (" + r.periodo + ")";
     $("periodo-rey").textContent = "Escribe tu explicación de esta época.";
+    var foto = $("foto-rey");
+    foto.src = "img/rey-" + r.id + ".jpg";
+    foto.alt = "Retrato de " + r.nombre;
+    foto.hidden = false;
     var ta = $("respuesta");
     ta.disabled = false;
     ta.value = store.get("explica-texto-" + r.id, "");
@@ -527,9 +545,18 @@ const REYES = [
         li.textContent = c;
         ul.appendChild(li);
       });
-      art.appendChild(h);
-      art.appendChild(p);
-      art.appendChild(ul);
+      var img = document.createElement("img");
+      img.className = "estudio-foto";
+      img.src = "img/rey-" + r.id + ".jpg";
+      img.alt = "Retrato de " + r.nombre;
+      img.loading = "lazy";
+      var txt = document.createElement("div");
+      txt.className = "estudio-texto";
+      txt.appendChild(h);
+      txt.appendChild(p);
+      txt.appendChild(ul);
+      art.appendChild(img);
+      art.appendChild(txt);
       cont.appendChild(art);
     });
   }
