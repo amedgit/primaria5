@@ -178,6 +178,21 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
   .reloj { margin-left: 0; }
   .acciones .btn { flex: 1 1 100%; }
 }
+
+
+/* modos estudio / examen */
+.modos { display: flex; gap: 8px; flex-wrap: wrap; margin: 0 0 24px; }
+.modo { font: inherit; font-weight: 700; cursor: pointer; border: 1px solid var(--borde); background: var(--sup);
+  color: var(--texto); padding: 10px 18px; border-radius: 999px; }
+.modo:hover { border-color: var(--pri); }
+.modo.activo { background: var(--pri); color: #fff; border-color: var(--pri); }
+.estudio-card { background: var(--sup); border: 1px solid var(--borde); border-left: 5px solid var(--pri);
+  border-radius: 14px; padding: 16px 20px; margin-bottom: 12px; }
+.estudio-card h3 { margin: 0 0 6px; font-size: 1.05rem; }
+.estudio-card p { margin: 0 0 10px; color: var(--texto); font-size: .95rem; line-height: 1.65; }
+.estudio-card ul { margin: 0; padding-left: 1.2em; color: var(--suave); font-size: .88rem; }
+.estudio-card li { margin-bottom: 3px; }
+#zona-examen { display: none; }
 </style>
 </head>
 <body>
@@ -199,6 +214,22 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
     </div>
   </header>
 
+
+  <div class="modos" role="tablist" aria-label="Modo de estudio">
+    <button class="modo activo" type="button" id="modo-estudio" role="tab" aria-selected="true">📖 Estudiar respuestas</button>
+    <button class="modo" type="button" id="modo-examen" role="tab" aria-selected="false">📝 Hacer examen</button>
+  </div>
+
+  <section id="estudio">
+    <h2>Respuestas modelo para estudiar</h2>
+    <p class="aviso">Lee primero estas respuestas. Cuando las tengas claras, pulsa «Hacer examen» y explica la época con tus palabras.</p>
+    <div id="lista-estudio"></div>
+    <div class="acciones" style="margin-top:16px">
+      <button class="btn btn-pri" type="button" id="btn-ir-examen">📝 Ir al examen</button>
+    </div>
+  </section>
+
+  <div id="zona-examen">
   <section id="elegir">
     <h2>1. Elige un rey o una época</h2>
     <div class="reyes-grid" id="reyes"></div>
@@ -237,6 +268,7 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
       <div class="acciones">
         <button class="btn btn-sec" type="button" id="btn-timer">⏱ Empezar (10 min)</button>
         <button class="btn btn-pri" type="button" id="btn-corregir">Corregir con la respuesta modelo</button>
+        <button class="btn btn-sec" type="button" id="btn-ver">📖 Ver respuesta</button>
         <button class="btn btn-sec" type="button" id="btn-borrar">Borrar</button>
       </div>
     </div>
@@ -257,6 +289,8 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
     </div>
     <p class="mini" id="consejo"></p>
   </section>
+
+  </div>
 
   <footer>
     <p>Examen de explicación de la Edad Moderna · <a href="../">Guía y examen tipo test</a> · <a href="../../">Ciencias Sociales 5º</a> · Material no oficial.</p>
@@ -470,9 +504,58 @@ const REYES = [
   });
   $("respuesta").addEventListener("input", function () { contar(); guardarTexto(); });
 
+  pintarEstudio();
   $("respuesta").disabled = true;
   pintarSelector();
   pintarReloj();
+  setModo("estudio");
+
+  function pintarEstudio() {
+    var cont = document.getElementById("lista-estudio");
+    cont.innerHTML = "";
+    REYES.forEach(function (r) {
+      var art = document.createElement("article");
+      art.className = "estudio-card";
+      art.id = "est-" + r.id;
+      var h = document.createElement("h3");
+      h.textContent = r.nombre + " (" + r.periodo + ")";
+      var p = document.createElement("p");
+      p.textContent = r.modelo;
+      var ul = document.createElement("ul");
+      r.claves.forEach(function (c) {
+        var li = document.createElement("li");
+        li.textContent = c;
+        ul.appendChild(li);
+      });
+      art.appendChild(h);
+      art.appendChild(p);
+      art.appendChild(ul);
+      cont.appendChild(art);
+    });
+  }
+
+  function setModo(m) {
+    document.getElementById("zona-examen").style.display = m === "examen" ? "block" : "none";
+    document.getElementById("estudio").style.display = m === "estudio" ? "" : "none";
+    document.getElementById("modo-estudio").classList.toggle("activo", m === "estudio");
+    document.getElementById("modo-examen").classList.toggle("activo", m === "examen");
+    document.getElementById("modo-estudio").setAttribute("aria-selected", m === "estudio");
+    document.getElementById("modo-examen").setAttribute("aria-selected", m === "examen");
+    if (m !== "examen") pararTimer(false);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  document.getElementById("modo-estudio").addEventListener("click", function () { setModo("estudio"); });
+  document.getElementById("modo-examen").addEventListener("click", function () { setModo("examen"); });
+  document.getElementById("btn-ir-examen").addEventListener("click", function () { setModo("examen"); });
+  document.getElementById("btn-ver").addEventListener("click", function () {
+    setModo("estudio");
+    if (actual >= 0) {
+      var card = document.getElementById("est-" + REYES[actual].id);
+      if (card) setTimeout(function () { card.scrollIntoView({ behavior: "smooth", block: "start" }); }, 350);
+    }
+  });
+
 })();
 
 </script>
