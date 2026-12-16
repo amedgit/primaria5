@@ -279,7 +279,8 @@
     html += '<h2>La Edad Moderna · prepara el examen</h2>';
     html += '<p class="mini">Guía, cronología, personajes, preguntas típicas y examen de 30 preguntas con nota.</p></div>';
     html += '<div class="be-acciones"><a class="btn btn-primario" href="./edad-moderna/">Guía general</a>';
-    html += '<a class="btn btn-secundario" href="./tema-6/">Tema 6 del libro</a></div></section>';
+    html += '<a class="btn btn-secundario" href="./tema-6/">Tema 6 del libro</a>';
+    html += '<a class="btn btn-secundario" href="./edad-moderna/explicar/">Explicar un rey</a></div></section>';
 
     html += '<section aria-labelledby="titulo-unidades">';
     html += '<div class="seccion-cab">';

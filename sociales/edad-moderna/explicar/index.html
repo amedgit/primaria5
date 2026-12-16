@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Explica la época de un rey · Edad Moderna · Sociales 5º</title>
+<meta name="description" content="Examen de explicación de la Edad Moderna: elige un rey, escribe su época y corrígela con la respuesta modelo.">
+<meta name="theme-color" content="#8a6a3b">
+<link rel="icon" type="image/png" sizes="32x32" href="../../icons/favicon-32.png">
+<style>
+:root{
+  --fondo:#fbf7f0;--sup:#fff;--texto:#1e2a32;--suave:#5b6b75;--borde:#e6dccd;
+  --pri:#8a6a3b;--pri-osc:#6d5229;--pri-suave:#f3ead9;--teal:#147d6f;
+  --ok:#1f8a4c;--ok-fondo:#e4f6ea;--ko:#c0392b;--ko-fondo:#fdeaea;
+  --sombra:0 2px 4px rgba(30,42,50,.05),0 12px 28px rgba(30,42,50,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:
+    radial-gradient(1000px 420px at 90% -10%, rgba(138,106,59,.10), transparent 60%),
+    var(--fondo);
+  color:var(--texto);font:16px/1.65 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+}
+a{color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:26px 18px 70px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.volver{font-weight:650;text-decoration:none;color:var(--suave)}
+.volver:hover{color:var(--pri)}
+.hero{
+  background:linear-gradient(135deg,#fff,var(--pri-suave));
+  border:1px solid var(--borde);border-radius:24px;padding:clamp(22px,4vw,38px);
+  box-shadow:var(--sombra);margin-bottom:22px;
+}
+.etiqueta{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;
+  color:var(--pri);background:#fff;border:1px solid var(--borde);padding:5px 11px;border-radius:999px;margin-bottom:10px}
+h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.15;margin:0 0 .25em}
+.hero p{color:var(--suave);max-width:65ch;margin:0}
+.fechas{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.fechas span{background:#fff;border:1px solid var(--borde);padding:7px 12px;border-radius:999px;font-size:.82rem;font-weight:650}
+nav.indice{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 28px}
+nav.indice a{text-decoration:none;background:var(--sup);border:1px solid var(--borde);color:var(--texto);
+  padding:8px 13px;border-radius:999px;font-size:.83rem;font-weight:650}
+nav.indice a:hover{border-color:var(--pri);color:var(--pri)}
+section{margin-bottom:42px}
+h2{font-size:clamp(1.25rem,2.5vw,1.55rem);margin:0 0 14px;scroll-margin-top:20px}
+h3{font-size:1rem;margin:0 0 6px}
+p{margin:0 0 .8em}
+.grid{display:grid;gap:12px}
+.g2{grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.g3{grid-template-columns:repeat(auto-fit,minmax(190px,1fr))}
+.card{background:var(--sup);border:1px solid var(--borde);border-radius:16px;padding:16px 18px}
+.card p{margin:0;color:var(--suave);font-size:.9rem}
+.card ul{margin:6px 0 0;padding-left:1.1em;color:var(--suave);font-size:.9rem}
+.card li{margin-bottom:4px}
+.card .mini{font-size:.78rem}
+
+/* cronología */
+.timeline{position:relative;margin-left:8px;padding-left:26px;border-left:3px solid var(--pri-suave)}
+.tl-item{position:relative;padding:0 0 18px 0}
+.tl-item::before{content:"";position:absolute;left:-35px;top:4px;width:14px;height:14px;border-radius:50%;
+  background:var(--pri);border:3px solid var(--fondo)}
+.tl-item b{display:inline-block;color:var(--pri);font-size:.92rem;margin-right:6px}
+.tl-item span{color:var(--suave);font-size:.9rem}
+
+.personajes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.persona{background:var(--sup);border:1px solid var(--borde);border-radius:14px;padding:12px 14px}
+.persona b{display:block;font-size:.92rem}
+.persona small{color:var(--suave);font-size:.78rem}
+
+details{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:12px 16px;margin-bottom:8px}
+details summary{cursor:pointer;font-weight:650;font-size:.94rem}
+details[open] summary{margin-bottom:8px}
+details p{color:var(--suave);font-size:.9rem;margin:0}
+.aviso{background:#fff8e6;border:1px solid #f0dca8;border-radius:14px;padding:12px 16px;font-size:.88rem;margin-bottom:14px}
+
+/* examen */
+.examen{background:var(--sup);border:1px solid var(--borde);border-radius:20px;padding:clamp(16px,3vw,26px);box-shadow:var(--sombra)}
+.barra{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5;
+  background:color-mix(in srgb,var(--sup) 92%,transparent);backdrop-filter:blur(8px);
+  padding:10px 0;border-bottom:1px solid var(--borde);margin-bottom:18px}
+.barra strong{font-size:.95rem}
+.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;background:var(--pri-suave);
+  border:1px solid var(--borde);padding:6px 13px;border-radius:999px}
+.timer.urgente{background:var(--ko);color:#fff;border-color:var(--ko)}
+.progreso{flex:1 1 100%;height:8px;background:#f3ece1;border-radius:999px;overflow:hidden}
+.progreso i{display:block;height:100%;width:0;background:var(--pri);transition:width .3s}
+.pregunta{border-bottom:1px solid var(--borde);padding:16px 0}
+.pregunta:last-of-type{border-bottom:0}
+.pregunta .num{font-size:.75rem;font-weight:800;letter-spacing:.06em;color:var(--pri);text-transform:uppercase}
+.pregunta h3{font-size:1rem;margin:4px 0 10px}
+.opciones{display:grid;gap:7px}
+.opciones label{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--borde);border-radius:10px;
+  padding:9px 12px;cursor:pointer;font-size:.9rem;background:var(--fondo)}
+.opciones label:hover{border-color:var(--pri)}
+.opciones input{margin-top:4px;accent-color:var(--pri)}
+.opciones label.correcta{border-color:var(--ok);background:var(--ok-fondo)}
+.opciones label.incorrecta{border-color:var(--ko);background:var(--ko-fondo)}
+.explica{display:none;margin:10px 0 0;font-size:.85rem;color:var(--suave);background:var(--fondo);border-radius:10px;padding:9px 12px}
+.pregunta.corregida .explica{display:block}
+.acciones{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px}
+.btn{border:0;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer;min-height:44px}
+.btn-pri{background:var(--pri);color:#fff}
+.btn-pri:hover{background:var(--pri-osc)}
+.btn-sec{background:var(--sup);border:1px solid var(--borde);color:var(--texto)}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+
+.resultado{display:none;margin-top:20px;border:1px solid var(--borde);border-radius:16px;padding:18px;background:var(--fondo)}
+.resultado.visible{display:block}
+.cifras{display:flex;gap:10px;flex-wrap:wrap;margin:10px 0}
+.cifra{background:var(--sup);border:1px solid var(--borde);border-radius:12px;padding:8px 16px;min-width:100px}
+.cifra b{display:block;font-size:1.3rem}
+.cifra small{color:var(--suave);font-size:.72rem}
+.bloques{display:grid;gap:6px;margin-top:12px}
+.bloque{display:flex;gap:10px;align-items:center;font-size:.87rem;background:var(--sup);
+  border:1px solid var(--borde);border-left:4px solid var(--borde);border-radius:9px;padding:7px 11px}
+.bloque.bien{border-left-color:var(--ok)}
+.bloque.regular{border-left-color:#f2b01e}
+.bloque.mal{border-left-color:var(--ko)}
+.bloque span{flex:1}
+.bloque b{font-variant-numeric:tabular-nums}
+
+footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);font-size:.82rem}
+@media (max-width:560px){
+  main{padding:18px 12px 60px}
+  .barra .timer{order:-1;margin-left:0}
+  .barra strong{font-size:.88rem}
+}
+@media print{
+  nav.indice,.acciones,.barra,.top{display:none}
+  body{background:#fff}
+  .examen{display:none}
+  .card,details{break-inside:avoid}
+}
+
+
+/* examinador de explicar un rey */
+.reyes-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 8px; }
+.rey-btn { text-align: left; font: inherit; cursor: pointer; background: var(--sup); border: 1px solid var(--borde);
+  border-radius: 12px; padding: 11px 14px; display: flex; flex-direction: column; gap: 1px; color: var(--texto); }
+.rey-btn:hover { border-color: var(--pri); }
+.rey-btn.actual { background: var(--pri-suave); border-color: var(--pri); box-shadow: inset 0 0 0 1px var(--pri); }
+.rey-btn b { font-size: .92rem; }
+.rey-btn span { font-size: .78rem; color: var(--suave); }
+.rey-btn em { font-style: normal; font-size: .74rem; font-weight: 800; color: var(--pri); }
+
+.examen-cab { display: flex; align-items: flex-start; gap: 14px; margin-bottom: 14px; }
+.examen-cab h3 { margin: 0 0 2px; font-size: 1.15rem; }
+.reloj { margin-left: auto; font-weight: 800; font-variant-numeric: tabular-nums; background: var(--pri-suave);
+  border: 1px solid var(--borde); padding: 6px 14px; border-radius: 999px; white-space: nowrap; }
+.reloj.urgente { background: var(--ko); color: #fff; border-color: var(--ko); }
+.guion { background: var(--fondo); border: 1px solid var(--borde); border-radius: 12px; padding: 12px 16px; margin-bottom: 14px; font-size: .9rem; }
+.guion b { display: block; margin-bottom: 4px; }
+.guion ol { margin: 0; padding-left: 1.2em; color: var(--suave); }
+.guion li { margin-bottom: 2px; }
+#respuesta { width: 100%; min-height: 230px; resize: vertical; font: inherit; font-size: 1rem; line-height: 1.55;
+  padding: 14px 16px; border-radius: 12px; border: 1.5px solid var(--borde); background: var(--fondo); color: var(--texto); }
+#respuesta:focus { outline: none; border-color: var(--pri); box-shadow: 0 0 0 3px color-mix(in srgb, var(--pri) 18%, transparent); }
+#respuesta:disabled { opacity: .6; }
+.contador { font-size: .78rem; color: var(--suave); margin: 6px 0 14px; }
+
+#resultado { display: none; }
+#resultado.visible { display: block; animation: aparecer .25s ease; }
+@keyframes aparecer { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.modelo { background: #fff8e6; border: 1px solid #f0dca8; border-radius: 14px; padding: 16px 18px; margin-bottom: 18px; }
+.modelo h3 { margin: 0 0 6px; font-size: 1rem; color: var(--pri); }
+.modelo p { margin: 0; color: var(--texto); font-size: .95rem; line-height: 1.65; }
+.claves { list-style: none; padding: 0; margin: 8px 0 16px; display: grid; gap: 6px; }
+.claves li { background: var(--sup); border: 1px solid var(--borde); border-radius: 10px; padding: 8px 12px; font-size: .9rem; }
+.claves label { display: flex; gap: 9px; align-items: flex-start; cursor: pointer; }
+.claves input { margin-top: 4px; accent-color: var(--pri); width: 17px; height: 17px; }
+.nota-caja { display: flex; align-items: baseline; gap: 10px; background: var(--pri-suave); border: 1px solid var(--borde);
+  border-radius: 12px; padding: 12px 16px; }
+.nota-caja span { font-size: .88rem; color: var(--suave); }
+.nota-caja b { font-size: 1.35rem; color: var(--pri); }
+@media (max-width: 560px) {
+  .examen-cab { flex-wrap: wrap; }
+  .reloj { margin-left: 0; }
+  .acciones .btn { flex: 1 1 100%; }
+}
+</style>
+</head>
+<body>
+<main>
+  <div class="top">
+    <a class="volver" href="../">← Edad Moderna</a>
+    <a class="volver" href="../../" style="margin-left:auto">Ciencias Sociales</a>
+    <span class="etiqueta" style="margin:0">Examen de explicación</span>
+  </div>
+
+  <header class="hero">
+    <h1>Explica la época de un rey</h1>
+    <p>Elige un rey o una época de la Edad Moderna, escribe tu explicación con tus palabras y luego compárala con la respuesta modelo. Es un examen de explicar, no de elegir opciones.</p>
+    <div class="fechas">
+      <span>Escribe tu explicación</span>
+      <span>10 minutos</span>
+      <span>Respuesta modelo</span>
+      <span>Nota orientativa</span>
+    </div>
+  </header>
+
+  <section id="elegir">
+    <h2>1. Elige un rey o una época</h2>
+    <div class="reyes-grid" id="reyes"></div>
+    <div class="acciones" style="margin-top:14px">
+      <button class="btn btn-sec" type="button" id="btn-azar">🎲 Rey al azar</button>
+      <span class="mini" style="align-self:center" id="ayuda-azar">También puedes elegir tú el rey.</span>
+    </div>
+  </section>
+
+  <section id="examen">
+    <h2>2. Escribe tu explicación</h2>
+    <div class="examen">
+      <div class="examen-cab">
+        <div>
+          <h3 id="titulo-rey">Elige un rey arriba</h3>
+          <p class="mini" id="periodo-rey"></p>
+        </div>
+        <div class="reloj" id="reloj" aria-label="Tiempo restante">10:00</div>
+      </div>
+
+      <div class="guion">
+        <b>Guion para tu explicación:</b>
+        <ol>
+          <li>Quién era y cuándo reinó.</li>
+          <li>Qué territorios tenía o heredó.</li>
+          <li>Cómo gobernó (monarquía autoritaria, validos, absolutismo…).</li>
+          <li>Hechos importantes de su reinado.</li>
+          <li>Sociedad, economía y cultura de la época.</li>
+        </ol>
+      </div>
+
+      <label for="respuesta" class="sr-only">Tu explicación</label>
+      <textarea id="respuesta" placeholder="Escribe aquí tu explicación de la época de este rey…" spellcheck="true"></textarea>
+      <div class="contador"><span id="palabras">0 palabras</span> · se guarda automáticamente en este navegador</div>
+
+      <div class="acciones">
+        <button class="btn btn-sec" type="button" id="btn-timer">⏱ Empezar (10 min)</button>
+        <button class="btn btn-pri" type="button" id="btn-corregir">Corregir con la respuesta modelo</button>
+        <button class="btn btn-sec" type="button" id="btn-borrar">Borrar</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="resultado" class="resultado" aria-live="polite">
+    <h2>3. Corrige tu respuesta</h2>
+    <div class="modelo">
+      <h3>Respuesta modelo</h3>
+      <p id="modelo"></p>
+    </div>
+    <h3>Ideas clave que deberías haber puesto</h3>
+    <p class="mini">Marca las que hayas incluido en tu explicación. La nota es orientativa.</p>
+    <ul class="claves" id="claves"></ul>
+    <div class="nota-caja">
+      <span>Nota orientativa:</span>
+      <b id="nota">—</b>
+    </div>
+    <p class="mini" id="consejo"></p>
+  </section>
+
+  <footer>
+    <p>Examen de explicación de la Edad Moderna · <a href="../">Guía y examen tipo test</a> · <a href="../../">Ciencias Sociales 5º</a> · Material no oficial.</p>
+  </footer>
+
+</main>
+<script>
+const REYES = [
+  {
+    id: "rc", nombre: "Los Reyes Católicos", periodo: "1479-1516",
+    modelo: "Isabel de Castilla y Fernando de Aragón se casaron en 1469 y unieron sus coronas en 1479. Crearon una monarquía autoritaria: ejército permanente, Santa Hermandad, Inquisición, corregidores y consejos. En 1492 conquistaron Granada, financiaron el viaje de Colón y expulsaron a los judíos no conversos. En 1512 incorporaron Navarra. Usaron la política matrimonial para aliarse con otros reinos. La sociedad seguía siendo estamental y la economía se basaba en la agricultura, la ganadería y el comercio, favorecido por la plata de América.",
+    claves: ["Boda en 1469 y unión de Castilla y Aragón en 1479", "Monarquía autoritaria: ejército, Santa Hermandad, Inquisición, corregidores", "1492: Granada, viaje de Colón y expulsión de los judíos", "1512: incorporación de Navarra", "Política matrimonial", "Sociedad estamental", "Economía agraria y comercio con América"]
+  },
+  {
+    id: "c1", nombre: "Carlos I", periodo: "1516-1556",
+    modelo: "Carlos I, nieto de los Reyes Católicos, llegó al trono en 1516 y fue emperador de Alemania (Carlos V) desde 1519. Heredó Castilla, Aragón, territorios europeos y América. No conocía bien el castellano y se rodeó de consejeros extranjeros, lo que provocó las revueltas de las Comunidades en Castilla y las Germanías en Valencia. Se enfrentó a Francia y a los turcos. En su reinado, Magallanes y Elcano dieron la primera vuelta al mundo (1519-1522) y se conquistaron México y Perú. Abdicó en 1556: España pasó a Felipe II y el imperio a su hermano Fernando.",
+    claves: ["Rey en 1516 y emperador en 1519", "Herencia: Castilla, Aragón, Europa y América", "Revueltas de las Comunidades y las Germanías", "Guerras contra Francia y los turcos", "Primera vuelta al mundo (1519-1522)", "Conquista de México y Perú", "Abdicación en 1556"]
+  },
+  {
+    id: "f2", nombre: "Felipe II", periodo: "1556-1598",
+    modelo: "Felipe II reinó entre 1556 y 1598. Fijó la capital en Madrid (1561) y mandó construir El Escorial. Su imperio fue muy extenso: España, Portugal (1580), territorios europeos y América. Defendió el catolicismo frente a los protestantes y luchó contra los turcos, con la victoria de Lepanto (1571). En 1588 fracasó la Armada Invencible frente a Inglaterra. Se enfrentó a la rebelión de los Países Bajos. La economía dependía de la plata americana. La sociedad era estamental y comenzó el Siglo de Oro.",
+    claves: ["Reinado de 1556 a 1598", "Capital en Madrid (1561) y El Escorial", "Imperio muy extenso: Portugal en 1580", "Defensa del catolicismo", "Lepanto (1571)", "Armada Invencible (1588)", "Rebelión de los Países Bajos", "Plata de América y sociedad estamental"]
+  },
+  {
+    id: "f3", nombre: "Felipe III", periodo: "1598-1621",
+    modelo: "Felipe III, hijo de Felipe II, reinó entre 1598 y 1621. Dejó el gobierno en manos de su valido, el duque de Lerma. En 1609 expulsó a los moriscos. Buscó la paz con otros países. Fue una época de crisis económica y social, aunque la cultura siguió brillando.",
+    claves: ["Reinado de 1598 a 1621", "Valido: duque de Lerma", "Expulsión de los moriscos en 1609", "Búsqueda de la paz", "Crisis económica y social", "Esplendor cultural"]
+  },
+  {
+    id: "f4", nombre: "Felipe IV", periodo: "1621-1665",
+    modelo: "Felipe IV reinó entre 1621 y 1665. Su valido fue el conde-duque de Olivares. Fue una época de crisis, guerras y epidemias. En 1640 se separó Portugal y se produjo la revuelta de Cataluña. En 1648 se firmó la Paz de Westfalia. A pesar de la crisis, fue el gran momento del Siglo de Oro, con Velázquez, Calderón y Quevedo.",
+    claves: ["Reinado de 1621 a 1665", "Valido: conde-duque de Olivares", "Crisis, guerras y epidemias", "1640: Portugal y Cataluña", "1648: Paz de Westfalia", "Siglo de Oro: Velázquez, Calderón"]
+  },
+  {
+    id: "c2", nombre: "Carlos II", periodo: "1665-1700",
+    modelo: "Carlos II fue el último rey de la Casa de Austria. Reinó entre 1665 y 1700. Dejó el poder en manos de validos y sufrió una grave crisis económica y de población. Murió sin hijos en 1700, lo que provocó la guerra de Sucesión entre los partidarios de Felipe de Borbón y del archiduque Carlos.",
+    claves: ["Último rey de la Casa de Austria", "Reinado de 1665 a 1700", "Gobierno de validos", "Grave crisis económica y demográfica", "Murió sin descendencia en 1700", "Guerra de Sucesión"]
+  },
+  {
+    id: "f5", nombre: "Felipe V", periodo: "1700-1746",
+    modelo: "Felipe V fue el primer rey Borbón. Llegó al trono en 1700 y ganó la guerra de Sucesión, que terminó con la Paz de Utrecht (1713). Implantó una monarquía absoluta y centralizó el Estado con los Decretos de Nueva Planta, que suprimieron los fueros de la Corona de Aragón. Respetó los fueros de Navarra y País Vasco. Impulsó reformas económicas y culturales.",
+    claves: ["Primer rey Borbón en 1700", "Guerra de Sucesión", "Paz de Utrecht (1713)", "Monarquía absoluta", "Decretos de Nueva Planta", "Respeto de fueros de Navarra y País Vasco", "Reformas económicas y culturales"]
+  },
+  {
+    id: "f6", nombre: "Fernando VI", periodo: "1746-1759",
+    modelo: "Fernando VI reinó entre 1746 y 1759. Fue un rey ilustrado que mantuvo la paz y desarrolló reformas económicas y culturales con ministros como Ensenada. Se mejoraron las comunicaciones y el comercio.",
+    claves: ["Reinado de 1746 a 1759", "Rey ilustrado", "Política de paz", "Reformas económicas y culturales", "Ministros como Ensenada", "Mejora de comunicaciones y comercio"]
+  },
+  {
+    id: "c3", nombre: "Carlos III", periodo: "1759-1788",
+    modelo: "Carlos III reinó entre 1759 y 1788. Es el máximo representante del despotismo ilustrado: «Todo para el pueblo, pero sin el pueblo». Impulsó reformas económicas (manufacturas, comercio con América, colonización de Sierra Morena), culturales (academias, museos, observatorios) y sociales. Expulsó a los jesuitas en 1767. Madrid se convirtió en una ciudad ilustrada.",
+    claves: ["Reinado de 1759 a 1788", "Despotismo ilustrado", "Reformas económicas", "Reformas culturales: academias, museos", "Expulsión de los jesuitas en 1767", "Madrid como ciudad ilustrada"]
+  },
+  {
+    id: "c4", nombre: "Carlos IV", periodo: "1788-1808",
+    modelo: "Carlos IV reinó desde 1788. Su reinado coincidió con la Revolución Francesa (1789), que marca el fin de la Edad Moderna. Gobernó con Godoy, sufrió una grave crisis económica y guerras, y en 1808 la Guerra de la Independencia dio paso a la Edad Contemporánea.",
+    claves: ["Reinado desde 1788", "Revolución Francesa (1789)", "Gobierno de Godoy", "Crisis económica y guerras", "Guerra de la Independencia en 1808", "Fin de la Edad Moderna"]
+  }
+];
+
+(function () {
+  "use strict";
+
+  var actual = -1, timerId = null, restante = 600, corriendo = false;
+  var $ = function (id) { return document.getElementById(id); };
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  };
+
+  function pintarSelector() {
+    var cont = $("reyes");
+    cont.innerHTML = "";
+    REYES.forEach(function (r, i) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "rey-btn" + (i === actual ? " actual" : "");
+      var best = store.get("explica-nota-" + r.id, null);
+      b.innerHTML = "<b>" + r.nombre + "</b><span>" + r.periodo + "</span>" + (best !== null ? "<em>★ " + best + "</em>" : "");
+      b.addEventListener("click", function () { seleccionar(i); });
+      cont.appendChild(b);
+    });
+  }
+
+  function contar() {
+    var t = $("respuesta").value.trim();
+    var n = t ? t.split(/\s+/).length : 0;
+    $("palabras").textContent = n === 1 ? "1 palabra" : n + " palabras";
+  }
+
+  function pintarReloj() {
+    var m = Math.floor(restante / 60), s = restante % 60;
+    $("reloj").textContent = m + ":" + (s < 10 ? "0" : "") + s;
+    $("reloj").classList.toggle("urgente", restante <= 60);
+  }
+
+  function pararTimer(reset) {
+    if (timerId) { clearInterval(timerId); timerId = null; }
+    corriendo = false;
+    $("btn-timer").textContent = "⏱ Empezar (10 min)";
+    if (reset) { restante = 600; pintarReloj(); }
+  }
+
+  function toggleTimer() {
+    if (actual < 0) { alert("Elige primero un rey o una época."); return; }
+    if (corriendo) {
+      pararTimer(false);
+      $("btn-timer").textContent = "▶ Continuar";
+      return;
+    }
+    if (restante <= 0) restante = 600;
+    corriendo = true;
+    $("btn-timer").textContent = "⏸ Pausar";
+    timerId = setInterval(function () {
+      restante--;
+      pintarReloj();
+      if (restante <= 0) {
+        pararTimer(false);
+        $("btn-timer").textContent = "⏱ Tiempo agotado";
+      }
+    }, 1000);
+  }
+
+  function seleccionar(i) {
+    actual = i;
+    var r = REYES[i];
+    $("titulo-rey").textContent = r.nombre + " (" + r.periodo + ")";
+    $("periodo-rey").textContent = "Escribe tu explicación de esta época.";
+    var ta = $("respuesta");
+    ta.disabled = false;
+    ta.value = store.get("explica-texto-" + r.id, "");
+    contar();
+    pararTimer(true);
+    $("resultado").classList.remove("visible");
+    pintarSelector();
+  }
+
+  function guardarTexto() {
+    if (actual < 0) return;
+    store.set("explica-texto-" + REYES[actual].id, $("respuesta").value);
+  }
+
+  function clavesMarcadas(id) {
+    var arr = store.get("explica-check-" + id, []);
+    return arr;
+  }
+
+  function calcularNota() {
+    var r = REYES[actual];
+    var cbs = document.querySelectorAll("#claves input[type=checkbox]");
+    var n = 0;
+    var arr = [];
+    cbs.forEach(function (cb) { arr.push(cb.checked); if (cb.checked) n++; });
+    store.set("explica-check-" + r.id, arr);
+    var total = cbs.length;
+    if (!total) return;
+    var nota = (n / total * 10).toFixed(1).replace(".", ",");
+    $("nota").textContent = nota + " / 10  (" + n + " de " + total + " ideas)";
+    var best = store.get("explica-nota-" + r.id, null);
+    if (best === null || parseFloat(nota.replace(",", ".")) > parseFloat(best.replace(",", "."))) {
+      store.set("explica-nota-" + r.id, nota);
+    }
+    $("consejo").textContent = n === total
+      ? "¡Perfecto! Has incluido todas las ideas clave."
+      : "Te faltan " + (total - n) + " ideas. Vuelve a intentarlo incluyéndolas.";
+    pintarSelector();
+  }
+
+  function corregir() {
+    if (actual < 0) { alert("Elige primero un rey o una época."); return; }
+    pararTimer(false);
+    var r = REYES[actual];
+    $("modelo").textContent = r.modelo;
+    var ul = $("claves");
+    ul.innerHTML = "";
+    var marcadas = clavesMarcadas(r.id);
+    r.claves.forEach(function (c, k) {
+      var li = document.createElement("li");
+      var lab = document.createElement("label");
+      var cb = document.createElement("input");
+      cb.type = "checkbox";
+      cb.checked = !!marcadas[k];
+      cb.addEventListener("change", calcularNota);
+      lab.appendChild(cb);
+      lab.appendChild(document.createTextNode(" " + c));
+      li.appendChild(lab);
+      ul.appendChild(li);
+    });
+    $("resultado").classList.add("visible");
+    calcularNota();
+    $("resultado").scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function azar() {
+    var i = Math.floor(Math.random() * REYES.length);
+    if (REYES.length > 1 && i === actual) i = (i + 1) % REYES.length;
+    seleccionar(i);
+  }
+
+  $("btn-azar").addEventListener("click", azar);
+  $("btn-timer").addEventListener("click", toggleTimer);
+  $("btn-corregir").addEventListener("click", corregir);
+  $("btn-borrar").addEventListener("click", function () {
+    if (actual < 0) return;
+    if (!confirm("¿Borrar tu explicación de este rey?")) return;
+    $("respuesta").value = "";
+    store.set("explica-texto-" + REYES[actual].id, "");
+    contar();
+    $("resultado").classList.remove("visible");
+    pararTimer(true);
+  });
+  $("respuesta").addEventListener("input", function () { contar(); guardarTexto(); });
+
+  $("respuesta").disabled = true;
+  pintarSelector();
+  pintarReloj();
+})();
+
+</script>
+</body>
+</html>

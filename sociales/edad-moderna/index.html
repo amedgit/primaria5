@@ -132,6 +132,15 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
   .examen{display:none}
   .card,details{break-inside:avoid}
 }
+
+.examen-explicar { display:flex; align-items:center; gap:14px; flex-wrap:wrap; text-decoration:none; color:inherit;
+  background:linear-gradient(135deg,#fff8e6,#fffdf8); border:1px solid #f0dca8; border-radius:16px; padding:16px 20px; margin:0 0 22px; }
+.examen-explicar:hover { border-color:var(--pri); }
+.examen-explicar > span { font-size:1.7rem; }
+.examen-explicar div { flex:1 1 260px; display:flex; flex-direction:column; }
+.examen-explicar b { font-size:1rem; }
+.examen-explicar small { color:var(--suave); font-size:.85rem; }
+.examen-explicar strong { color:var(--pri); white-space:nowrap; }
 </style>
 </head>
 <body>
@@ -164,6 +173,12 @@ footer{border-top:1px solid var(--borde);padding-top:18px;color:var(--suave);fon
     <a href="#plan">Plan de repaso</a>
     <a href="#examen">Examen</a>
   </nav>
+
+  <a class="examen-explicar" href="./explicar/">
+    <span aria-hidden="true">📝</span>
+    <div><b>Nuevo: examen de explicación</b><small>Elige un rey, escribe su época con tus palabras y corrígela con la respuesta modelo.</small></div>
+    <strong>Empezar →</strong>
+  </a>
 
   <section id="esencial">
     <h2>Lo esencial en 6 bloques</h2>
